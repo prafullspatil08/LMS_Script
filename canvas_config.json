@@ -1,0 +1,18 @@
+{
+    "canvas_config": {
+      "base_url": "https://lms.mindbowser.com",
+      "api_token": "<ADD API TOKEN>",
+      "course_id": "113"
+    },
+    "course_info": {
+      "short_name": "MERN2025",
+      "full_name": "The MERN Course",
+      "description": "React JS Mastery for Healthcare Solutions"
+    },
+    "settings": {
+      "rate_limit_delay": 0.5,
+      "item_delay": 0.2,
+      "auto_publish": true,
+      "verbose_logging": true
+    }
+  }

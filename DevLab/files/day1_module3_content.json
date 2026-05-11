@@ -1,0 +1,115 @@
+{
+  "previous_module_filename": "day1_module2_content.json",
+  "next_module_filename": null,
+  "modules": [
+    {
+      "name": "🟢 Day 1 — Node.js: Introduction & JavaScript Refresher",
+      "position": 3,
+      "published": true,
+      "items": [
+        {
+          "type": "page",
+          "title": "Node.js Day 1: Introduction & JavaScript Refresher",
+          "position": 1,
+          "published": true,
+          "url": "nodejs-day1-introduction-javascript-refresher",
+          "content": "<div style=\"position: relative; background-color: #f3e5f5; border-left: 6px solid #8e24aa; padding: 24px; margin-bottom: 24px; border-radius: 4px;\">\n<h1 style=\"margin: 0 0 8px 0; font-size: 26px; color: #4a148c;\">🟢 Node.js Day 1: Introduction & JavaScript Refresher</h1>\n<p style=\"margin: 0; color: #555;\">Course videos: Section 1: Videos 1–10 &nbsp;|&nbsp; Section 2: Videos 1–7 &nbsp;|&nbsp; Estimated time: ~75 minutes</p>\n<div style=\"position: absolute; top: 20px; right: 24px; background-color: #ffc107; padding: 6px 14px; font-size: 13px; border-radius: 20px;\">⏱️ 75 minutes</div>\n</div>\n\n<div style=\"background-color: #e3f2fd; border: 1px solid #90caf9; padding: 20px; border-radius: 6px; margin-bottom: 24px;\">\n<h3 style=\"margin-top: 0; color: #1565c0;\">🎯 Learning Objectives</h3>\n<p>By the end of this module you will be able to:</p>\n<ul>\n<li>✅ Explain what Node.js is and why it is used for backend development</li>\n<li>✅ Install Node.js and create your first Node.js application</li>\n<li>✅ Use the Node.js REPL (interactive console) to experiment with JavaScript</li>\n<li>✅ Refresh core JavaScript syntax: <code>let</code>, <code>const</code>, arrow functions, objects, arrays</li>\n<li>✅ Understand the difference between synchronous and asynchronous code at a high level</li>\n</ul>\n</div>\n\n<h2>🌐 What is Node.js?</h2>\n<p>Node.js is a <strong>JavaScript runtime</strong> — it lets you run JavaScript <em>outside</em> of the browser, on a server or your local machine. Before Node.js, JavaScript could only run inside a browser. Node.js changed that.</p>\n\n<table style=\"width: 100%; border-collapse: collapse; margin-bottom: 20px;\">\n<thead style=\"background-color: #8e24aa; color: white;\">\n<tr>\n<th style=\"padding: 10px; border: 1px solid #ddd;\">Browser JavaScript</th>\n<th style=\"padding: 10px; border: 1px solid #ddd;\">Node.js</th>\n</tr>\n</thead>\n<tbody>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">Runs inside Chrome, Firefox, etc.</td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">Runs on your computer / a server</td></tr>\n<tr><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">Has access to <code>window</code>, <code>document</code></td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">Has access to file system, network, OS</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">Used to build interactive UIs</td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">Used to build APIs, servers, CLI tools</td></tr>\n</tbody>\n</table>\n\n<p><strong>Key fact:</strong> Node.js is built on the same V8 JavaScript engine that powers Google Chrome. So the JavaScript you already know works in Node.js too!</p>\n\n<h2>🛠️ Setting Up Node.js (if not done yet)</h2>\n<p>If you completed the React module, Node.js is already installed. Verify with:</p>\n<pre style=\"background:#1e1e1e; color:#d4d4d4; padding:16px; border-radius:6px;\">node -v    # e.g. v20.11.0\nnpm -v     # e.g. 10.2.4</pre>\n\n<h3>Creating Your First Node.js File</h3>\n<ol>\n<li>Create a new folder: <code>mkdir my-node-app && cd my-node-app</code></li>\n<li>Create a file: <code>touch app.js</code> (or create it in VS Code)</li>\n<li>Add this code:<br/>\n<pre style=\"background:#1e1e1e; color:#d4d4d4; padding:16px; border-radius:6px;\">console.log(\"Hello from Node.js!\");\nconsole.log(\"Node version:\", process.version);</pre>\n</li>\n<li>Run it: <code>node app.js</code></li>\n</ol>\n<p>You should see the output in your terminal. No browser needed! 🎉</p>\n\n<h3>The Node.js REPL</h3>\n<p>REPL stands for <strong>Read–Eval–Print Loop</strong>. It's an interactive JavaScript console. Type <code>node</code> in your terminal and start experimenting:</p>\n<pre style=\"background:#1e1e1e; color:#d4d4d4; padding:16px; border-radius:6px;\">$ node\n> 2 + 2\n4\n> const name = \"Rahul\"\nundefined\n> `Hello, ${name}!`\n'Hello, Rahul!'\n> .exit   // type this to exit the REPL</pre>\n\n<h2>📖 JavaScript Refresher</h2>\n<p>You will use these JavaScript concepts <em>every single day</em> in this program. Make sure you are comfortable with all of them.</p>\n\n<h3>1. Variables: <code>let</code> vs <code>const</code> vs <code>var</code></h3>\n<pre style=\"background:#1e1e1e; color:#d4d4d4; padding:16px; border-radius:6px;\">const name = \"Ananya\"; // Cannot be reassigned\nlet age = 22;          // Can be reassigned\nage = 23;              // ✅ OK\n// name = \"Rahul\";    // ❌ Error — const cannot be reassigned\n\n// Avoid var in modern JavaScript — it has confusing scoping rules</pre>\n\n<h3>2. Arrow Functions</h3>\n<pre style=\"background:#1e1e1e; color:#d4d4d4; padding:16px; border-radius:6px;\">// Traditional function\nfunction greet(name) {\n  return \"Hello, \" + name;\n}\n\n// Arrow function — same result, shorter syntax\nconst greet = (name) => \"Hello, \" + name;\n\n// Arrow function with multiple lines\nconst add = (a, b) => {\n  const result = a + b;\n  return result;\n};\n\nconsole.log(greet(\"Priya\")); // Hello, Priya\nconsole.log(add(3, 4));       // 7</pre>\n\n<h3>3. Objects</h3>\n<pre style=\"background:#1e1e1e; color:#d4d4d4; padding:16px; border-radius:6px;\">const developer = {\n  name: \"Rahul\",\n  age: 23,\n  skills: [\"React\", \"Node.js\"],\n  greet: function() {\n    return `Hi, I am ${this.name}`;\n  }\n};\n\nconsole.log(developer.name);       // Rahul\nconsole.log(developer[\"age\"]);     // 23 (bracket notation)\nconsole.log(developer.greet());    // Hi, I am Rahul\n\n// Destructuring (used EVERYWHERE in React & Node)\nconst { name, age } = developer;\nconsole.log(name, age); // Rahul 23</pre>\n\n<h3>4. Arrays & Common Methods</h3>\n<pre style=\"background:#1e1e1e; color:#d4d4d4; padding:16px; border-radius:6px;\">const fruits = [\"apple\", \"banana\", \"mango\"];\n\n// .map() — transform every element\nconst upper = fruits.map(fruit => fruit.toUpperCase());\n// [\"APPLE\", \"BANANA\", \"MANGO\"]\n\n// .filter() — keep only matching elements\nconst longFruits = fruits.filter(fruit => fruit.length > 5);\n// [\"banana\", \"mango\"]\n\n// .find() — get the first match\nconst found = fruits.find(fruit => fruit === \"mango\");\n// \"mango\"\n\n// Spread operator — combine arrays\nconst moreFruits = [...fruits, \"cherry\", \"grape\"];\n// [\"apple\", \"banana\", \"mango\", \"cherry\", \"grape\"]</pre>\n\n<h3>5. Template Literals</h3>\n<pre style=\"background:#1e1e1e; color:#d4d4d4; padding:16px; border-radius:6px;\">const name = \"Ananya\";\nconst score = 95;\n\n// Old way (string concatenation) — hard to read\nconst msg1 = \"Hello \" + name + \", your score is \" + score;\n\n// Template literals — much cleaner\nconst msg2 = `Hello ${name}, your score is ${score}!`;\n\nconsole.log(msg2); // Hello Ananya, your score is 95!</pre>\n\n<h3>6. Asynchronous JavaScript — A First Look</h3>\n<p>This is a crucial concept. Node.js is <em>non-blocking</em>, meaning it doesn't wait for slow operations (like reading a file or fetching data). You will learn this deeply in later modules, but here's a quick taste:</p>\n<pre style=\"background:#1e1e1e; color:#d4d4d4; padding:16px; border-radius:6px;\">// Synchronous — runs line by line, blocks until done\nconsole.log(\"Start\");\nconsole.log(\"End\");\n// Output: Start, End\n\n// Asynchronous — does not block\nconsole.log(\"Start\");\nsetTimeout(() => {\n  console.log(\"This runs later!\");\n}, 1000);\nconsole.log(\"End\");\n// Output: Start, End, This runs later! (after 1 second)</pre>\n\n<div style=\"background-color: #fff8e1; border-left: 5px solid #ffa000; padding: 16px; border-radius: 4px; margin-bottom: 24px;\">\n<h4 style=\"margin-top: 0;\">💡 Fresher Tips</h4>\n<ul>\n<li>Always prefer <code>const</code> by default. Only use <code>let</code> when you need to reassign a variable.</li>\n<li>Arrow functions and destructuring are used constantly in React. Practice them now so they feel natural.</li>\n<li>The REPL is your friend for quick experiments — use it instead of creating a file every time.</li>\n<li>Refer to <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide\" target=\"_blank\">MDN JavaScript Guide</a> whenever you have questions about JavaScript syntax.</li>\n</ul>\n</div>\n\n<h2>🧪 Mini Exercises (Complete in the REPL or a .js file)</h2>\n<ol>\n<li>Create a <code>const</code> object with your name, age, and a skills array. Print each property using destructuring.</li>\n<li>Write an arrow function that takes an array of numbers and returns only the even ones (use <code>.filter()</code>).</li>\n<li>Use a template literal to build a sentence: <em>\"My name is [name] and I am [age] years old.\"</em></li>\n<li>Use <code>setTimeout</code> to print <em>\"Async works!\"</em> after 2 seconds.</li>\n</ol>\n\n<div style=\"background-color: #e8f5e9; border: 1px solid #a5d6a7; padding: 16px; border-radius: 6px;\">\n<h4 style=\"margin-top: 0; color: #2e7d32;\">📋 Day 1 Node Assignment (15–20 minutes)</h4>\n<p>Create a file <code>day1.js</code> and write code that:</p>\n<ul>\n<li>Declares a <code>const</code> object with your name, current city, and an array of 3 skills</li>\n<li>Uses destructuring to extract the values</li>\n<li>Prints a nicely formatted introduction using template literals</li>\n<li>Runs correctly with <code>node day1.js</code></li>\n</ul>\n<p>Push this file to your Git repository.</p>\n</div>"
+        },
+        {
+          "type": "externalurl",
+          "title": "📺 Course Videos — Node.js: Section 1 Videos 1–10 & Section 2 Videos 1–7",
+          "position": 2,
+          "published": true
+        },
+        {
+          "type": "externalurl",
+          "title": "📖 Resource: MDN JavaScript Guide",
+          "position": 3,
+          "published": true
+        },
+        {
+          "type": "discussion",
+          "title": "💬 JavaScript Refresher — What Clicked & What Didn't?",
+          "position": 4,
+          "published": true,
+          "discussion_type": "side_comment",
+          "content": "<h3>Reflect on today's JavaScript refresher 🟢</h3>\n<p>Share your experience with the Node.js introduction and JavaScript concepts:</p>\n<ol>\n<li><strong>Most Comfortable:</strong> Which JavaScript concept from today feels most natural to you already?</li>\n<li><strong>Most Confusing:</strong> Which concept is least clear right now (arrow functions, destructuring, async code)?</li>\n<li><strong>REPL Experiment:</strong> Share one interesting thing you discovered while playing in the Node.js REPL.</li>\n<li><strong>Your day1.js Code:</strong> Paste your assignment code here and describe what it does.</li>\n</ol>\n<p><strong>Challenge:</strong> Can you help answer a classmate's confusion? Explaining a concept to someone else is the fastest way to solidify your own understanding.</p>"
+        },
+        {
+          "type": "quiz",
+          "title": "✅ Node.js Day 1 — Introduction & JavaScript Refresher Quiz",
+          "position": 5,
+          "published": true,
+          "quiz_type": "assignment",
+          "time_limit": 10,
+          "allowed_attempts": 2,
+          "points_possible": 6.0,
+          "description": "<p>Test your understanding of Node.js basics and the JavaScript concepts refreshed today.</p>",
+          "questions": [
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "What is Node.js?",
+              "points": 1.0,
+              "answers": [
+                { "text": "A JavaScript framework for building UIs", "correct": false },
+                { "text": "A JavaScript runtime that allows JavaScript to run outside the browser", "correct": true },
+                { "text": "A database management system", "correct": false },
+                { "text": "A CSS preprocessor", "correct": false }
+              ]
+            },
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "Which command starts the Node.js interactive REPL in your terminal?",
+              "points": 1.0,
+              "answers": [
+                { "text": "npm start", "correct": false },
+                { "text": "node repl", "correct": false },
+                { "text": "node", "correct": true },
+                { "text": "nodejs --interactive", "correct": false }
+              ]
+            },
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "What is the correct way to use destructuring to extract 'name' and 'age' from an object called 'user'?",
+              "points": 1.0,
+              "answers": [
+                { "text": "const name, age = user;", "correct": false },
+                { "text": "const { name, age } = user;", "correct": true },
+                { "text": "const [name, age] = user;", "correct": false },
+                { "text": "let name = user.get('name');", "correct": false }
+              ]
+            },
+            {
+              "question_type": "true_false_question",
+              "question_text": "In modern JavaScript, it is recommended to use 'const' by default and only use 'let' when you need to reassign a variable.",
+              "points": 1.0,
+              "correct_answer": true
+            },
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "What will the following code print FIRST? console.log('A'); setTimeout(() => console.log('B'), 0); console.log('C');",
+              "points": 1.0,
+              "answers": [
+                { "text": "B, then A, then C", "correct": false },
+                { "text": "A, then C, then B", "correct": true },
+                { "text": "A, then B, then C", "correct": false },
+                { "text": "C, then A, then B", "correct": false }
+              ]
+            },
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "Which array method would you use to create a new array by transforming every element of an existing array?",
+              "points": 1.0,
+              "answers": [
+                { "text": ".filter()", "correct": false },
+                { "text": ".find()", "correct": false },
+                { "text": ".map()", "correct": true },
+                { "text": ".reduce()", "correct": false }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

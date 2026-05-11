@@ -1,0 +1,18 @@
+{
+    "canvas_config": {
+      "base_url": "https://your-canvas-domain.instructure.com",
+      "api_token": "your_api_token_here",
+      "course_id": "your_course_id_here"
+    },
+    "course_info": {
+      "short_name": "DevLab-001",
+      "full_name": "AI DevLab Bootcamp: Supercharge Your Coding Workflow",
+      "description": "7-day intensive bootcamp to master AI-assisted development"
+    },
+    "settings": {
+      "rate_limit_delay": 0.5,
+      "item_delay": 0.2,
+      "auto_publish": true,
+      "verbose_logging": true
+    }
+  }

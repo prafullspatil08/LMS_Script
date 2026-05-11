@@ -1,0 +1,109 @@
+{
+  "previous_module_filename": "day1_module1_content.json",
+  "next_module_filename": "day1_module3_content.json",
+  "modules": [
+    {
+      "name": "⚛️ Day 1 — React: Environment Setup & JSX Fundamentals",
+      "position": 2,
+      "published": true,
+      "items": [
+        {
+          "type": "page",
+          "title": "React Day 1: Course Introduction, Environment Setup & JSX Fundamentals",
+          "position": 1,
+          "published": true,
+          "url": "react-day1-environment-setup-jsx-fundamentals",
+          "content": "<div style=\"position: relative; background-color: #e8f5e9; border-left: 6px solid #43a047; padding: 24px; margin-bottom: 24px; border-radius: 4px;\">\n<h1 style=\"margin: 0 0 8px 0; font-size: 26px; color: #1b5e20;\">⚛️ React Day 1: Environment Setup & JSX Fundamentals</h1>\n<p style=\"margin: 0; color: #555;\">Course videos: Section 1, Video 1 – Section 2, Video 5 &nbsp;|&nbsp; Estimated time: ~75 minutes</p>\n<div style=\"position: absolute; top: 20px; right: 24px; background-color: #ffc107; padding: 6px 14px; font-size: 13px; border-radius: 20px;\">⏱️ 75 minutes</div>\n</div>\n\n<div style=\"background-color: #e3f2fd; border: 1px solid #90caf9; padding: 20px; border-radius: 6px; margin-bottom: 24px;\">\n<h3 style=\"margin-top: 0; color: #1565c0;\">🎯 Learning Objectives</h3>\n<p>By the end of this module you will be able to:</p>\n<ul>\n<li>✅ Install Node.js and verify your setup with <code>node -v</code> and <code>npm -v</code></li>\n<li>✅ Scaffold a new React project using Vite or Create React App (CRA)</li>\n<li>✅ Understand the folder structure of a React project</li>\n<li>✅ Write basic JSX (HTML-like syntax inside JavaScript)</li>\n<li>✅ Display dynamic content using curly braces <code>{}</code></li>\n<li>✅ Run your first React app in the browser</li>\n</ul>\n</div>\n\n<h2>🛠️ Step-by-Step Environment Setup</h2>\n<p>Follow these steps carefully. Do not skip any step — a correct setup will save you hours of debugging later.</p>\n\n<h3>Step 1 — Install Node.js</h3>\n<ol>\n<li>Go to <a href=\"https://nodejs.org\" target=\"_blank\">nodejs.org</a> and download the <strong>LTS (Long Term Support)</strong> version.</li>\n<li>Run the installer and follow the default options.</li>\n<li>Open your terminal and verify the installation:<br/><code style=\"background:#f4f4f4; padding: 4px 8px; border-radius:4px;\">node -v</code> → should show something like <code>v20.x.x</code><br/><code style=\"background:#f4f4f4; padding: 4px 8px; border-radius:4px;\">npm -v</code> → should show something like <code>10.x.x</code></li>\n</ol>\n\n<h3>Step 2 — Create Your First React App with Vite</h3>\n<p>Vite is the modern, fast way to create React projects. Run this in your terminal:</p>\n<pre style=\"background:#1e1e1e; color:#d4d4d4; padding:16px; border-radius:6px; overflow-x:auto;\">npm create vite@latest my-first-app -- --template react\ncd my-first-app\nnpm install\nnpm run dev</pre>\n<p>Open <code>http://localhost:5173</code> in your browser. You should see the default Vite + React page. 🎉</p>\n\n<h3>Step 3 — Understand the Project Structure</h3>\n<table style=\"width: 100%; border-collapse: collapse; margin-bottom: 16px;\">\n<thead style=\"background-color: #43a047; color: white;\">\n<tr>\n<th style=\"padding: 10px; border: 1px solid #ddd;\">File / Folder</th>\n<th style=\"padding: 10px; border: 1px solid #ddd;\">Purpose</th>\n</tr>\n</thead>\n<tbody>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 9px 10px; border: 1px solid #ddd;\"><code>src/</code></td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">All your React code lives here</td></tr>\n<tr><td style=\"padding: 9px 10px; border: 1px solid #ddd;\"><code>src/main.jsx</code></td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">Entry point — mounts the App component to the DOM</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 9px 10px; border: 1px solid #ddd;\"><code>src/App.jsx</code></td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">Root component — edit this to see changes</td></tr>\n<tr><td style=\"padding: 9px 10px; border: 1px solid #ddd;\"><code>public/</code></td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">Static assets (images, favicon)</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 9px 10px; border: 1px solid #ddd;\"><code>index.html</code></td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">The single HTML page — React injects into <code>&lt;div id=\"root\"&gt;</code></td></tr>\n<tr><td style=\"padding: 9px 10px; border: 1px solid #ddd;\"><code>package.json</code></td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">Lists all dependencies and npm scripts</td></tr>\n</tbody>\n</table>\n\n<h2>📖 What is JSX?</h2>\n<p><strong>JSX</strong> stands for <em>JavaScript XML</em>. It looks like HTML but it lives inside JavaScript files. React uses JSX to describe what the UI should look like.</p>\n\n<p><strong>Key rule:</strong> JSX is <em>not</em> HTML — it is compiled into JavaScript by Babel/Vite. This means there are a few differences:</p>\n<table style=\"width: 100%; border-collapse: collapse; margin-bottom: 16px;\">\n<thead style=\"background-color: #43a047; color: white;\">\n<tr>\n<th style=\"padding: 10px; border: 1px solid #ddd;\">HTML</th>\n<th style=\"padding: 10px; border: 1px solid #ddd;\">JSX Equivalent</th>\n</tr>\n</thead>\n<tbody>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 9px 10px; border: 1px solid #ddd;\"><code>class=\"btn\"</code></td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\"><code>className=\"btn\"</code></td></tr>\n<tr><td style=\"padding: 9px 10px; border: 1px solid #ddd;\"><code>&lt;img src=\"...\"&gt;</code></td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\"><code>&lt;img src=\"...\" /&gt;</code> (must self-close)</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 9px 10px; border: 1px solid #ddd;\"><code>for=\"input\"</code></td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\"><code>htmlFor=\"input\"</code></td></tr>\n<tr><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">Multiple root elements allowed</td><td style=\"padding: 9px 10px; border: 1px solid #ddd;\">Must have one root element (use <code>&lt;&gt;&lt;/&gt;</code> Fragment)</td></tr>\n</tbody>\n</table>\n\n<h3>JSX with Dynamic Content — Using <code>{}</code></h3>\n<p>Curly braces let you embed any valid JavaScript expression inside JSX:</p>\n<pre style=\"background:#1e1e1e; color:#d4d4d4; padding:16px; border-radius:6px; overflow-x:auto;\">function App() {\n  const name = \"Priya\";\n  const currentYear = new Date().getFullYear();\n\n  return (\n    &lt;div&gt;\n      &lt;h1&gt;Hello, {name}!&lt;/h1&gt;\n      &lt;p&gt;Welcome to React in {currentYear}.&lt;/p&gt;\n      &lt;p&gt;2 + 2 = {2 + 2}&lt;/p&gt;\n    &lt;/div&gt;\n  );\n}</pre>\n\n<div style=\"background-color: #fff8e1; border-left: 5px solid #ffa000; padding: 16px; border-radius: 4px; margin-bottom: 24px;\">\n<h4 style=\"margin-top: 0;\">💡 Fresher Tip: Remember the JSX Rules</h4>\n<ol>\n<li>Always use <code>className</code> instead of <code>class</code></li>\n<li>Every JSX element must be closed (e.g. <code>&lt;br /&gt;</code>)</li>\n<li>A component must return exactly one root element — wrap multiple elements in a <code>&lt;&gt;&lt;/&gt;</code> Fragment</li>\n<li>JavaScript expressions go inside <code>{}</code>, but statements (like <code>if</code>) do not — use ternary operators instead</li>\n</ol>\n</div>\n\n<h2>🧪 Mini-Exercise: Hello World with Dynamic Content</h2>\n<p>Open <code>src/App.jsx</code>, delete everything inside, and replace it with:</p>\n<pre style=\"background:#1e1e1e; color:#d4d4d4; padding:16px; border-radius:6px; overflow-x:auto;\">function App() {\n  const myName = \"YourName\"; // Replace with your actual name!\n  const now = new Date();\n  const timeString = now.toLocaleTimeString();\n\n  return (\n    &lt;&gt;\n      &lt;h1&gt;Hi, I am {myName}! 👋&lt;/h1&gt;\n      &lt;p&gt;The current time is: &lt;strong&gt;{timeString}&lt;/strong&gt;&lt;/p&gt;\n      &lt;p&gt;This page was built with React.&lt;/p&gt;\n    &lt;/&gt;\n  );\n}\n\nexport default App;</pre>\n<p>Save the file. Vite will hot-reload the browser instantly. You should see your name and the current time.</p>\n\n<div style=\"background-color: #e8f5e9; border: 1px solid #a5d6a7; padding: 16px; border-radius: 6px;\">\n<h4 style=\"margin-top: 0; color: #2e7d32;\">📋 Day 1 Assignment (15–20 minutes)</h4>\n<p>Create a simple React page that displays:</p>\n<ul>\n<li>Your full name (using a JavaScript variable)</li>\n<li>The current date and time (using <code>new Date()</code>)</li>\n<li>A short paragraph about yourself</li>\n</ul>\n<p>Save your code in your Git repository (we will cover Git properly in a dedicated session, but start creating the habit now).</p>\n</div>"
+        },
+        {
+          "type": "externalurl",
+          "title": "📺 Course Videos — Section 1, Video 1 to Section 2, Video 5 (React Course)",
+          "position": 2,
+          "published": true
+        },
+        {
+          "type": "discussion",
+          "title": "💬 Share Your First React App — Day 1 Setup Check",
+          "position": 3,
+          "published": true,
+          "discussion_type": "side_comment",
+          "content": "<h3>Did your React app run successfully? 🚀</h3>\n<p>Share your experience setting up the environment today:</p>\n<ol>\n<li><strong>Success or Struggle?</strong> Did everything work on the first try, or did you hit any errors?</li>\n<li><strong>Your Setup:</strong> What OS are you on (Windows / Mac / Linux)? Which Node.js version did you install?</li>\n<li><strong>First JSX Code:</strong> Copy-paste your <code>App.jsx</code> code from the mini-exercise here.</li>\n<li><strong>One Question:</strong> What is one thing about JSX that confuses you right now?</li>\n</ol>\n<p>Reading your classmates' posts and helping each other debug is one of the best ways to learn. Don't be shy!</p>"
+        },
+        {
+          "type": "quiz",
+          "title": "✅ React Day 1 — Environment Setup & JSX Fundamentals Quiz",
+          "position": 4,
+          "published": true,
+          "quiz_type": "assignment",
+          "time_limit": 10,
+          "allowed_attempts": 2,
+          "points_possible": 6.0,
+          "description": "<p>Test your understanding of React environment setup and JSX fundamentals from Day 1.</p>",
+          "questions": [
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "Which command do you use to create a new React project using Vite?",
+              "points": 1.0,
+              "answers": [
+                { "text": "npm install react", "correct": false },
+                { "text": "npm create vite@latest my-app -- --template react", "correct": true },
+                { "text": "npx create-react-app my-app --vite", "correct": false },
+                { "text": "node new-react-app my-app", "correct": false }
+              ]
+            },
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "In JSX, how do you apply a CSS class to an element?",
+              "points": 1.0,
+              "answers": [
+                { "text": "class=\"my-class\"", "correct": false },
+                { "text": "cssClass=\"my-class\"", "correct": false },
+                { "text": "className=\"my-class\"", "correct": true },
+                { "text": "style=\"my-class\"", "correct": false }
+              ]
+            },
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "What do curly braces {} do inside JSX?",
+              "points": 1.0,
+              "answers": [
+                { "text": "They define a CSS block", "correct": false },
+                { "text": "They allow you to embed JavaScript expressions in the UI", "correct": true },
+                { "text": "They create a new React component", "correct": false },
+                { "text": "They are used for comments", "correct": false }
+              ]
+            },
+            {
+              "question_type": "true_false_question",
+              "question_text": "In JSX, a component can return multiple sibling elements without wrapping them in a single parent element or Fragment.",
+              "points": 1.0,
+              "correct_answer": false
+            },
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "Which file in a Vite React project serves as the entry point that mounts the App component to the DOM?",
+              "points": 1.0,
+              "answers": [
+                { "text": "src/App.jsx", "correct": false },
+                { "text": "index.html", "correct": false },
+                { "text": "src/main.jsx", "correct": true },
+                { "text": "public/index.js", "correct": false }
+              ]
+            },
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "JSX is syntactic sugar for which underlying React function call?",
+              "points": 1.0,
+              "answers": [
+                { "text": "React.render()", "correct": false },
+                { "text": "React.createElement()", "correct": true },
+                { "text": "React.buildDOM()", "correct": false },
+                { "text": "React.parseHTML()", "correct": false }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

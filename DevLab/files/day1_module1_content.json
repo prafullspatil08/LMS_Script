@@ -1,0 +1,112 @@
+{
+  "previous_module_filename": null,
+  "next_module_filename": "day1_module2_content.json",
+  "modules": [
+    {
+      "name": "🏠 Day 1: Welcome & Program Introduction",
+      "position": 1,
+      "published": true,
+      "items": [
+        {
+          "type": "page",
+          "title": "Welcome to the CDAC Freshers Training Program 2026",
+          "position": 1,
+          "published": true,
+          "url": "welcome-to-cdac-freshers-training-2026",
+          "content": "<div style=\"position: relative; background-color: #f0f4ff; border-left: 6px solid #4a6cf7; padding: 24px; margin-bottom: 24px; border-radius: 4px;\">\n<h1 style=\"margin: 0 0 8px 0; font-size: 28px; color: #1a1a2e;\">🚀 Welcome to the Mindbowser AI DevLab — CDAC Freshers Bootcamp 2026</h1>\n<p style=\"margin: 0; font-size: 16px; color: #555;\">Your 8-week journey from fresher to full-stack MERN developer starts today.</p>\n<div style=\"position: absolute; top: 20px; right: 24px; background-color: #ffc107; padding: 6px 14px; font-size: 13px; border-radius: 20px; display: inline-flex; align-items: center;\">⏱️ <span style=\"margin-left: 6px;\">60 minutes</span></div>\n</div>\n\n<div style=\"background-color: #e8f5e9; border: 1px solid #a5d6a7; padding: 20px; border-radius: 6px; margin-bottom: 24px;\">\n<h3 style=\"color: #2e7d32; margin-top: 0;\">🎯 What This Program Is All About</h3>\n<p>Over the next 8 weeks, you will go from zero to a job-ready full-stack developer. You will master <strong>React, Node.js, Express, and MongoDB (MERN stack)</strong>, learn professional tools like Git, JIRA, and Figma, and develop the soft skills needed to thrive in a real engineering team.</p>\n<p>This is not just a course — it is a simulation of real software development. Every day counts.</p>\n</div>\n\n<h2>📅 Program Overview</h2>\n<table style=\"width: 100%; border-collapse: collapse; margin-bottom: 24px;\">\n<thead style=\"background-color: #4a6cf7; color: white;\">\n<tr>\n<th style=\"padding: 12px; text-align: left; border: 1px solid #ddd;\">Week</th>\n<th style=\"padding: 12px; text-align: left; border: 1px solid #ddd;\">Focus Area</th>\n<th style=\"padding: 12px; text-align: left; border: 1px solid #ddd;\">Key Outcomes</th>\n</tr>\n</thead>\n<tbody>\n<tr style=\"background-color: #f9f9f9;\">\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Week 1</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">LMS Orientation, Git & CLI, Soft Skills, Epico Platform</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Dev environment set up, tools onboarded</td>\n</tr>\n<tr>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Weeks 2–6</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">MERN Stack Training (React + Node.js/Express + MongoDB)</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Build full-stack apps, daily assignments</td>\n</tr>\n<tr style=\"background-color: #f9f9f9;\">\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Week 7</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Agile/JIRA, Coding Standards, Figma, Testing, Individual Project</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Professional workflow mastery</td>\n</tr>\n<tr>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Week 8</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Team Project, Final Evaluation, DevOps & CI/CD basics</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Portfolio-ready full-stack project</td>\n</tr>\n</tbody>\n</table>\n\n<h2>📋 Day 1 Learning Plan</h2>\n<table style=\"width: 100%; border-collapse: collapse; margin-bottom: 24px;\">\n<thead style=\"background-color: #4a6cf7; color: white;\">\n<tr>\n<th style=\"padding: 12px; border: 1px solid #ddd;\">Module</th>\n<th style=\"padding: 12px; border: 1px solid #ddd;\">Topic</th>\n<th style=\"padding: 12px; border: 1px solid #ddd;\">Duration</th>\n<th style=\"padding: 12px; border: 1px solid #ddd;\">Outcome</th>\n</tr>\n</thead>\n<tbody>\n<tr style=\"background-color: #f9f9f9;\">\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Module 1</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Welcome & Program Introduction</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">60 min</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Orientation & motivation</td>\n</tr>\n<tr>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Module 2</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">React — Course Introduction, Environment Setup & JSX Fundamentals</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">75 min</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">First React app running</td>\n</tr>\n<tr style=\"background-color: #f9f9f9;\">\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Module 3</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Node.js — Introduction & JavaScript Refresher</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">75 min</td>\n<td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Node.js set up, JS fundamentals reviewed</td>\n</tr>\n</tbody>\n</table>\n\n<h2>✅ Day 1 Learning Objectives</h2>\n<div style=\"background-color: #e3f2fd; border: 1px solid #90caf9; padding: 20px; border-radius: 6px; margin-bottom: 24px;\">\n<p>By the end of today, you will be able to:</p>\n<ul>\n<li>✅ Understand the full 8-week program structure and evaluation criteria</li>\n<li>✅ Access and navigate the LMS (this platform)</li>\n<li>✅ Set up your development environment (Node.js, VS Code, Vite/CRA)</li>\n<li>✅ Create and run your first React app</li>\n<li>✅ Understand core JavaScript syntax used throughout the program</li>\n<li>✅ Install and explore Node.js for backend development</li>\n</ul>\n</div>\n\n<h2>📊 How You Will Be Evaluated</h2>\n<p>Your final grade is composed of several components:</p>\n<ul>\n<li><strong>Git & DevOps (13%):</strong> Git usage, branching strategy, pre-commit hooks, CI/CD basics, code quality</li>\n<li><strong>Soft Skills (17%):</strong> Written and verbal communication, presentation, time management, discipline</li>\n<li><strong>Company Processes (18%):</strong> LMS usage, JIRA/Agile, daily status updates, Epico platform, user stories</li>\n<li><strong>Core MERN Training (30%):</strong> React, Node.js, Express, MongoDB, full-stack integration</li>\n<li><strong>Individual Project (15%):</strong> Technical implementation + process adherence</li>\n<li><strong>Team Project (15%):</strong> Technical contribution + collaboration</li>\n</ul>\n\n<div style=\"background-color: #fff3e0; border-left: 5px solid #ff9800; padding: 20px; border-radius: 4px; margin-bottom: 24px;\">\n<h4 style=\"margin-top: 0;\">🛡️ Professional Standards — Start Day 1</h4>\n<ul>\n<li>Maintain daily work logs on the Epico platform</li>\n<li>Participate in morning and evening standups</li>\n<li>Submit daily assignments on time</li>\n<li>Follow enterprise-grade coding standards from day one</li>\n<li>Practise ethical AI usage — AI tools are assistants, not replacements</li>\n</ul>\n</div>\n\n<h2>🏁 Ready to Begin?</h2>\n<p>Complete each module in order today. Introduce yourself in the discussion forum, then move on to the React and Node.js setup modules. Every task you complete today sets the foundation for the next 8 weeks. Let's go!</p>"
+        },
+        {
+          "type": "externalurl",
+          "title": "📺 Program Orientation Video — What to Expect in 8 Weeks",
+          "position": 2,
+          "published": true
+        },
+        {
+          "type": "discussion",
+          "title": "👋 Introduce Yourself to the Cohort",
+          "position": 3,
+          "published": true,
+          "discussion_type": "side_comment",
+          "content": "<h3>Welcome to the CDAC 2026 Fresher Cohort! 👋</h3>\n<p>Take 5 minutes to introduce yourself to your fellow developers. This is your team for the next 8 weeks!</p>\n<ol>\n<li><strong>Your Name & Background:</strong> Where are you from and what did you study?</li>\n<li><strong>Coding Experience:</strong> How long have you been writing code? What languages do you know?</li>\n<li><strong>Why MERN?</strong> Why are you excited about full-stack development?</li>\n<li><strong>One Goal:</strong> What is the single most important thing you want to achieve by Week 8?</li>\n<li><strong>Fun Fact:</strong> Tell us something interesting about yourself!</li>\n</ol>\n<div style=\"background-color: #e3f2fd; border: 1px solid #90caf9; padding: 16px; border-radius: 6px; margin-top: 16px;\">\n<strong>Example Post:</strong><br/>\n\"Hi! I'm Priya from Pune, B.Tech in Computer Engineering. I've dabbled in Python and basic HTML/CSS. I'm excited about MERN because I want to build real-world apps. My goal is to deploy a full-stack project to the cloud by Week 8. Fun fact — I can solve a Rubik's cube in under 2 minutes!\"\n</div>\n<p style=\"margin-top: 16px;\"><strong>Engagement goal:</strong> Reply thoughtfully to at least 2 classmates' introductions.</p>"
+        },
+        {
+          "type": "page",
+          "title": "📚 Assessment & Grading Breakdown",
+          "position": 4,
+          "published": true,
+          "url": "assessment-and-grading-breakdown",
+          "content": "<h1>📊 Assessment & Grading Breakdown</h1>\n<p>Understanding how you are evaluated will help you prioritise your effort throughout the program. Read this carefully and refer back to it whenever you need clarity.</p>\n\n<h2>Grade Components</h2>\n<table style=\"width: 100%; border-collapse: collapse; margin-bottom: 24px;\">\n<thead style=\"background-color: #4a6cf7; color: white;\">\n<tr>\n<th style=\"padding: 12px; border: 1px solid #ddd;\">Category</th>\n<th style=\"padding: 12px; border: 1px solid #ddd;\">Subcategory</th>\n<th style=\"padding: 12px; border: 1px solid #ddd;\">Weight</th>\n</tr>\n</thead>\n<tbody>\n<tr style=\"background-color: #f9f9f9;\"><td rowspan=\"5\" style=\"padding: 10px 12px; border: 1px solid #ddd; font-weight: bold;\">1. Git & DevOps (13%)</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Git & CLI Basics</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">5%</td></tr>\n<tr><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Branching Strategy & Workflow</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">5%</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Pre-commit Hooks</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">-</td></tr>\n<tr><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Code Quality</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">3%</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">DevOps & CI/CD Basics</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">-</td></tr>\n<tr><td rowspan=\"4\" style=\"padding: 10px 12px; border: 1px solid #ddd; font-weight: bold;\">2. Soft Skills (17%)</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Email/Slack Communication</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">7%</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Client & Team Verbal Communication</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">6%</td></tr>\n<tr><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Presentation Skills</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">4%</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Time Management & Discipline</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">4%+4%</td></tr>\n<tr><td rowspan=\"5\" style=\"padding: 10px 12px; border: 1px solid #ddd; font-weight: bold;\">3. Company Processes (18%)</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">LMS Usage & Learning Management</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">3%</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">JIRA/Agile Processes</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">5%</td></tr>\n<tr><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Daily Status Updates</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">3%</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Epico Platform Proficiency</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">4%</td></tr>\n<tr><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">User Stories & Estimation</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">3%</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td rowspan=\"5\" style=\"padding: 10px 12px; border: 1px solid #ddd; font-weight: bold;\">4. Core MERN Training (30%)</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">React Development</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">10%</td></tr>\n<tr><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Node.js Development</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">8%</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Express.js Framework</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">4%</td></tr>\n<tr><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">MongoDB & Database Management</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">4%</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Full-Stack Integration</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">4%</td></tr>\n<tr><td style=\"padding: 10px 12px; border: 1px solid #ddd; font-weight: bold;\">5. Individual Project (15%)</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Technical Implementation (60%) + Process (40%)</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">15%</td></tr>\n<tr style=\"background-color: #f9f9f9;\"><td style=\"padding: 10px 12px; border: 1px solid #ddd; font-weight: bold;\">6. Team Project (15%)</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">Technical Contribution (50%) + Collaboration (50%)</td><td style=\"padding: 10px 12px; border: 1px solid #ddd;\">15%</td></tr>\n</tbody>\n</table>\n\n<div style=\"background-color: #fce4ec; border-left: 5px solid #e91e63; padding: 16px; border-radius: 4px;\">\n<h4 style=\"margin-top: 0; color: #c62828;\">⚠️ Important Milestones</h4>\n<ul>\n<li><strong>Mid-Term Evaluation:</strong> End of Week 6</li>\n<li><strong>Final Evaluation:</strong> Week 8 (starts August 1, 2025)</li>\n<li><strong>Program Completion Date:</strong> August 8, 2025</li>\n</ul>\n</div>"
+        },
+        {
+          "type": "quiz",
+          "title": "✅ Day 1 Module 1 — Program Understanding Check",
+          "position": 5,
+          "published": true,
+          "quiz_type": "assignment",
+          "time_limit": 10,
+          "allowed_attempts": 2,
+          "points_possible": 6.0,
+          "description": "<p>Quick knowledge check to confirm you understand the program structure, evaluation criteria, and Day 1 objectives.</p>",
+          "questions": [
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "What is the primary technology stack you will learn during this training program?",
+              "points": 1.0,
+              "answers": [
+                { "text": "Django, PostgreSQL, and Angular", "correct": false },
+                { "text": "React, Node.js, Express, and MongoDB (MERN)", "correct": true },
+                { "text": "Spring Boot, MySQL, and Vue.js", "correct": false },
+                { "text": "Laravel, Redis, and Flutter", "correct": false }
+              ]
+            },
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "How much of the final grade is allocated to Core MERN Training?",
+              "points": 1.0,
+              "answers": [
+                { "text": "15%", "correct": false },
+                { "text": "18%", "correct": false },
+                { "text": "30%", "correct": true },
+                { "text": "50%", "correct": false }
+              ]
+            },
+            {
+              "question_type": "true_false_question",
+              "question_text": "The team project and individual project together account for 30% of your final grade.",
+              "points": 1.0,
+              "correct_answer": true
+            },
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "Which of the following is NOT part of the evaluation criteria for this program?",
+              "points": 1.0,
+              "answers": [
+                { "text": "Git & CLI skills", "correct": false },
+                { "text": "Presentation skills", "correct": false },
+                { "text": "Number of social media followers", "correct": true },
+                { "text": "Daily status updates", "correct": false }
+              ]
+            },
+            {
+              "question_type": "multiple_choice_question",
+              "question_text": "What should you do every day to contribute to your 'Company Processes' grade?",
+              "points": 1.0,
+              "answers": [
+                { "text": "Submit at least 100 lines of code", "correct": false },
+                { "text": "Log work hours, update JIRA/Epico, and participate in standups", "correct": true },
+                { "text": "Attend optional evening lectures only", "correct": false },
+                { "text": "Complete all 30 React video days in one sitting", "correct": false }
+              ]
+            },
+            {
+              "question_type": "true_false_question",
+              "question_text": "AI tools like Copilot and Cursor are designed to completely replace the need to understand code.",
+              "points": 1.0,
+              "correct_answer": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
