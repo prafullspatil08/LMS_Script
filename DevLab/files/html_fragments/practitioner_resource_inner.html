@@ -1,0 +1,41 @@
+<div class="content-card">
+  <h2>👨‍⚕️ Practitioner Resource</h2>
+  <div class="key-point">
+    <h4>Scope and Usage</h4>
+    <p>
+      Represents individuals who are directly or indirectly involved in the provisioning
+      of healthcare services (doctors, nurses, therapists, and others).
+    </p>
+    <p>
+      The Practitioner resource records information about healthcare providers, including
+      roles, specialties, qualifications, and practice locations. It supports provider
+      directories and clinical workflows.
+    </p>
+  </div>
+  <h4>Key Fields</h4>
+  <ul>
+    <li><strong>identifier:</strong> Professional identifiers (license numbers, NPI, and others)</li>
+    <li><strong>name:</strong> Practitioner’s name</li>
+    <li><strong>qualification:</strong> Professional qualifications and certifications</li>
+    <li><strong>telecom:</strong> Contact information</li>
+    <li><strong>address:</strong> Practice locations</li>
+  </ul>
+
+  <div class="code-container">
+    <div class="code-header">
+      <span class="code-title">Practitioner Resource Example</span>
+      <span class="code-lang">JSON</span>
+    </div>
+    <div class="code-block">
+      <span class="code-line indent-0"><span class="bracket">{</span></span>
+      <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Practitioner"</span>,</span>
+      <span class="code-line indent-1"><span class="key">"id"</span>: <span class="string">"pr1"</span>,</span>
+      <span class="code-line indent-1"><span class="key">"name"</span>: <span class="bracket">[</span></span>
+      <span class="code-line indent-2"><span class="bracket">{</span></span>
+      <span class="code-line indent-3"><span class="key">"family"</span>: <span class="string">"Smith"</span></span>
+      <span class="code-line indent-2"><span class="bracket">}</span></span>
+      <span class="code-line indent-1"><span class="bracket">]</span></span>
+      <span class="code-line indent-0"><span class="bracket">}</span></span>
+    </div>
+  </div>
+</div>

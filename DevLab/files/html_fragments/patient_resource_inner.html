@@ -1,0 +1,67 @@
+<div class="content-card">
+  <h2>🧑 Patient Resource</h2>
+
+  <div class="key-point">
+    <h4>Scope and Usage</h4>
+    <p>
+      Represents a person (or animal) receiving healthcare services. The Patient resource
+      stores demographic and administrative information.
+    </p>
+    <p>
+      The data covers the “who” about the patient: attributes support administrative,
+      financial, and logistic processes. A Patient record is generally created and maintained
+      by each organization providing care.
+    </p>
+    <p>
+      <strong>FHIR specification:</strong> For the full element list, cardinality, and
+      constraints, use the HL7 FHIR <strong>Patient</strong> resource definition in your
+      implementation’s FHIR release (R4 or later).
+    </p>
+  </div>
+  <h4>Key Fields</h4>
+  <ul>
+    <li><strong>identifier:</strong> Unique identifiers (MRN, SSN, and others)</li>
+    <li><strong>name:</strong> Person’s name (HumanName)</li>
+    <li><strong>gender:</strong> Administrative gender</li>
+    <li><strong>birthDate:</strong> Date of birth</li>
+    <li><strong>address:</strong> Contact addresses</li>
+    <li><strong>telecom:</strong> Contact information (phone, email)</li>
+  </ul>
+
+  <div class="code-container">
+    <div class="code-header">
+      <span class="code-title">Patient Resource Example</span>
+      <span class="code-lang">JSON</span>
+    </div>
+    <div class="code-block">
+      <span class="code-line indent-0"><span class="bracket">{</span></span>
+      <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Patient"</span>,</span>
+      <span class="code-line indent-1"><span class="key">"id"</span>: <span class="string">"p1"</span>,</span>
+      <span class="code-line indent-1"><span class="key">"name"</span>: <span class="bracket">[</span></span>
+      <span class="code-line indent-2"><span class="bracket">{</span></span>
+      <span class="code-line indent-3"><span class="key">"family"</span>: <span class="string">"Doe"</span>,</span>
+      <span class="code-line indent-3"><span class="key">"given"</span>: <span class="bracket">[</span><span class="string">"John"</span><span class="bracket">]</span></span>
+      <span class="code-line indent-2"><span class="bracket">}</span></span>
+      <span class="code-line indent-1"><span class="bracket">]</span>,</span>
+      <span class="code-line indent-1"><span class="key">"gender"</span>: <span class="string">"male"</span>,</span>
+      <span class="code-line indent-1"><span class="key">"birthDate"</span>: <span class="string">"1990-01-01"</span></span>
+      <span class="code-line indent-0"><span class="bracket">}</span></span>
+    </div>
+  </div>
+
+  <div class="key-point">
+    <h4>Important Notes</h4>
+    <ul>
+      <li>
+        <strong>Patient does not store clinical data directly</strong> — clinical
+        information lives in other resources (Observation, Condition, and others) that
+        reference the Patient.
+      </li>
+      <li>
+        <strong>Patient can represent humans and animals</strong> — differentiation uses
+        elements inside the Patient resource (for example <strong>animal</strong>), not a
+        different resource type.
+      </li>
+    </ul>
+  </div>
+</div>

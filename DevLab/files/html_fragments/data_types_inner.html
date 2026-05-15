@@ -1,0 +1,451 @@
+<div class="content-card">
+  <h2>🔤 Data Types in FHIR</h2>
+
+  <h3>What are Data Types?</h3>
+  <p>Data types define the structure and format of data elements in FHIR resources. They ensure consistency and interoperability across different systems.</p>
+
+  <h3>Categories of Data Types</h3>
+  <div class="table-scroll">
+    <table class="comparison-table">
+      <thead>
+        <tr><th>Category</th><th>Description</th><th>Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Primitive Types</strong></td>
+          <td>Simple, atomic values</td>
+          <td>string, integer, boolean, date, dateTime</td>
+        </tr>
+        <tr>
+          <td><strong>Complex Types</strong></td>
+          <td>Structured data with multiple elements</td>
+          <td>Address, HumanName, CodeableConcept, Identifier</td>
+        </tr>
+        <tr>
+          <td><strong>Special Types</strong></td>
+          <td>Domain-specific structures</td>
+          <td>Quantity, Range, Period, Reference</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Primitive Data Types</h3>
+  <div class="grid-boxes">
+    <div class="grid-box">
+      <h4>String</h4>
+      <p>A sequence of Unicode characters</p>
+      <div class="code-container">
+        <div class="code-header"><span class="code-title">String Example</span><span class="code-lang">JSON</span></div>
+        <div class="code-block">
+          <span class="code-line indent-0"><span class="bracket">{</span></span>
+          <span class="code-line indent-1"><span class="key">"name"</span>: <span class="string">"John Doe"</span>,</span>
+          <span class="code-line indent-1"><span class="key">"description"</span>: <span class="string">"Patient has diabetes"</span></span>
+          <span class="code-line indent-0"><span class="bracket">}</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="grid-box">
+      <h4>Integer &amp; Decimal</h4>
+      <p>Whole and decimal numbers</p>
+      <div class="code-container">
+        <div class="code-header"><span class="code-title">Number Example</span><span class="code-lang">JSON</span></div>
+        <div class="code-block">
+          <span class="code-line indent-0"><span class="bracket">{</span></span>
+          <span class="code-line indent-1"><span class="key">"age"</span>: <span class="number">45</span>,</span>
+          <span class="code-line indent-1"><span class="key">"temperature"</span>: <span class="number">98.6</span>,</span>
+          <span class="code-line indent-1"><span class="key">"bloodPressure"</span>: <span class="number">120</span></span>
+          <span class="code-line indent-0"><span class="bracket">}</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="grid-box">
+      <h4>Boolean</h4>
+      <p>True or false values</p>
+      <div class="code-container">
+        <div class="code-header"><span class="code-title">Boolean Example</span><span class="code-lang">JSON</span></div>
+        <div class="code-block">
+          <span class="code-line indent-0"><span class="bracket">{</span></span>
+          <span class="code-line indent-1"><span class="key">"active"</span>: <span class="boolean">true</span>,</span>
+          <span class="code-line indent-1"><span class="key">"deceased"</span>: <span class="boolean">false</span></span>
+          <span class="code-line indent-0"><span class="bracket">}</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="grid-box">
+      <h4>Date &amp; DateTime</h4>
+      <p>ISO 8601 format dates</p>
+      <div class="code-container">
+        <div class="code-header"><span class="code-title">Date Example</span><span class="code-lang">JSON</span></div>
+        <div class="code-block">
+          <span class="code-line indent-0"><span class="bracket">{</span></span>
+          <span class="code-line indent-1"><span class="key">"birthDate"</span>: <span class="string">"1978-05-15"</span>,</span>
+          <span class="code-line indent-1"><span class="key">"effectiveDateTime"</span>: <span class="string">"2026-12-15T10:30:00Z"</span></span>
+          <span class="code-line indent-0"><span class="bracket">}</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Complex Data Types</h3>
+
+  <div class="example-box">
+    <h4>HumanName — Person's Name Structure</h4>
+    <p>Represents a person's name with various components including prefixes, given names, family name, and suffixes.</p>
+    <div class="fhir-view">
+      <div class="code-container">
+        <input type="radio" name="fdt-hn" id="fdt-hn-j" class="fhir-sr-only fhir-tab-json" checked>
+        <input type="radio" name="fdt-hn" id="fdt-hn-v" class="fhir-sr-only fhir-tab-vis">
+        <div class="code-header">
+          <span class="code-title">HumanName Example</span>
+          <div class="fhir-view-tabs">
+            <label class="fhir-lbl-json" for="fdt-hn-j">JSON</label>
+            <label class="fhir-lbl-vis" for="fdt-hn-v">Visualize UI</label>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--json">
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Patient"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"name"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-2"><span class="bracket">{</span></span>
+            <span class="code-line indent-3"><span class="key">"use"</span>: <span class="string">"official"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"family"</span>: <span class="string">"Smith"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"given"</span>: <span class="bracket">[</span><span class="string">"John"</span>, <span class="string">"Michael"</span><span class="bracket">]</span>,</span>
+            <span class="code-line indent-3"><span class="key">"prefix"</span>: <span class="bracket">[</span><span class="string">"Dr."</span><span class="bracket">]</span>,</span>
+            <span class="code-line indent-3"><span class="key">"suffix"</span>: <span class="bracket">[</span><span class="string">"Jr."</span><span class="bracket">]</span></span>
+            <span class="code-line indent-2"><span class="bracket">}</span></span>
+            <span class="code-line indent-1"><span class="bracket">]</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--visual">
+          <div class="visual-ui-container">
+            <div class="animated-visual" style="min-height: 14rem; padding: 1.25rem 0.5rem">
+              <div style="text-align: center; line-height: 1.6">
+                <span class="flow-box" style="background:#ffc107;color:#333">Dr.</span>
+                <span class="flow-box">John</span>
+                <span class="flow-box">Michael</span>
+                <span class="flow-box" style="background:#4caf50;color:#fff">Smith</span>
+                <span class="flow-box" style="background:#ff9800;color:#fff">Jr.</span>
+              </div>
+              <div class="fhir-meta-row">
+                <span class="fhir-meta-chip"><strong>Prefix:</strong> Dr.</span>
+                <span class="fhir-meta-chip"><strong>Given:</strong> John, Michael</span>
+                <span class="fhir-meta-chip"><strong>Family:</strong> Smith</span>
+                <span class="fhir-meta-chip"><strong>Suffix:</strong> Jr.</span>
+              </div>
+              <p style="text-align:center;margin:1rem 0 0;font-size:0.95rem"><strong>HumanName</strong> breaks down a person's name into structured components: prefix, given names, family name, and suffix.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h4>Address — Structured Postal Address</h4>
+    <p>Complete postal address with multiple lines, city, state, postal code, and country.</p>
+    <div class="fhir-view">
+      <div class="code-container">
+        <input type="radio" name="fdt-addr" id="fdt-addr-j" class="fhir-sr-only fhir-tab-json" checked>
+        <input type="radio" name="fdt-addr" id="fdt-addr-v" class="fhir-sr-only fhir-tab-vis">
+        <div class="code-header">
+          <span class="code-title">Address Example</span>
+          <div class="fhir-view-tabs">
+            <label class="fhir-lbl-json" for="fdt-addr-j">JSON</label>
+            <label class="fhir-lbl-vis" for="fdt-addr-v">Visualize UI</label>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--json">
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"address"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-2"><span class="bracket">{</span></span>
+            <span class="code-line indent-3"><span class="key">"use"</span>: <span class="string">"home"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"type"</span>: <span class="string">"physical"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"line"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-4"><span class="string">"123 Main Street"</span>,</span>
+            <span class="code-line indent-4"><span class="string">"Apt 4B"</span></span>
+            <span class="code-line indent-3"><span class="bracket">]</span>,</span>
+            <span class="code-line indent-3"><span class="key">"city"</span>: <span class="string">"Boston"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"state"</span>: <span class="string">"MA"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"postalCode"</span>: <span class="string">"02101"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"country"</span>: <span class="string">"USA"</span></span>
+            <span class="code-line indent-2"><span class="bracket">}</span></span>
+            <span class="code-line indent-1"><span class="bracket">]</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--visual">
+          <div class="visual-ui-container">
+            <div class="animated-visual" style="min-height: 12rem; padding: 0.75rem">
+              <div style="background:#fff;padding:1.25rem;border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,0.08);max-width:100%">
+                <div class="data-card" style="margin:0.5rem 0;padding:0.65rem 0.85rem"><strong>Line 1:</strong> 123 Main Street</div>
+                <div class="data-card" style="margin:0.5rem 0;padding:0.65rem 0.85rem"><strong>Line 2:</strong> Apt 4B</div>
+                <div class="data-card" style="margin:0.5rem 0;padding:0.65rem 0.85rem"><strong>City:</strong> Boston</div>
+                <div class="data-card" style="margin:0.5rem 0;padding:0.65rem 0.85rem"><strong>State:</strong> MA</div>
+                <div class="data-card" style="margin:0.5rem 0;padding:0.65rem 0.85rem"><strong>Postal Code:</strong> 02101</div>
+                <div class="data-card" style="margin:0.5rem 0;padding:0.65rem 0.85rem"><strong>Country:</strong> USA</div>
+              </div>
+              <p style="text-align:center;margin:1rem 0 0;font-size:0.95rem">An <strong>Address</strong> organizes location into lines, city, state, postal code, and country.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h4>ContactPoint — Communication Details</h4>
+    <p>Contact details such as phone numbers and email addresses with usage context.</p>
+    <div class="code-container">
+      <div class="code-header"><span class="code-title">ContactPoint Example</span><span class="code-lang">JSON</span></div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"telecom"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-2"><span class="bracket">{</span></span>
+        <span class="code-line indent-3"><span class="key">"system"</span>: <span class="string">"phone"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"value"</span>: <span class="string">"+1-617-555-1234"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"use"</span>: <span class="string">"mobile"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"rank"</span>: <span class="number">1</span></span>
+        <span class="code-line indent-2"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-2"><span class="bracket">{</span></span>
+        <span class="code-line indent-3"><span class="key">"system"</span>: <span class="string">"email"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"value"</span>: <span class="string">"john.smith@example.com"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"use"</span>: <span class="string">"work"</span></span>
+        <span class="code-line indent-2"><span class="bracket">}</span></span>
+        <span class="code-line indent-1"><span class="bracket">]</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h4>Period — Time Period</h4>
+    <p>A time period defined by a start and/or end date.</p>
+    <div class="code-container">
+      <div class="code-header"><span class="code-title">Period Example</span><span class="code-lang">JSON</span></div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"period"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"start"</span>: <span class="string">"2026-01-01"</span>,</span>
+        <span class="code-line indent-2"><span class="key">"end"</span>: <span class="string">"2026-12-31"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Special Data Types</h3>
+  <p>Special types are domain-specific structures used for healthcare measurements, ranges, and resource references.</p>
+
+  <div class="example-box">
+    <h4>Quantity — Measurements with Units</h4>
+    <p>Represents a measured amount with a value and unit. Commonly used for vital signs, lab results, medication dosages, and other measurements.</p>
+    <div class="code-container">
+      <div class="code-header"><span class="code-title">Quantity Examples</span><span class="code-lang">JSON</span></div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"valueQuantity"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"value"</span>: <span class="number">185</span>,</span>
+        <span class="code-line indent-2"><span class="key">"unit"</span>: <span class="string">"mg/dL"</span>,</span>
+        <span class="code-line indent-2"><span class="key">"system"</span>: <span class="string">"http://unitsofmeasure.org"</span>,</span>
+        <span class="code-line indent-2"><span class="key">"code"</span>: <span class="string">"mg/dL"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+    <div class="grid-boxes grid-boxes-2-col" style="margin-top:1rem">
+      <div class="grid-box">
+        <h4>Blood Pressure</h4>
+        <div class="code-container">
+          <div class="code-header"><span class="code-title">Systolic BP</span><span class="code-lang">JSON</span></div>
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"value"</span>: <span class="number">120</span>,</span>
+            <span class="code-line indent-1"><span class="key">"unit"</span>: <span class="string">"mmHg"</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="grid-box">
+        <h4>Medication Dosage</h4>
+        <div class="code-container">
+          <div class="code-header"><span class="code-title">Dose</span><span class="code-lang">JSON</span></div>
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"value"</span>: <span class="number">500</span>,</span>
+            <span class="code-line indent-1"><span class="key">"unit"</span>: <span class="string">"mg"</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h4>Range — Value Ranges</h4>
+    <p>Represents a range of values with a low and high boundary. Used for normal ranges, therapeutic ranges, age ranges, and other interval measurements.</p>
+    <div class="code-container">
+      <div class="code-header"><span class="code-title">Range Example — Normal Blood Pressure</span><span class="code-lang">JSON</span></div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"referenceRange"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-2"><span class="bracket">{</span></span>
+        <span class="code-line indent-3"><span class="key">"low"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-4"><span class="key">"value"</span>: <span class="number">90</span>,</span>
+        <span class="code-line indent-4"><span class="key">"unit"</span>: <span class="string">"mmHg"</span></span>
+        <span class="code-line indent-3"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-3"><span class="key">"high"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-4"><span class="key">"value"</span>: <span class="number">120</span>,</span>
+        <span class="code-line indent-4"><span class="key">"unit"</span>: <span class="string">"mmHg"</span></span>
+        <span class="code-line indent-3"><span class="bracket">}</span></span>
+        <span class="code-line indent-2"><span class="bracket">}</span></span>
+        <span class="code-line indent-1"><span class="bracket">]</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+    <div class="grid-boxes grid-boxes-2-col" style="margin-top:1rem">
+      <div class="grid-box">
+        <h4>Age Range</h4>
+        <div class="code-container">
+          <div class="code-header"><span class="code-title">Age Group</span><span class="code-lang">JSON</span></div>
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"low"</span>: <span class="bracket">{</span></span>
+            <span class="code-line indent-2"><span class="key">"value"</span>: <span class="number">18</span>,</span>
+            <span class="code-line indent-2"><span class="key">"unit"</span>: <span class="string">"years"</span></span>
+            <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+            <span class="code-line indent-1"><span class="key">"high"</span>: <span class="bracket">{</span></span>
+            <span class="code-line indent-2"><span class="key">"value"</span>: <span class="number">65</span>,</span>
+            <span class="code-line indent-2"><span class="key">"unit"</span>: <span class="string">"years"</span></span>
+            <span class="code-line indent-1"><span class="bracket">}</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="grid-box">
+        <h4>Lab Reference Range</h4>
+        <div class="code-container">
+          <div class="code-header"><span class="code-title">Glucose Normal Range</span><span class="code-lang">JSON</span></div>
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"low"</span>: <span class="bracket">{</span></span>
+            <span class="code-line indent-2"><span class="key">"value"</span>: <span class="number">70</span>,</span>
+            <span class="code-line indent-2"><span class="key">"unit"</span>: <span class="string">"mg/dL"</span></span>
+            <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+            <span class="code-line indent-1"><span class="key">"high"</span>: <span class="bracket">{</span></span>
+            <span class="code-line indent-2"><span class="key">"value"</span>: <span class="number">100</span>,</span>
+            <span class="code-line indent-2"><span class="key">"unit"</span>: <span class="string">"mg/dL"</span></span>
+            <span class="code-line indent-1"><span class="bracket">}</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h4>Reference — Linking Resources</h4>
+    <p>References connect FHIR resources together. They can be relative (same server), absolute (full URL), or logical (by identifier). This is how resources form relationships in FHIR.</p>
+    <div class="code-container">
+      <div class="code-header"><span class="code-title">Reference Examples</span><span class="code-lang">JSON</span></div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"subject"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"reference"</span>: <span class="string">"Patient/p1"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+    <div class="grid-boxes" style="margin-top:1rem">
+      <div class="grid-box">
+        <h4>Relative Reference</h4>
+        <p>References a resource on the same server</p>
+        <div class="code-container">
+          <div class="code-header"><span class="code-title">Same Server</span><span class="code-lang">JSON</span></div>
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"reference"</span>: <span class="string">"Patient/123"</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="grid-box">
+        <h4>Absolute Reference</h4>
+        <p>Full URL to a resource on any server</p>
+        <div class="code-container">
+          <div class="code-header"><span class="code-title">Cross-Server</span><span class="code-lang">JSON</span></div>
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"reference"</span>: <span class="string">"https://fhir.example.org/Patient/123"</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="grid-box">
+        <h4>Logical Reference</h4>
+        <p>References by identifier when ID is unknown</p>
+        <div class="code-container">
+          <div class="code-header"><span class="code-title">By Identifier</span><span class="code-lang">JSON</span></div>
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"identifier"</span>: <span class="bracket">{</span></span>
+            <span class="code-line indent-2"><span class="key">"system"</span>: <span class="string">"http://hospital.org/patients"</span>,</span>
+            <span class="code-line indent-2"><span class="key">"value"</span>: <span class="string">"MRN-12345"</span></span>
+            <span class="code-line indent-1"><span class="bracket">}</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="key-point" style="margin-top:1rem">
+      <h4>💡 Common Reference Patterns</h4>
+      <ul>
+        <li><strong>Observation.subject</strong> → References Patient</li>
+        <li><strong>Condition.subject</strong> → References Patient</li>
+        <li><strong>MedicationRequest.subject</strong> → References Patient</li>
+        <li><strong>Appointment.participant.actor</strong> → References Patient, Practitioner, or Location</li>
+        <li><strong>Encounter.subject</strong> → References Patient</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <h3>Summary: Special Types Usage</h3>
+    <div class="grid-boxes">
+      <div class="grid-box">
+        <h4>Quantity</h4>
+        <p>Use for:</p>
+        <ul>
+          <li>Vital signs (BP, temperature, heart rate)</li>
+          <li>Lab results (glucose, cholesterol)</li>
+          <li>Medication dosages</li>
+          <li>Any measurement with units</li>
+        </ul>
+      </div>
+      <div class="grid-box">
+        <h4>Range</h4>
+        <p>Use for:</p>
+        <ul>
+          <li>Normal/reference ranges</li>
+          <li>Therapeutic ranges</li>
+          <li>Age ranges</li>
+          <li>Any interval with low/high bounds</li>
+        </ul>
+      </div>
+      <div class="grid-box">
+        <h4>Reference</h4>
+        <p>Use for:</p>
+        <ul>
+          <li>Linking resources together</li>
+          <li>Creating relationships</li>
+          <li>Building resource graphs</li>
+          <li>Cross-referencing data</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+

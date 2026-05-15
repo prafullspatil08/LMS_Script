@@ -1,0 +1,155 @@
+<div class="content-card">
+  <h2>🩺 PractitionerRole Resource</h2>
+  <div class="key-point">
+    <h4>Scope and Usage</h4>
+    <p>
+      Represents the role, function, and organizational context in which a practitioner
+      provides healthcare services.
+    </p>
+    <p>
+      PractitionerRole defines how, where, and in what capacity a practitioner practices
+      within an organization: employment, permissions, specialties, locations, availability,
+      and services. It supports scheduling, access control, and workflow execution.
+    </p>
+  </div>
+
+  <h4>Key Fields</h4>
+  <ul>
+    <li><strong>practitioner:</strong> Reference to Practitioner (the person)</li>
+    <li><strong>organization:</strong> Organization where the role is performed</li>
+    <li><strong>code:</strong> Role performed (physician, care manager, nurse, and others)</li>
+    <li><strong>specialty:</strong> Clinical or functional specialty</li>
+    <li><strong>location:</strong> Physical or virtual practice locations</li>
+    <li><strong>telecom:</strong> Role-specific contact information</li>
+    <li><strong>availableTime:</strong> Availability and working hours</li>
+  </ul>
+
+  <div class="code-container">
+    <div class="code-header">
+      <span class="code-title">PractitionerRole Resource Example</span>
+      <span class="code-lang">JSON</span>
+    </div>
+    <div class="code-block">
+      <span class="code-line indent-0"><span class="bracket">{</span></span>
+      <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"PractitionerRole"</span>,</span>
+      <span class="code-line indent-1"><span class="key">"id"</span>: <span class="string">"practitionerrole-001"</span>,</span>
+      <span class="code-line indent-1"><span class="key">"practitioner"</span>: <span class="bracket">{</span></span>
+      <span class="code-line indent-2"><span class="key">"reference"</span>: <span class="string">"Practitioner/practitioner-001"</span></span>
+      <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+      <span class="code-line indent-1"><span class="key">"organization"</span>: <span class="bracket">{</span></span>
+      <span class="code-line indent-2"><span class="key">"reference"</span>: <span class="string">"Organization/org-123"</span></span>
+      <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+      <span class="code-line indent-1"><span class="key">"code"</span>: <span class="bracket">[</span></span>
+      <span class="code-line indent-2"><span class="bracket">{</span></span>
+      <span class="code-line indent-3"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+      <span class="code-line indent-4"><span class="bracket">{</span></span>
+      <span class="code-line indent-5"><span class="key">"system"</span>: <span class="string">"http://terminology.hl7.org/CodeSystem/practitioner-role"</span>,</span>
+      <span class="code-line indent-5"><span class="key">"code"</span>: <span class="string">"caremanager"</span>,</span>
+      <span class="code-line indent-5"><span class="key">"display"</span>: <span class="string">"Care Manager"</span></span>
+      <span class="code-line indent-4"><span class="bracket">}</span></span>
+      <span class="code-line indent-3"><span class="bracket">]</span></span>
+      <span class="code-line indent-2"><span class="bracket">}</span></span>
+      <span class="code-line indent-1"><span class="bracket">]</span>,</span>
+      <span class="code-line indent-1"><span class="key">"specialty"</span>: <span class="bracket">[</span> <span class="bracket">{</span> <span class="key">"text"</span>: <span class="string">"Remote Patient Monitoring"</span> <span class="bracket">}</span> <span class="bracket">]</span>,</span>
+      <span class="code-line indent-1"><span class="key">"telecom"</span>: <span class="bracket">[</span></span>
+      <span class="code-line indent-2"><span class="bracket">{</span></span>
+      <span class="code-line indent-3"><span class="key">"system"</span>: <span class="string">"phone"</span>,</span>
+      <span class="code-line indent-3"><span class="key">"value"</span>: <span class="string">"+1-555-123-4567"</span>,</span>
+      <span class="code-line indent-3"><span class="key">"use"</span>: <span class="string">"work"</span></span>
+      <span class="code-line indent-2"><span class="bracket">}</span></span>
+      <span class="code-line indent-1"><span class="bracket">]</span></span>
+      <span class="code-line indent-0"><span class="bracket">}</span></span>
+    </div>
+  </div>
+
+  <h3>Difference between Practitioner and PractitionerRole</h3>
+  <p>When to use which:</p>
+
+  <div class="compare-table-container">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th>Practitioner</th>
+          <th>PractitionerRole</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Represents</td>
+          <td>
+            <div class="cell-lines">
+              <div>The person (clinician identity)</div>
+              <div>Exists regardless of employment</div>
+            </div>
+          </td>
+          <td>
+            <div class="cell-lines">
+              <div>Job + organization context</div>
+              <div>Permissions + scope + capacity</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>Use when</td>
+          <td>
+            <div class="cell-lines">
+              <div>Storing identity of a clinician</div>
+              <div>Managing licenses, NPIs, credentials</div>
+            </div>
+          </td>
+          <td>
+            <div class="cell-lines">
+              <div>Assigning a practitioner to an organization</div>
+              <div>Defining access, permissions, or scope</div>
+              <div>Modeling PCP vs Care Manager vs Specialist</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>Captures</td>
+          <td>
+            <div class="cell-lines">
+              <div>Name, identifiers, credentials</div>
+              <div>Qualifications</div>
+            </div>
+          </td>
+          <td>
+            <div class="cell-lines">
+              <div>Role, specialty, locations, telecom</div>
+              <div>Availability, services, org-specific details</div>
+              <div>Supports multi-tenant systems</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>Workflow references</td>
+          <td>
+            <div class="cell-lines">
+              <div>Prefer not to reference directly in workflows</div>
+            </div>
+          </td>
+          <td>
+            <div class="cell-lines">
+              <div>Reference in Encounter, Appointment, CareTeam, Task</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>Best practice</td>
+          <td>
+            <div class="cell-lines">
+              <div>Create one Practitioner per person</div>
+            </div>
+          </td>
+          <td>
+            <div class="cell-lines">
+              <div>Create one PractitionerRole per organization–role combination</div>
+              <div>Reference PractitionerRole in workflows</div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

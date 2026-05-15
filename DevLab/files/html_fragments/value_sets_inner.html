@@ -1,0 +1,217 @@
+<div class="content-card">
+  <h2>📋 Value Sets</h2>
+
+  <h3>What is a Value Set?</h3>
+  <p>
+    A Value Set is a curated collection of codes from one or more Code Systems. It
+    defines which specific codes are valid for a particular use case or context.
+  </p>
+
+  <div class="highlight">
+    <h4>Code System vs Value Set</h4>
+    <p><strong>Code System:</strong> All possible codes in a terminology (the full dictionary).</p>
+    <p><strong>Value Set:</strong> Which codes from one or more code systems are allowed in a specific context (selected entries).</p>
+  </div>
+
+  <div class="visual-diagram">
+    <h4 style="width: 100%; text-align: center; margin: 0 0 0.5rem">Value Set Composition</h4>
+    <div class="box">SNOMED CT</div>
+    <span class="arrow">+</span>
+    <div class="box">LOINC</div>
+    <span class="arrow">+</span>
+    <div class="box">ICD-10</div>
+    <span class="arrow">=</span>
+    <div class="box">Custom Value Set</div>
+  </div>
+
+  <h3>Why Use Value Sets?</h3>
+  <div class="grid-boxes">
+    <div class="grid-box">
+      <h4>Constrain Choices</h4>
+      <p>Limit codes to only those relevant for a specific field or purpose.</p>
+    </div>
+    <div class="grid-box">
+      <h4>Combine Systems</h4>
+      <p>Pull codes from multiple code systems into one logical grouping.</p>
+    </div>
+    <div class="grid-box">
+      <h4>Versioning</h4>
+      <p>Manage changes in allowed codes over time.</p>
+    </div>
+    <div class="grid-box">
+      <h4>Reusability</h4>
+      <p>Share common value sets across applications.</p>
+    </div>
+  </div>
+
+  <h3>Value Set Structure</h3>
+  <div class="table-scroll">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Element</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>URL</strong></td>
+          <td>Unique canonical identifier for the value set</td>
+        </tr>
+        <tr>
+          <td><strong>Compose</strong></td>
+          <td>Defines which codes to include from which systems</td>
+        </tr>
+        <tr>
+          <td><strong>Include</strong></td>
+          <td>Codes to include from specified code systems</td>
+        </tr>
+        <tr>
+          <td><strong>Exclude</strong></td>
+          <td>Codes to explicitly exclude (optional)</td>
+        </tr>
+        <tr>
+          <td><strong>Expansion</strong></td>
+          <td>The complete list of codes after processing compose rules</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Simple Value Set Example</h3>
+  <div class="example-box">
+    <h4>Administrative Gender Value Set</h4>
+    <p>Valid codes for patient administrative gender:</p>
+    <div class="fhir-view">
+      <div class="code-container">
+        <input type="radio" name="term-vs" id="term-vs-j" class="fhir-sr-only fhir-tab-json" checked>
+        <input type="radio" name="term-vs" id="term-vs-v" class="fhir-sr-only fhir-tab-vis">
+        <div class="code-header">
+          <span class="code-title">Gender ValueSet Resource</span>
+          <div class="fhir-view-tabs">
+            <label class="fhir-lbl-json" for="term-vs-j">JSON</label>
+            <label class="fhir-lbl-vis" for="term-vs-v">Visualize UI</label>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--json">
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"ValueSet"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"url"</span>: <span class="string">"http://example.org/fhir/ValueSet/administrative-gender"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"name"</span>: <span class="string">"AdministrativeGender"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"title"</span>: <span class="string">"Administrative Gender"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"status"</span>: <span class="string">"active"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"description"</span>: <span class="string">"Valid codes for patient gender"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"compose"</span>: <span class="bracket">{</span></span>
+            <span class="code-line indent-2"><span class="key">"include"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-3"><span class="bracket">{</span></span>
+            <span class="code-line indent-4"><span class="key">"system"</span>: <span class="string">"http://hl7.org/fhir/administrative-gender"</span>,</span>
+            <span class="code-line indent-4"><span class="key">"concept"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-5"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"male"</span>, <span class="key">"display"</span>: <span class="string">"Male"</span> <span class="bracket">}</span>,</span>
+            <span class="code-line indent-5"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"female"</span>, <span class="key">"display"</span>: <span class="string">"Female"</span> <span class="bracket">}</span>,</span>
+            <span class="code-line indent-5"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"other"</span>, <span class="key">"display"</span>: <span class="string">"Other"</span> <span class="bracket">}</span>,</span>
+            <span class="code-line indent-5"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"unknown"</span>, <span class="key">"display"</span>: <span class="string">"Unknown"</span> <span class="bracket">}</span></span>
+            <span class="code-line indent-4"><span class="bracket">]</span></span>
+            <span class="code-line indent-3"><span class="bracket">}</span></span>
+            <span class="code-line indent-2"><span class="bracket">]</span></span>
+            <span class="code-line indent-1"><span class="bracket">}</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--visual">
+          <div class="visual-ui-container">
+            <p style="margin: 0 0 0.75rem; font-weight: 600; text-align: center">Allowed codes (subset)</p>
+            <div class="fhir-meta-row">
+              <span class="fhir-meta-chip"><strong>male</strong> — Male</span>
+              <span class="fhir-meta-chip"><strong>female</strong> — Female</span>
+              <span class="fhir-meta-chip"><strong>other</strong> — Other</span>
+              <span class="fhir-meta-chip"><strong>unknown</strong> — Unknown</span>
+            </div>
+            <p style="text-align: center; margin: 1rem 0 0; font-size: 0.9rem; color: #475569">
+              <strong>compose.include</strong> pulls only these concepts from the administrative-gender code system.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Complex Value Set — Multiple Systems</h3>
+  <div class="example-box">
+    <h4>Diabetes Diagnosis Value Set</h4>
+    <p>Diabetes-related codes from more than one code system:</p>
+    <div class="fhir-view">
+      <div class="code-container">
+        <input type="radio" name="term-vsc" id="term-vsc-j" class="fhir-sr-only fhir-tab-json" checked>
+        <input type="radio" name="term-vsc" id="term-vsc-v" class="fhir-sr-only fhir-tab-vis">
+        <div class="code-header">
+          <span class="code-title">Multi-System ValueSet</span>
+          <div class="fhir-view-tabs">
+            <label class="fhir-lbl-json" for="term-vsc-j">JSON</label>
+            <label class="fhir-lbl-vis" for="term-vsc-v">Visualize UI</label>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--json">
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"ValueSet"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"url"</span>: <span class="string">"http://example.org/fhir/ValueSet/diabetes-conditions"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"name"</span>: <span class="string">"DiabetesConditions"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"title"</span>: <span class="string">"Diabetes Conditions"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"status"</span>: <span class="string">"active"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"description"</span>: <span class="string">"Codes for diabetes diagnoses"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"compose"</span>: <span class="bracket">{</span></span>
+            <span class="code-line indent-2"><span class="key">"include"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-3"><span class="bracket">{</span></span>
+            <span class="code-line indent-4"><span class="key">"system"</span>: <span class="string">"http://snomed.info/sct"</span>,</span>
+            <span class="code-line indent-4"><span class="key">"concept"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-5"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"73211009"</span>, <span class="key">"display"</span>: <span class="string">"Diabetes mellitus"</span> <span class="bracket">}</span>,</span>
+            <span class="code-line indent-5"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"44054006"</span>, <span class="key">"display"</span>: <span class="string">"Type 2 diabetes mellitus"</span> <span class="bracket">}</span></span>
+            <span class="code-line indent-4"><span class="bracket">]</span></span>
+            <span class="code-line indent-3"><span class="bracket">}</span>,</span>
+            <span class="code-line indent-3"><span class="bracket">{</span></span>
+            <span class="code-line indent-4"><span class="key">"system"</span>: <span class="string">"http://hl7.org/fhir/sid/icd-10"</span>,</span>
+            <span class="code-line indent-4"><span class="key">"concept"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-5"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"E11"</span>, <span class="key">"display"</span>: <span class="string">"Type 2 diabetes mellitus"</span> <span class="bracket">}</span>,</span>
+            <span class="code-line indent-5"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"E10"</span>, <span class="key">"display"</span>: <span class="string">"Type 1 diabetes mellitus"</span> <span class="bracket">}</span></span>
+            <span class="code-line indent-4"><span class="bracket">]</span></span>
+            <span class="code-line indent-3"><span class="bracket">}</span></span>
+            <span class="code-line indent-2"><span class="bracket">]</span></span>
+            <span class="code-line indent-1"><span class="bracket">}</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--visual">
+          <div class="visual-ui-container">
+            <div class="grid-boxes grid-boxes-2-col" style="margin: 0">
+              <div class="grid-box">
+                <h4 style="margin-top: 0">From SNOMED CT</h4>
+                <div class="data-card" style="padding: 0.5rem; margin: 0.35rem 0">73211009 — Diabetes mellitus</div>
+                <div class="data-card" style="padding: 0.5rem; margin: 0.35rem 0">44054006 — Type 2 diabetes mellitus</div>
+              </div>
+              <div class="grid-box">
+                <h4 style="margin-top: 0">From ICD-10</h4>
+                <div class="data-card" style="padding: 0.5rem; margin: 0.35rem 0">E11 — Type 2 diabetes mellitus</div>
+                <div class="data-card" style="padding: 0.5rem; margin: 0.35rem 0">E10 — Type 1 diabetes mellitus</div>
+              </div>
+            </div>
+            <p style="text-align: center; margin: 0.85rem 0 0; font-size: 0.9rem; color: #475569">
+              Two entries under <strong>compose.include</strong> — one per code system — union into one value set.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-point">
+    <h4>Best Practices</h4>
+    <ul>
+      <li>Use existing standard value sets when available</li>
+      <li>Create custom value sets only when needed</li>
+      <li>Document the purpose clearly</li>
+      <li>Version your value sets properly</li>
+      <li>Use filters for large code systems</li>
+    </ul>
+  </div>
+</div>

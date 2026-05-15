@@ -1,0 +1,111 @@
+<div class="content-card">
+  <h2>🔗 References &amp; Relationships</h2>
+
+  <h3>How Resources Connect</h3>
+  <p>
+    FHIR resources do not exist in isolation. They form a graph where resources reference
+    each other. FHIR uses <strong>References</strong> to link resources by identity instead
+    of embedding full resource payloads everywhere.
+  </p>
+
+  <div class="example-box">
+    <h4>Reference Structure</h4>
+    <div class="code-container">
+      <div class="code-header">
+        <span class="code-title">Reference Example</span>
+        <span class="code-lang">JSON</span>
+      </div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"subject"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"reference"</span>: <span class="string">"Patient/p1"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+
+    <h4>Reference Formats</h4>
+    <div class="grid-boxes">
+      <div class="grid-box">
+        <h4>Relative Reference</h4>
+        <p><code class="fhir-code-inline">Patient/123</code></p>
+        <p>Same FHIR server base as the containing resource.</p>
+      </div>
+      <div class="grid-box">
+        <h4>Absolute Reference</h4>
+        <p><code class="fhir-code-inline">https://fhir.example.org/Patient/123</code></p>
+        <p>Full URL to a resource on a specific server.</p>
+      </div>
+      <div class="grid-box">
+        <h4>Logical Reference</h4>
+        <p><code class="fhir-code-inline">Reference.identifier</code> when the literal id is unknown.</p>
+        <p>Use an Identifier (system + value) instead of a literal reference string.</p>
+      </div>
+    </div>
+  </div>
+
+  <h4>Common Relationships</h4>
+  <div class="visual-diagram fhir-diagram-stack">
+    <div class="fhir-diagram-row">
+      <div class="box">Observation</div>
+      <span class="arrow">→</span>
+      <div class="box">Patient</div>
+    </div>
+    <div class="fhir-diagram-row">
+      <div class="box">Appointment</div>
+      <span class="arrow">→</span>
+      <div class="box">Patient</div>
+      <span class="arrow">+</span>
+      <div class="box">Practitioner</div>
+    </div>
+    <div class="fhir-diagram-row">
+      <div class="box">Encounter</div>
+      <span class="arrow">→</span>
+      <div class="box">Patient</div>
+    </div>
+    <div class="fhir-diagram-row">
+      <div class="box">Condition</div>
+      <span class="arrow">→</span>
+      <div class="box">Patient</div>
+    </div>
+  </div>
+
+  <div class="grid-boxes grid-boxes-2-col">
+    <div class="grid-box">
+      <h4>Observation → Patient</h4>
+      <p>Observations usually have a <strong>subject</strong> (often Patient) linking measurements to a person.</p>
+    </div>
+    <div class="grid-box">
+      <h4>Appointment → Patient + Practitioner</h4>
+      <p>Appointments connect participants (who), timing (when), and often location (where).</p>
+    </div>
+    <div class="grid-box">
+      <h4>Encounter → Patient</h4>
+      <p>Encounters represent interactions with the healthcare system for a given patient.</p>
+    </div>
+    <div class="grid-box">
+      <h4>Condition → Patient</h4>
+      <p>Problems and diagnoses are tied to a patient to build longitudinal clinical context.</p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <h4>Think of FHIR as a Linked Graph</h4>
+    <p>
+      FHIR models healthcare as a graph of resources, not a single wide table. References
+      connect nodes so workflows and queries can traverse relationships safely.
+    </p>
+  </div>
+
+  <h3>Wrap-Up</h3>
+  <div class="highlight">
+    <h4>Key Takeaways</h4>
+    <ul>
+      <li><strong>Resources are building blocks</strong> — they represent real-world healthcare concepts.</li>
+      <li><strong>Standard structure</strong> — resourceType, id, meta, plus resource-specific fields.</li>
+      <li><strong>Categories</strong> — Foundation, clinical, administrative, financial, infrastructure, and others.</li>
+      <li><strong>Clinical data is connected</strong> — references link resources into meaningful graphs.</li>
+      <li><strong>Relationships enable workflows</strong> — understanding links unlocks scheduling, reporting, and care coordination.</li>
+    </ul>
+  </div>
+</div>

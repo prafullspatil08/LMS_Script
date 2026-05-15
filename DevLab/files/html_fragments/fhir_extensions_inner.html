@@ -1,0 +1,58 @@
+<div class="content-card">
+  <h2>🔌 FHIR Extensions</h2>
+
+  <h3>Understanding Extensions</h3>
+  <div class="highlight">
+    <h4>Definition</h4>
+    <p>
+      Extensions let you represent data that is not defined in the base FHIR specification,
+      using a consistent pattern so implementations stay standards-based.
+    </p>
+  </div>
+
+  <h3>Why Extensions Exist</h3>
+  <ul>
+    <li>FHIR follows an 80/20 design: core elements cover common cases</li>
+    <li>Not every use case fits the base resource model</li>
+    <li>Extensions add flexibility without replacing the standard model</li>
+  </ul>
+
+  <h3>Key Rules</h3>
+  <div class="key-point">
+    <p>Prefer standard elements when they exist; use extensions when there is no suitable core path.</p>
+    <p>Each extension instance must have:</p>
+    <ul>
+      <li>A <strong>url</strong> — globally unique identifier for the extension definition</li>
+      <li>A <strong>value[x]</strong> — one of the allowed value types for that extension</li>
+    </ul>
+  </div>
+
+  <h3>Example</h3>
+  <div class="example-box">
+    <h4>Patient with Extension</h4>
+    <div class="code-container">
+      <div class="code-header">
+        <span class="code-title">Patient.extension Example</span>
+        <span class="code-lang">JSON</span>
+      </div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Patient"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"id"</span>: <span class="string">"patient-with-extension"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"name"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-2"><span class="bracket">{</span></span>
+        <span class="code-line indent-3"><span class="key">"family"</span>: <span class="string">"Doe"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"given"</span>: <span class="bracket">[</span><span class="string">"John"</span><span class="bracket">]</span></span>
+        <span class="code-line indent-2"><span class="bracket">}</span></span>
+        <span class="code-line indent-1"><span class="bracket">]</span>,</span>
+        <span class="code-line indent-1"><span class="key">"extension"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-2"><span class="bracket">{</span></span>
+        <span class="code-line indent-3"><span class="key">"url"</span>: <span class="string">"http://example.org/fhir/StructureDefinition/patient-preferredLanguage"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"valueCode"</span>: <span class="string">"en"</span></span>
+        <span class="code-line indent-2"><span class="bracket">}</span></span>
+        <span class="code-line indent-1"><span class="bracket">]</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+  </div>
+</div>

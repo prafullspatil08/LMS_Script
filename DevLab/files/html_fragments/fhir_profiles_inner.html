@@ -1,0 +1,39 @@
+<div class="content-card">
+  <h2>📋 FHIR Profiles</h2>
+
+  <h3>Understanding Profiles</h3>
+  <div class="highlight">
+    <h4>Definition</h4>
+    <p>
+      A profile is a customized constraint on a base FHIR resource to meet specific
+      implementation or business requirements.
+    </p>
+  </div>
+
+  <h3>What Profiles Can Do</h3>
+  <ul>
+    <li>Restrict cardinality (for example change 0..1 to 1..1)</li>
+    <li>Fix or bind values (for example gender limited to specific codes)</li>
+    <li>Limit allowed data types</li>
+    <li>Define required elements</li>
+    <li>Introduce or require extensions where needed</li>
+  </ul>
+
+  <h3>Example</h3>
+  <div class="example-box">
+    <h4>Base resource: Patient</h4>
+    <h4>Profile: TodayHealthPatientProfile</h4>
+    <ul>
+      <li><strong>Patient.birthDate</strong> → mandatory (1..1)</li>
+      <li><strong>Patient.identifier</strong> → must include MRN</li>
+      <li><strong>Patient.telecom</strong> → at least one phone number required</li>
+    </ul>
+  </div>
+
+  <h3>Key Characteristics</h3>
+  <ul>
+    <li>Profiles are expressed using <strong>StructureDefinition</strong></li>
+    <li>They do not create new resources; they constrain existing ones</li>
+    <li>Profiles support predictable interoperability between systems</li>
+  </ul>
+</div>

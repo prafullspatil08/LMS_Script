@@ -12,6 +12,41 @@ import time
 
 SKIP_UPDATING = False  # Set to True to skip updating existing content
 
+# Retries for flaky TLS to some Canvas hosts (e.g. RECORD_LAYER_FAILURE).
+_CANVAS_RETRY_ATTEMPTS = 12
+_CANVAS_RETRY_BASE_S = 0.55
+
+
+def _request_with_retries(
+    method: str,
+    url: str,
+    headers: Dict[str, str],
+    *,
+    json_body: Optional[Dict] = None,
+    params: Optional[Dict] = None,
+) -> requests.Response:
+    last_exc: Optional[Exception] = None
+    for attempt in range(_CANVAS_RETRY_ATTEMPTS):
+        try:
+            kwargs: Dict[str, Any] = {"headers": headers, "timeout": 120}
+            if json_body is not None:
+                kwargs["json"] = json_body
+            if params is not None:
+                kwargs["params"] = params
+            return requests.request(method.upper(), url, **kwargs)
+        except (
+            requests.exceptions.SSLError,
+            requests.exceptions.ConnectionError,
+            requests.exceptions.Timeout,
+        ) as e:
+            last_exc = e
+            if attempt < _CANVAS_RETRY_ATTEMPTS - 1:
+                delay = _CANVAS_RETRY_BASE_S * (2**attempt)
+                print(f"[retry] {method} {url[:72]}… network error, sleep {delay:.1f}s ({e!s})")
+                time.sleep(delay)
+    assert last_exc is not None
+    raise last_exc
+
 @dataclass
 class CanvasConfig:
     """Configuration for Canvas API connection"""
@@ -41,14 +76,21 @@ class CanvasAPI:
             url = self.base_url.rstrip('/')
         
         try:
-            if method.upper() == 'GET':
-                response = requests.get(url, headers=self.config.headers)
-            elif method.upper() == 'POST':
-                response = requests.post(url, headers=self.config.headers, json=data)
-            elif method.upper() == 'PUT':
-                response = requests.put(url, headers=self.config.headers, json=data)
-            elif method.upper() == 'DELETE':
-                response = requests.delete(url, headers=self.config.headers)
+            m = method.upper()
+            if m == 'GET':
+                response = _request_with_retries('GET', url, self.config.headers)
+            elif m == 'POST':
+                response = _request_with_retries(
+                    'POST', url, self.config.headers, json_body=data
+                )
+            elif m == 'PUT':
+                response = _request_with_retries(
+                    'PUT', url, self.config.headers, json_body=data
+                )
+            elif m == 'DELETE':
+                response = _request_with_retries('DELETE', url, self.config.headers)
+            else:
+                raise ValueError(f'Unsupported HTTP method: {method}')
             
             response.raise_for_status()
             return response.json() if response.content else {}
@@ -66,7 +108,9 @@ class CanvasAPI:
         params = params or {}
         params['per_page'] = 100
         while url:
-            response = requests.get(url, headers=self.config.headers, params=params)
+            response = _request_with_retries(
+                'GET', url, self.config.headers, params=params
+            )
             response.raise_for_status()
             results.extend(response.json())
             link = response.headers.get('Link', '')
@@ -138,6 +182,18 @@ class CanvasAPI:
     def get_discussion(self, discussion_id: int) -> dict:
         """Fetch a discussion topic by its id"""
         return self._make_request('GET', f'discussion_topics/{discussion_id}')
+
+    def delete_module(self, module_id: int) -> Dict:
+        """Delete a course module (and its module items)."""
+        return self._make_request('DELETE', f'modules/{module_id}', None)
+
+    def delete_quiz(self, quiz_id: int) -> Dict:
+        """Delete a quiz in the course."""
+        return self._make_request('DELETE', f'quizzes/{quiz_id}', None)
+
+    def update_module(self, module_id: int, module_fields: Dict) -> Dict:
+        """Partially update a module (e.g. clear prerequisites)."""
+        return self._make_request('PUT', f'modules/{module_id}', {'module': module_fields})
 
 class CourseContentCreator:
     """Main class for creating structured course content"""

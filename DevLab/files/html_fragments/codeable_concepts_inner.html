@@ -1,0 +1,202 @@
+<div class="content-card">
+  <h2>💡 Codeable Concepts</h2>
+
+  <h3>What is a CodeableConcept?</h3>
+  <p>
+    A CodeableConcept represents a value that can be coded using one or more coding
+    systems. It allows expressing the same medical concept in multiple terminologies
+    at the same time.
+  </p>
+
+  <div class="highlight">
+    <h4>Think of it as</h4>
+    <p>
+      A concept that can be described using codes from different medical terminologies
+      (LOINC, SNOMED CT, ICD-10, and others) plus a human-readable text description.
+    </p>
+    <p style="margin-top: 1rem">
+      <strong>Example:</strong> “Diabetes” can be represented in SNOMED CT, ICD-10, and
+      your hospital’s internal coding system — all at once.
+    </p>
+  </div>
+
+  <h3>CodeableConcept Structure</h3>
+  <div class="table-scroll">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Element</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>coding</strong></td>
+          <td>Array</td>
+          <td>Array of Coding objects from different code systems</td>
+        </tr>
+        <tr>
+          <td><strong>text</strong></td>
+          <td>String</td>
+          <td>Human-readable plain text representation</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Complete CodeableConcept Example</h3>
+  <div class="example-box">
+    <h4>Diabetes Diagnosis — Multiple Coding Systems</h4>
+    <p>
+      This example shows how a single diagnosis can be represented in three different
+      coding systems:
+    </p>
+    <div class="fhir-view">
+      <div class="code-container">
+        <input type="radio" name="term-cc" id="term-cc-j" class="fhir-sr-only fhir-tab-json" checked>
+        <input type="radio" name="term-cc" id="term-cc-v" class="fhir-sr-only fhir-tab-vis">
+        <div class="code-header">
+          <span class="code-title">Diabetes Coded Three Ways</span>
+          <div class="fhir-view-tabs">
+            <label class="fhir-lbl-json" for="term-cc-j">JSON</label>
+            <label class="fhir-lbl-vis" for="term-cc-v">Visualize UI</label>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--json">
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"code"</span>: <span class="bracket">{</span></span>
+            <span class="code-line indent-2"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-3"><span class="bracket">{</span></span>
+            <span class="code-line indent-4"><span class="key">"system"</span>: <span class="string">"http://snomed.info/sct"</span>,</span>
+            <span class="code-line indent-4"><span class="key">"code"</span>: <span class="string">"73211009"</span>,</span>
+            <span class="code-line indent-4"><span class="key">"display"</span>: <span class="string">"Diabetes mellitus"</span></span>
+            <span class="code-line indent-3"><span class="bracket">}</span>,</span>
+            <span class="code-line indent-3"><span class="bracket">{</span></span>
+            <span class="code-line indent-4"><span class="key">"system"</span>: <span class="string">"http://hl7.org/fhir/sid/icd-10"</span>,</span>
+            <span class="code-line indent-4"><span class="key">"code"</span>: <span class="string">"E11"</span>,</span>
+            <span class="code-line indent-4"><span class="key">"display"</span>: <span class="string">"Type 2 diabetes mellitus"</span></span>
+            <span class="code-line indent-3"><span class="bracket">}</span>,</span>
+            <span class="code-line indent-3"><span class="bracket">{</span></span>
+            <span class="code-line indent-4"><span class="key">"system"</span>: <span class="string">"http://hospital.example.org/codes"</span>,</span>
+            <span class="code-line indent-4"><span class="key">"code"</span>: <span class="string">"DM-002"</span>,</span>
+            <span class="code-line indent-4"><span class="key">"display"</span>: <span class="string">"Diabetes Type 2"</span></span>
+            <span class="code-line indent-3"><span class="bracket">}</span></span>
+            <span class="code-line indent-2"><span class="bracket">]</span>,</span>
+            <span class="code-line indent-2"><span class="key">"text"</span>: <span class="string">"Type 2 Diabetes Mellitus"</span></span>
+            <span class="code-line indent-1"><span class="bracket">}</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--visual">
+          <div class="visual-ui-container">
+            <div class="animated-visual" style="padding: 0.5rem 0">
+              <p style="margin: 0 0 0.75rem; font-weight: 600; text-align: center">Same concept, three codings</p>
+              <div class="fhir-meta-row" style="justify-content: flex-start; flex-direction: column; align-items: stretch">
+                <span class="fhir-meta-chip"><strong>SNOMED CT</strong> — 73211009 — Diabetes mellitus</span>
+                <span class="fhir-meta-chip"><strong>ICD-10</strong> — E11 — Type 2 diabetes mellitus</span>
+                <span class="fhir-meta-chip"><strong>Local</strong> — DM-002 — Diabetes Type 2</span>
+              </div>
+              <div class="fhir-id-card" style="margin-top: 1rem">
+                <h5>text (human-readable)</h5>
+                <p class="fhir-id-value" style="font-size: 1.05rem">Type 2 Diabetes Mellitus</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Why Multiple Codings?</h3>
+  <div class="grid-boxes">
+    <div class="grid-box">
+      <h4>Interoperability</h4>
+      <p>Different healthcare systems use different terminologies. Multiple codings help your data work across them.</p>
+    </div>
+    <div class="grid-box">
+      <h4>Specificity</h4>
+      <p>Some code systems are more detailed than others. You can provide both general and specific codes.</p>
+    </div>
+    <div class="grid-box">
+      <h4>Regional Requirements</h4>
+      <p>Countries or regions may require specific coding systems for legal or regulatory purposes.</p>
+    </div>
+    <div class="grid-box">
+      <h4>Billing vs Clinical</h4>
+      <p>For example, ICD codes for billing and insurance, SNOMED CT for detailed clinical documentation.</p>
+    </div>
+  </div>
+
+  <h3>More CodeableConcept Examples</h3>
+
+  <div class="example-box">
+    <h4>Blood Type</h4>
+    <div class="fhir-view">
+      <div class="code-container">
+        <input type="radio" name="term-bt" id="term-bt-j" class="fhir-sr-only fhir-tab-json" checked>
+        <input type="radio" name="term-bt" id="term-bt-v" class="fhir-sr-only fhir-tab-vis">
+        <div class="code-header">
+          <span class="code-title">Blood Type A+</span>
+          <div class="fhir-view-tabs">
+            <label class="fhir-lbl-json" for="term-bt-j">JSON</label>
+            <label class="fhir-lbl-vis" for="term-bt-v">Visualize UI</label>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--json">
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-2"><span class="bracket">{</span></span>
+            <span class="code-line indent-3"><span class="key">"system"</span>: <span class="string">"http://snomed.info/sct"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"code"</span>: <span class="string">"112144000"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"display"</span>: <span class="string">"Blood group A Rh(D) positive"</span></span>
+            <span class="code-line indent-2"><span class="bracket">}</span></span>
+            <span class="code-line indent-1"><span class="bracket">]</span>,</span>
+            <span class="code-line indent-1"><span class="key">"text"</span>: <span class="string">"A positive"</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--visual">
+          <div class="visual-ui-container">
+            <div class="fhir-id-card" style="text-align: center">
+              <h5>Display text</h5>
+              <p class="fhir-id-value" style="font-size: 1.35rem">A positive</p>
+              <div class="fhir-meta-row" style="margin-top: 0.75rem">
+                <span class="fhir-meta-chip">SNOMED 112144000 — Blood group A Rh(D) positive</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h4>Medication — Aspirin</h4>
+    <div class="code-container">
+      <div class="code-header">
+        <span class="code-title">Aspirin in Multiple Systems</span>
+        <span class="code-lang">JSON</span>
+      </div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-2"><span class="bracket">{</span></span>
+        <span class="code-line indent-3"><span class="key">"system"</span>: <span class="string">"http://www.nlm.nih.gov/research/umls/rxnorm"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"code"</span>: <span class="string">"1191"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"display"</span>: <span class="string">"Aspirin"</span></span>
+        <span class="code-line indent-2"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-2"><span class="bracket">{</span></span>
+        <span class="code-line indent-3"><span class="key">"system"</span>: <span class="string">"http://snomed.info/sct"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"code"</span>: <span class="string">"387458008"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"display"</span>: <span class="string">"Aspirin (substance)"</span></span>
+        <span class="code-line indent-2"><span class="bracket">}</span></span>
+        <span class="code-line indent-1"><span class="bracket">]</span>,</span>
+        <span class="code-line indent-1"><span class="key">"text"</span>: <span class="string">"Aspirin 81mg"</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+  </div>
+</div>

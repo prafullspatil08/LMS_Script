@@ -1,0 +1,207 @@
+<div class="content-card">
+  <h2>🏥 Patient Story: Ravi's Dengue Hospital Visit</h2>
+
+  <div class="highlight">
+    <h3>The Story Begins</h3>
+    <p>
+      Meet <strong>Ravi Kumar</strong>, a <strong>32-year-old male</strong> who arrives at
+      <strong>City General Hospital</strong> with high-grade fever, severe body pain, headache,
+      and nausea for the last three days.
+    </p>
+    <p>
+      Follow Ravi's dengue journey and see how each clinical event can be represented with FHIR resources.
+    </p>
+  </div>
+
+  <h3>Step 1: Patient Registration</h3>
+  <div class="example-box">
+    <h4>Story</h4>
+    <p>At registration, Ravi's demographic details are captured and a unique patient record is created.</p>
+    <h4>FHIR Resource: Patient</h4>
+    <div class="code-container">
+      <div class="code-header">
+        <span class="code-title">Patient Registration</span>
+        <span class="code-lang">JSON</span>
+      </div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Patient"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"id"</span>: <span class="string">"patient-ravi-kumar"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"name"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-2"><span class="bracket">{</span></span>
+        <span class="code-line indent-3"><span class="key">"use"</span>: <span class="string">"official"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"family"</span>: <span class="string">"Kumar"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"given"</span>: <span class="bracket">[</span><span class="string">"Ravi"</span><span class="bracket">]</span></span>
+        <span class="code-line indent-2"><span class="bracket">}</span></span>
+        <span class="code-line indent-1"><span class="bracket">]</span>,</span>
+        <span class="code-line indent-1"><span class="key">"gender"</span>: <span class="string">"male"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"birthDate"</span>: <span class="string">"1993-06-15"</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Step 2: Symptoms &amp; Clinical Impression Recorded</h3>
+  <div class="example-box">
+    <h4>Story</h4>
+    <p>The physician records suspected dengue based on fever, myalgia, and headache.</p>
+    <h4>FHIR Resource: Condition</h4>
+    <div class="code-container">
+      <div class="code-header">
+        <span class="code-title">Suspected Diagnosis</span>
+        <span class="code-lang">JSON</span>
+      </div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Condition"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"id"</span>: <span class="string">"condition-suspected-dengue"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"clinicalStatus"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-3"><span class="bracket">{</span></span>
+        <span class="code-line indent-4"><span class="key">"system"</span>: <span class="string">"http://terminology.hl7.org/CodeSystem/condition-clinical"</span>,</span>
+        <span class="code-line indent-4"><span class="key">"code"</span>: <span class="string">"active"</span></span>
+        <span class="code-line indent-3"><span class="bracket">}</span></span>
+        <span class="code-line indent-2"><span class="bracket">]</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-1"><span class="key">"verificationStatus"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-3"><span class="bracket">{</span></span>
+        <span class="code-line indent-4"><span class="key">"system"</span>: <span class="string">"http://terminology.hl7.org/CodeSystem/condition-ver-status"</span>,</span>
+        <span class="code-line indent-4"><span class="key">"code"</span>: <span class="string">"provisional"</span></span>
+        <span class="code-line indent-3"><span class="bracket">}</span></span>
+        <span class="code-line indent-2"><span class="bracket">]</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-1"><span class="key">"code"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"text"</span>: <span class="string">"Suspected Dengue Fever"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-1"><span class="key">"subject"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"reference"</span>: <span class="string">"Patient/patient-ravi-kumar"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Step 3: Lab Results Support the Workup</h3>
+  <div class="example-box">
+    <h4>Story</h4>
+    <p>
+      Blood is sent to the lab. A platelet count is resulted and recorded as an Observation with a
+      quantitative value — a common marker when evaluating dengue.
+    </p>
+    <h4>FHIR Resource: Observation</h4>
+    <div class="code-container">
+      <div class="code-header">
+        <span class="code-title">Lab Results</span>
+        <span class="code-lang">JSON</span>
+      </div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Observation"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"id"</span>: <span class="string">"obs-platelet-count"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"status"</span>: <span class="string">"final"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"code"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"text"</span>: <span class="string">"Platelet Count"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-1"><span class="key">"subject"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"reference"</span>: <span class="string">"Patient/patient-ravi-kumar"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-1"><span class="key">"valueQuantity"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"value"</span>: <span class="number">85000</span>,</span>
+        <span class="code-line indent-2"><span class="key">"unit"</span>: <span class="string">"cells/µL"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Step 4: Dengue Diagnosis Confirmed</h3>
+  <div class="example-box">
+    <h4>Story</h4>
+    <p>Based on clinical and laboratory findings, dengue fever is formally diagnosed.</p>
+    <h4>FHIR Resource: Condition</h4>
+    <div class="code-container">
+      <div class="code-header">
+        <span class="code-title">Confirmed Diagnosis</span>
+        <span class="code-lang">JSON</span>
+      </div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Condition"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"id"</span>: <span class="string">"condition-confirmed-dengue"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"clinicalStatus"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-3"><span class="bracket">{</span></span>
+        <span class="code-line indent-4"><span class="key">"system"</span>: <span class="string">"http://terminology.hl7.org/CodeSystem/condition-clinical"</span>,</span>
+        <span class="code-line indent-4"><span class="key">"code"</span>: <span class="string">"active"</span></span>
+        <span class="code-line indent-3"><span class="bracket">}</span></span>
+        <span class="code-line indent-2"><span class="bracket">]</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-1"><span class="key">"verificationStatus"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-3"><span class="bracket">{</span></span>
+        <span class="code-line indent-4"><span class="key">"system"</span>: <span class="string">"http://terminology.hl7.org/CodeSystem/condition-ver-status"</span>,</span>
+        <span class="code-line indent-4"><span class="key">"code"</span>: <span class="string">"confirmed"</span></span>
+        <span class="code-line indent-3"><span class="bracket">}</span></span>
+        <span class="code-line indent-2"><span class="bracket">]</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-1"><span class="key">"code"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"text"</span>: <span class="string">"Dengue Fever"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-1"><span class="key">"subject"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"reference"</span>: <span class="string">"Patient/patient-ravi-kumar"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Step 5: Treatment &amp; Monitoring Plan</h3>
+  <div class="example-box">
+    <h4>Story</h4>
+    <p>
+      Ravi is started on IV fluids, paracetamol, and close platelet monitoring. He is admitted for observation.
+    </p>
+    <h4>FHIR Resource: CarePlan</h4>
+    <div class="code-container">
+      <div class="code-header">
+        <span class="code-title">Treatment Plan</span>
+        <span class="code-lang">JSON</span>
+      </div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"CarePlan"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"id"</span>: <span class="string">"careplan-dengue"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"status"</span>: <span class="string">"active"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"intent"</span>: <span class="string">"plan"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"title"</span>: <span class="string">"Dengue Supportive Care Plan"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"subject"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"reference"</span>: <span class="string">"Patient/patient-ravi-kumar"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-1"><span class="key">"activity"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-2"><span class="bracket">{</span></span>
+        <span class="code-line indent-3"><span class="key">"detail"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-4"><span class="key">"description"</span>: <span class="string">"IV fluids, fever control, daily platelet monitoring"</span></span>
+        <span class="code-line indent-3"><span class="bracket">}</span></span>
+        <span class="code-line indent-2"><span class="bracket">}</span></span>
+        <span class="code-line indent-1"><span class="bracket">]</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-point">
+    <h4>What We Learned from Ravi's Story</h4>
+    <ul>
+      <li><strong>Patient</strong> — demographics and identity for everything else to point to</li>
+      <li><strong>Condition</strong> — provisional vs confirmed as evidence evolves</li>
+      <li><strong>Observation</strong> — measurements and lab results with typed values</li>
+      <li><strong>CarePlan</strong> — planned activities and monitoring narrative</li>
+      <li><strong>References</strong> — resources link to the same Patient for one longitudinal record</li>
+    </ul>
+    <p style="margin-top: 1rem">
+      The sequence shows how FHIR resources can document a path from registration through diagnosis to
+      treatment planning, supporting coordination and reporting across systems.
+    </p>
+  </div>
+</div>

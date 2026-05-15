@@ -1,0 +1,61 @@
+<div class="content-card">
+  <h2>🔬 Observation Resource</h2>
+  <div class="key-point">
+    <h4>Scope and Usage</h4>
+    <p>
+      Stores measurements, assessments, and clinical findings. This is one of the most
+      frequently used resources in FHIR.
+    </p>
+    <p>
+      Observations can be simple measurements (for example blood pressure), diagnostic
+      reports, or social history. They can include raw measurements and interpretations,
+      quantitative and qualitative data, and can be grouped hierarchically for panels
+      and batteries of tests.
+    </p>
+  </div>
+  <h4>Key Fields</h4>
+  <ul>
+    <li><strong>status:</strong> Registration status (preliminary, final, amended, and others)</li>
+    <li><strong>code:</strong> What was observed (CodeableConcept)</li>
+    <li><strong>subject:</strong> Reference to Patient (or other focus)</li>
+    <li><strong>value[x]:</strong> Result (valueQuantity, valueString, valueCodeableConcept, and others)</li>
+    <li><strong>effective[x]:</strong> When the observation applies (effectiveDateTime, effectivePeriod)</li>
+  </ul>
+
+  <div class="code-container">
+    <div class="code-header">
+      <span class="code-title">Observation Resource Example</span>
+      <span class="code-lang">JSON</span>
+    </div>
+    <div class="code-block">
+      <span class="code-line indent-0"><span class="bracket">{</span></span>
+      <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Observation"</span>,</span>
+      <span class="code-line indent-1"><span class="key">"status"</span>: <span class="string">"final"</span>,</span>
+      <span class="code-line indent-1"><span class="key">"code"</span>: <span class="bracket">{</span></span>
+      <span class="code-line indent-2"><span class="key">"text"</span>: <span class="string">"Blood Pressure"</span></span>
+      <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+      <span class="code-line indent-1"><span class="key">"subject"</span>: <span class="bracket">{</span></span>
+      <span class="code-line indent-2"><span class="key">"reference"</span>: <span class="string">"Patient/p1"</span></span>
+      <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+      <span class="code-line indent-1"><span class="key">"valueQuantity"</span>: <span class="bracket">{</span></span>
+      <span class="code-line indent-2"><span class="key">"value"</span>: <span class="number">120</span>,</span>
+      <span class="code-line indent-2"><span class="key">"unit"</span>: <span class="string">"mmHg"</span></span>
+      <span class="code-line indent-1"><span class="bracket">}</span></span>
+      <span class="code-line indent-0"><span class="bracket">}</span></span>
+    </div>
+  </div>
+  <h4>Common Use Cases</h4>
+  <ul>
+    <li>Vital signs (blood pressure, temperature, heart rate)</li>
+    <li>Laboratory test results</li>
+    <li>Clinical findings and assessments</li>
+    <li>Survey responses</li>
+  </ul>
+  <div class="key-point">
+    <h4>Observation is one of the most used resources in FHIR</h4>
+    <p>
+      Many measurements, test results, and assessments map naturally to Observation,
+      which makes it versatile in real-world interfaces and analytics.
+    </p>
+  </div>
+</div>

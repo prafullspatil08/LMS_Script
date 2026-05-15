@@ -1,0 +1,160 @@
+<div class="content-card">
+  <h2>📦 Resources Overview</h2>
+
+  <h4>What are FHIR resources?</h4>
+  <p>
+    Resources are the fundamental building blocks of FHIR. Each resource represents a
+    discrete clinical or administrative concept — such as Patient, Observation, Medication,
+    or Appointment. Resources are the atomic units of information that can be created,
+    read, updated, and deleted through the FHIR API.
+  </p>
+
+  <div class="highlight">
+    <h4>Consistency and interoperability</h4>
+    <p>
+      Every FHIR resource follows a standard structure so systems can exchange and process
+      healthcare data predictably.
+    </p>
+  </div>
+
+  <div class="example-box">
+    <h4>Standard Resource Structure</h4>
+    <p style="margin-top: 0">
+      Typical layers: identity and metadata at the top, then domain-specific elements defined
+      by the resource — not arbitrary JSON fields.
+    </p>
+    <div class="visual-diagram fhir-diagram-stack" style="margin-top: 0.75rem">
+      <div class="fhir-diagram-row">
+        <div class="box">resourceType</div>
+        <div class="box">id</div>
+        <div class="box">meta</div>
+      </div>
+      <div class="fhir-diagram-row">
+        <div class="box">Domain elements</div>
+        <span class="arrow">→</span>
+        <div class="box">Defined by resource</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Resource Lifecycle</h3>
+  <h4>Resource Lifecycle States</h4>
+  <div class="visual-diagram">
+    <div class="box">Create (POST)</div>
+    <span class="arrow">→</span>
+    <div class="box">Read (GET)</div>
+    <span class="arrow">→</span>
+    <div class="box">Update (PUT)</div>
+    <span class="arrow">→</span>
+    <div class="box">Delete (DELETE)</div>
+  </div>
+  <p>
+    Resources are created, read and updated over time, and may eventually be deleted. Updates
+    advance <strong>version</strong> while keeping the same logical id.
+  </p>
+
+  <h3>Key Principles of Resources</h3>
+  <div class="grid-boxes">
+    <div class="grid-box"><h4>Atomic</h4><p>Each resource represents a single concept.</p></div>
+    <div class="grid-box"><h4>Identifiable</h4><p>Every resource has a unique identity on a server.</p></div>
+    <div class="grid-box"><h4>Versioned</h4><p>Resources maintain version history via metadata.</p></div>
+    <div class="grid-box"><h4>Referenced</h4><p>Resources link to each other through references.</p></div>
+    <div class="grid-box"><h4>Extensible</h4><p>Resources can carry extensions where allowed.</p></div>
+    <div class="grid-box"><h4>Validated</h4><p>Resources can be validated against profiles.</p></div>
+  </div>
+
+  <h3>Example of a Simple Resource</h3>
+  <div class="example-box">
+    <h4>Simple Patient Resource (Annotated)</h4>
+    <p>
+      <strong>resourceType</strong> — What this JSON represents<br>
+      <strong>id</strong> — Logical id (unique on the server; used in URLs and references)<br>
+      <strong>meta</strong> — Versioning and auditing metadata<br>
+      <strong>Structured elements</strong> — Actual data; FHIR does not use free-form JSON outside defined elements
+    </p>
+    <div class="code-container">
+      <div class="code-header">
+        <span class="code-title">FHIR Resource Example</span>
+        <span class="code-lang">JSON</span>
+      </div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Patient"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"id"</span>: <span class="string">"example"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"meta"</span>: <span class="bracket">{</span></span>
+        <span class="code-line indent-2"><span class="key">"versionId"</span>: <span class="string">"1"</span>,</span>
+        <span class="code-line indent-2"><span class="key">"lastUpdated"</span>: <span class="string">"2026-12-22T10:30:00Z"</span></span>
+        <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+        <span class="code-line indent-1"><span class="key">"name"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-2"><span class="bracket">{</span></span>
+        <span class="code-line indent-3"><span class="key">"family"</span>: <span class="string">"Doe"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"given"</span>: <span class="bracket">[</span><span class="string">"John"</span><span class="bracket">]</span></span>
+        <span class="code-line indent-2"><span class="bracket">}</span></span>
+        <span class="code-line indent-1"><span class="bracket">]</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="key-point">
+    <h4>Every element has</h4>
+    <ul>
+      <li><strong>Name</strong></li>
+      <li><strong>Type</strong></li>
+      <li><strong>Cardinality</strong></li>
+    </ul>
+  </div>
+
+  <h3>Cardinality</h3>
+  <p>
+    Cardinality defines how many times an element may appear in a resource — the minimum
+    and maximum number of occurrences.
+  </p>
+  <div class="table-scroll">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Cardinality</th>
+          <th>Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>0..1</strong></td>
+          <td>Optional, at most one</td>
+        </tr>
+        <tr>
+          <td><strong>1..1</strong></td>
+          <td>Required, exactly one</td>
+        </tr>
+        <tr>
+          <td><strong>0..*</strong></td>
+          <td>Optional, multiple allowed</td>
+        </tr>
+        <tr>
+          <td><strong>1..*</strong></td>
+          <td>At least one required, multiple allowed</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Examples</h4>
+  <div class="example-box">
+    <ul>
+      <li><strong>Patient.gender</strong> → 0..1 (optional)</li>
+      <li><strong>Observation.value[x]</strong> → 0..1</li>
+      <li><strong>Patient.name</strong> → 0..* (multiple names allowed)</li>
+    </ul>
+  </div>
+
+  <h3>Flags</h3>
+  <p>
+    Flags describe maturity and stability of elements or resources for production use: how
+    stable an element is, whether it is safe for production, and whether it may change in
+    future releases.
+  </p>
+  <div class="grid-boxes">
+    <div class="grid-box"><h4>N — Normative</h4><p>Stable and safe for production.</p></div>
+    <div class="grid-box"><h4>TU — Trial Use</h4><p>Widely used, but may evolve.</p></div>
+    <div class="grid-box"><h4>D — Draft</h4><p>Still evolving; expect change.</p></div>
+  </div>
+</div>

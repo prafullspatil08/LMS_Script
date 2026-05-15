@@ -1,0 +1,290 @@
+<div class="content-card">
+  <h2>🎫 Identifiers in FHIR</h2>
+
+  <h3>What is an Identifier?</h3>
+  <p>
+    An identifier is a unique label assigned to a resource to identify it across
+    different systems. Think of it as a business identifier rather than a
+    technical database ID.
+  </p>
+
+  <div class="highlight">
+    <h4>Why Multiple Identifiers?</h4>
+    <p>A single patient might have multiple identifiers from different systems:</p>
+    <ul>
+      <li>Medical Record Number (MRN)</li>
+      <li>Social Security Number (SSN)</li>
+      <li>Driver's License Number</li>
+      <li>Insurance Member ID</li>
+      <li>Passport Number</li>
+    </ul>
+  </div>
+
+  <h3>Identifier Components</h3>
+  <div class="grid-boxes">
+    <div class="grid-box">
+      <h4>System</h4>
+      <p>Defines the namespace or authority that issued the identifier.</p>
+    </div>
+    <div class="grid-box">
+      <h4>Value</h4>
+      <p>The actual identifier string.</p>
+    </div>
+    <div class="grid-box">
+      <h4>Use</h4>
+      <p>How the identifier is used (for example official or temp).</p>
+    </div>
+    <div class="grid-box">
+      <h4>Type</h4>
+      <p>What kind of identifier it is, often expressed with coding.</p>
+    </div>
+  </div>
+
+  <h3>Complete Identifier Structure</h3>
+  <div class="example-box">
+    <h4>Full Identifier Example with All Components</h4>
+    <div class="fhir-view">
+      <div class="code-container">
+        <input type="radio" name="fid-str" id="fid-str-j" class="fhir-sr-only fhir-tab-json" checked>
+        <input type="radio" name="fid-str" id="fid-str-v" class="fhir-sr-only fhir-tab-vis">
+        <div class="code-header">
+          <span class="code-title">Medical Record Number Identifier</span>
+          <div class="fhir-view-tabs">
+            <label class="fhir-lbl-json" for="fid-str-j">JSON</label>
+            <label class="fhir-lbl-vis" for="fid-str-v">Visualize UI</label>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--json">
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"identifier"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-2"><span class="bracket">{</span></span>
+            <span class="code-line indent-3"><span class="key">"use"</span>: <span class="string">"official"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"type"</span>: <span class="bracket">{</span></span>
+            <span class="code-line indent-4"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-5"><span class="bracket">{</span></span>
+            <span class="code-line indent-5"><span class="key">"system"</span>: <span class="string">"http://terminology.hl7.org/CodeSystem/v2-0203"</span>,</span>
+            <span class="code-line indent-5"><span class="key">"code"</span>: <span class="string">"MR"</span>,</span>
+            <span class="code-line indent-5"><span class="key">"display"</span>: <span class="string">"Medical Record Number"</span></span>
+            <span class="code-line indent-5"><span class="bracket">}</span></span>
+            <span class="code-line indent-4"><span class="bracket">]</span></span>
+            <span class="code-line indent-3"><span class="bracket">}</span>,</span>
+            <span class="code-line indent-3"><span class="key">"system"</span>: <span class="string">"http://hospital.example.org/patients"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"value"</span>: <span class="string">"12345"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"period"</span>: <span class="bracket">{</span></span>
+            <span class="code-line indent-4"><span class="key">"start"</span>: <span class="string">"2020-01-01"</span></span>
+            <span class="code-line indent-3"><span class="bracket">}</span>,</span>
+            <span class="code-line indent-3"><span class="key">"assigner"</span>: <span class="bracket">{</span></span>
+            <span class="code-line indent-4"><span class="key">"display"</span>: <span class="string">"Example Hospital"</span></span>
+            <span class="code-line indent-3"><span class="bracket">}</span></span>
+            <span class="code-line indent-2"><span class="bracket">}</span></span>
+            <span class="code-line indent-1"><span class="bracket">]</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--visual">
+          <div class="visual-ui-container">
+            <div class="animated-visual" style="min-height: 12rem; padding: 1rem 0.5rem">
+              <div class="fhir-id-card">
+                <h5>Identifier (official)</h5>
+                <p style="margin: 0 0 0.75rem; font-size: 0.9rem; color: #475569">
+                  Type: Medical Record Number (MR)
+                </p>
+                <div class="fhir-meta-row" style="margin-top: 0">
+                  <span class="fhir-meta-chip"><strong>Use:</strong> official</span>
+                  <span class="fhir-meta-chip"><strong>Value:</strong> 12345</span>
+                </div>
+                <div class="fhir-meta-row">
+                  <span class="fhir-meta-chip"><strong>System:</strong> hospital.example.org/patients</span>
+                </div>
+                <div class="fhir-meta-row">
+                  <span class="fhir-meta-chip"><strong>Period start:</strong> 2020-01-01</span>
+                  <span class="fhir-meta-chip"><strong>Assigner:</strong> Example Hospital</span>
+                </div>
+              </div>
+              <p style="text-align: center; margin: 1rem 0 0; font-size: 0.95rem">
+                The <strong>Identifier</strong> datatype groups namespace (system), the
+                string value, usage (use), coded type, validity period, and who assigned it.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Real-World Identifier Examples</h3>
+
+  <div class="grid-boxes grid-boxes-2-col">
+    <div class="grid-box">
+      <h4>Social Security Number</h4>
+      <div class="fhir-view">
+        <div class="code-container">
+          <input type="radio" name="fid-ssn" id="fid-ssn-j" class="fhir-sr-only fhir-tab-json" checked>
+          <input type="radio" name="fid-ssn" id="fid-ssn-v" class="fhir-sr-only fhir-tab-vis">
+          <div class="code-header">
+            <span class="code-title">SSN</span>
+            <div class="fhir-view-tabs">
+              <label class="fhir-lbl-json" for="fid-ssn-j">JSON</label>
+              <label class="fhir-lbl-vis" for="fid-ssn-v">Visualize UI</label>
+            </div>
+          </div>
+          <div class="fhir-panel fhir-panel--json">
+            <div class="code-block">
+              <span class="code-line indent-0"><span class="bracket">{</span></span>
+              <span class="code-line indent-1"><span class="key">"system"</span>: <span class="string">"http://hl7.org/fhir/sid/us-ssn"</span>,</span>
+              <span class="code-line indent-1"><span class="key">"value"</span>: <span class="string">"123-45-6789"</span></span>
+              <span class="code-line indent-0"><span class="bracket">}</span></span>
+            </div>
+          </div>
+          <div class="fhir-panel fhir-panel--visual">
+            <div class="visual-ui-container">
+              <div class="fhir-id-card">
+                <h5>SSN</h5>
+                <p style="margin: 0; font-size: 0.85rem; color: #64748b">System: hl7.org/fhir/sid/us-ssn</p>
+                <p class="fhir-id-value" style="margin-top: 0.5rem">123-45-6789</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-box">
+      <h4>Driver's License</h4>
+      <div class="fhir-view">
+        <div class="code-container">
+          <input type="radio" name="fid-dl" id="fid-dl-j" class="fhir-sr-only fhir-tab-json" checked>
+          <input type="radio" name="fid-dl" id="fid-dl-v" class="fhir-sr-only fhir-tab-vis">
+          <div class="code-header">
+            <span class="code-title">DL</span>
+            <div class="fhir-view-tabs">
+              <label class="fhir-lbl-json" for="fid-dl-j">JSON</label>
+              <label class="fhir-lbl-vis" for="fid-dl-v">Visualize UI</label>
+            </div>
+          </div>
+          <div class="fhir-panel fhir-panel--json">
+            <div class="code-block">
+              <span class="code-line indent-0"><span class="bracket">{</span></span>
+              <span class="code-line indent-1"><span class="key">"type"</span>: <span class="bracket">{</span></span>
+              <span class="code-line indent-2"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+              <span class="code-line indent-3"><span class="bracket">{</span></span>
+              <span class="code-line indent-4"><span class="key">"code"</span>: <span class="string">"DL"</span>,</span>
+              <span class="code-line indent-4"><span class="key">"display"</span>: <span class="string">"Driver's License"</span></span>
+              <span class="code-line indent-3"><span class="bracket">}</span></span>
+              <span class="code-line indent-2"><span class="bracket">]</span></span>
+              <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+              <span class="code-line indent-1"><span class="key">"system"</span>: <span class="string">"urn:oid:2.16.840.1.113883.4.3.25"</span>,</span>
+              <span class="code-line indent-1"><span class="key">"value"</span>: <span class="string">"S99952689"</span></span>
+              <span class="code-line indent-0"><span class="bracket">}</span></span>
+            </div>
+          </div>
+          <div class="fhir-panel fhir-panel--visual">
+            <div class="visual-ui-container">
+              <div class="fhir-id-card">
+                <h5>Driver's License</h5>
+                <div class="fhir-meta-row" style="margin-top: 0; justify-content: flex-start">
+                  <span class="fhir-meta-chip"><strong>Type:</strong> DL</span>
+                </div>
+                <p style="margin: 0.5rem 0 0; font-size: 0.85rem; color: #64748b; word-break: break-all">
+                  System: urn:oid:2.16.840.1.113883.4.3.25
+                </p>
+                <p class="fhir-id-value" style="margin-top: 0.5rem">S99952689</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-box">
+      <h4>Insurance Member ID</h4>
+      <div class="fhir-view">
+        <div class="code-container">
+          <input type="radio" name="fid-ins" id="fid-ins-j" class="fhir-sr-only fhir-tab-json" checked>
+          <input type="radio" name="fid-ins" id="fid-ins-v" class="fhir-sr-only fhir-tab-vis">
+          <div class="code-header">
+            <span class="code-title">Member ID</span>
+            <div class="fhir-view-tabs">
+              <label class="fhir-lbl-json" for="fid-ins-j">JSON</label>
+              <label class="fhir-lbl-vis" for="fid-ins-v">Visualize UI</label>
+            </div>
+          </div>
+          <div class="fhir-panel fhir-panel--json">
+            <div class="code-block">
+              <span class="code-line indent-0"><span class="bracket">{</span></span>
+              <span class="code-line indent-1"><span class="key">"type"</span>: <span class="bracket">{</span></span>
+              <span class="code-line indent-2"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+              <span class="code-line indent-3"><span class="bracket">{</span></span>
+              <span class="code-line indent-4"><span class="key">"code"</span>: <span class="string">"MB"</span>,</span>
+              <span class="code-line indent-4"><span class="key">"display"</span>: <span class="string">"Member Number"</span></span>
+              <span class="code-line indent-3"><span class="bracket">}</span></span>
+              <span class="code-line indent-2"><span class="bracket">]</span></span>
+              <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+              <span class="code-line indent-1"><span class="key">"system"</span>: <span class="string">"http://insurance.example.org"</span>,</span>
+              <span class="code-line indent-1"><span class="key">"value"</span>: <span class="string">"INS-987654321"</span></span>
+              <span class="code-line indent-0"><span class="bracket">}</span></span>
+            </div>
+          </div>
+          <div class="fhir-panel fhir-panel--visual">
+            <div class="visual-ui-container">
+              <div class="fhir-id-card">
+                <h5>Insurance Member</h5>
+                <div class="fhir-meta-row" style="margin-top: 0; justify-content: flex-start">
+                  <span class="fhir-meta-chip"><strong>Type:</strong> Member Number (MB)</span>
+                </div>
+                <p style="margin: 0.5rem 0 0; font-size: 0.85rem; color: #64748b">Payer: insurance.example.org</p>
+                <p class="fhir-id-value" style="margin-top: 0.5rem">INS-987654321</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-box">
+      <h4>Passport Number</h4>
+      <div class="fhir-view">
+        <div class="code-container">
+          <input type="radio" name="fid-pass" id="fid-pass-j" class="fhir-sr-only fhir-tab-json" checked>
+          <input type="radio" name="fid-pass" id="fid-pass-v" class="fhir-sr-only fhir-tab-vis">
+          <div class="code-header">
+            <span class="code-title">Passport</span>
+            <div class="fhir-view-tabs">
+              <label class="fhir-lbl-json" for="fid-pass-j">JSON</label>
+              <label class="fhir-lbl-vis" for="fid-pass-v">Visualize UI</label>
+            </div>
+          </div>
+          <div class="fhir-panel fhir-panel--json">
+            <div class="code-block">
+              <span class="code-line indent-0"><span class="bracket">{</span></span>
+              <span class="code-line indent-1"><span class="key">"type"</span>: <span class="bracket">{</span></span>
+              <span class="code-line indent-2"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+              <span class="code-line indent-3"><span class="bracket">{</span></span>
+              <span class="code-line indent-4"><span class="key">"code"</span>: <span class="string">"PPN"</span>,</span>
+              <span class="code-line indent-4"><span class="key">"display"</span>: <span class="string">"Passport Number"</span></span>
+              <span class="code-line indent-3"><span class="bracket">}</span></span>
+              <span class="code-line indent-2"><span class="bracket">]</span></span>
+              <span class="code-line indent-1"><span class="bracket">}</span>,</span>
+              <span class="code-line indent-1"><span class="key">"system"</span>: <span class="string">"http://hl7.org/fhir/sid/passport-USA"</span>,</span>
+              <span class="code-line indent-1"><span class="key">"value"</span>: <span class="string">"123456789"</span></span>
+              <span class="code-line indent-0"><span class="bracket">}</span></span>
+            </div>
+          </div>
+          <div class="fhir-panel fhir-panel--visual">
+            <div class="visual-ui-container">
+              <div class="fhir-id-card">
+                <h5>Passport (USA)</h5>
+                <div class="fhir-meta-row" style="margin-top: 0; justify-content: flex-start">
+                  <span class="fhir-meta-chip"><strong>Type:</strong> PPN</span>
+                </div>
+                <p style="margin: 0.5rem 0 0; font-size: 0.85rem; color: #64748b">System: hl7.org/fhir/sid/passport-USA</p>
+                <p class="fhir-id-value" style="margin-top: 0.5rem">123456789</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

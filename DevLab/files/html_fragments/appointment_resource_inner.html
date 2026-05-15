@@ -1,0 +1,55 @@
+<div class="content-card">
+  <h2>📅 Appointment Resource</h2>
+
+  <div class="key-point">
+    <h4>Scope and Usage</h4>
+    <p>
+      Represents a planned healthcare event where a patient and practitioner(s) are
+      expected to meet for a specific purpose.
+    </p>
+    <p>
+      Appointments support scheduling and resource management: consultations, procedures,
+      therapy sessions, group sessions, multiple participants, and recurring patterns.
+    </p>
+  </div>
+  <h4>Key Fields</h4>
+  <ul>
+    <li><strong>status:</strong> Appointment status (proposed, booked, arrived, cancelled, and others)</li>
+    <li><strong>participant:</strong> Who is involved (Patient, Practitioner, Location, and others)</li>
+    <li><strong>start:</strong> When the appointment begins</li>
+    <li><strong>end:</strong> When the appointment ends</li>
+    <li><strong>serviceType:</strong> Type of service being provided</li>
+  </ul>
+
+  <div class="code-container">
+    <div class="code-header">
+      <span class="code-title">Appointment Resource Example</span>
+      <span class="code-lang">JSON</span>
+    </div>
+    <div class="code-block">
+      <span class="code-line indent-0"><span class="bracket">{</span></span>
+      <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Appointment"</span>,</span>
+      <span class="code-line indent-1"><span class="key">"status"</span>: <span class="string">"booked"</span>,</span>
+      <span class="code-line indent-1"><span class="key">"participant"</span>: <span class="bracket">[</span></span>
+      <span class="code-line indent-2"><span class="bracket">{</span></span>
+      <span class="code-line indent-3"><span class="key">"actor"</span>: <span class="bracket">{</span></span>
+      <span class="code-line indent-4"><span class="key">"reference"</span>: <span class="string">"Patient/p1"</span></span>
+      <span class="code-line indent-3"><span class="bracket">}</span></span>
+      <span class="code-line indent-2"><span class="bracket">}</span>,</span>
+      <span class="code-line indent-2"><span class="bracket">{</span></span>
+      <span class="code-line indent-3"><span class="key">"actor"</span>: <span class="bracket">{</span></span>
+      <span class="code-line indent-4"><span class="key">"reference"</span>: <span class="string">"Practitioner/pr1"</span></span>
+      <span class="code-line indent-3"><span class="bracket">}</span></span>
+      <span class="code-line indent-2"><span class="bracket">}</span></span>
+      <span class="code-line indent-1"><span class="bracket">]</span></span>
+      <span class="code-line indent-0"><span class="bracket">}</span></span>
+    </div>
+  </div>
+  <h4>Common Use Cases</h4>
+  <ul>
+    <li>Scheduling patient consultations</li>
+    <li>Managing procedure bookings</li>
+    <li>Coordinating multi-provider meetings</li>
+    <li>Organizing group therapy sessions</li>
+  </ul>
+</div>

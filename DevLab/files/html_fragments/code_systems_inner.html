@@ -1,0 +1,350 @@
+<div class="content-card">
+  <h2>📚 Code Systems</h2>
+
+  <h3>What is a Code System?</h3>
+  <p>
+    A Code System is a collection of codes with specific meanings. It defines a set
+    of codes and their definitions for use across healthcare applications — like a
+    medical dictionary or catalog.
+  </p>
+
+  <div class="highlight">
+    <h4>Code System Definition</h4>
+    <p>
+      A systematically organized collection of concepts and codes with precise definitions,
+      designed to be used consistently across different healthcare contexts.
+    </p>
+  </div>
+
+  <h3>Popular Healthcare Code Systems</h3>
+  <div class="grid-boxes">
+    <div class="grid-box">
+      <h4>SNOMED CT</h4>
+      <p><strong>Systematized Nomenclature of Medicine</strong></p>
+      <p>Comprehensive clinical terminology covering diseases, procedures, anatomy, and more.</p>
+      <small>http://snomed.info/sct</small>
+    </div>
+    <div class="grid-box">
+      <h4>LOINC</h4>
+      <p><strong>Logical Observation Identifiers</strong></p>
+      <p>Standard for laboratory tests and clinical observations.</p>
+      <small>http://loinc.org</small>
+    </div>
+    <div class="grid-box">
+      <h4>ICD-10</h4>
+      <p><strong>International Classification of Diseases</strong></p>
+      <p>Used globally for diagnoses, billing, and health statistics.</p>
+      <small>http://hl7.org/fhir/sid/icd-10</small>
+    </div>
+    <div class="grid-box">
+      <h4>RxNorm</h4>
+      <p><strong>Medication Nomenclature</strong></p>
+      <p>Standardized names for medications and drug products.</p>
+      <small>http://www.nlm.nih.gov/research/umls/rxnorm</small>
+    </div>
+    <div class="grid-box">
+      <h4>CPT</h4>
+      <p><strong>Current Procedural Terminology</strong></p>
+      <p>Medical procedures and services for billing.</p>
+      <small>http://www.ama-assn.org/go/cpt</small>
+    </div>
+    <div class="grid-box">
+      <h4>CVX</h4>
+      <p><strong>Vaccine Administered</strong></p>
+      <p>Standardized codes for vaccines.</p>
+      <small>http://hl7.org/fhir/sid/cvx</small>
+    </div>
+  </div>
+
+  <h3>Code System Properties</h3>
+  <div class="table-scroll">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Description</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>URL</strong></td>
+          <td>Unique identifier for the code system</td>
+          <td>http://snomed.info/sct</td>
+        </tr>
+        <tr>
+          <td><strong>Name</strong></td>
+          <td>Computer-friendly name</td>
+          <td>SNOMED_CT</td>
+        </tr>
+        <tr>
+          <td><strong>Title</strong></td>
+          <td>Human-readable name</td>
+          <td>SNOMED CT</td>
+        </tr>
+        <tr>
+          <td><strong>Status</strong></td>
+          <td>Publication status</td>
+          <td>draft | active | retired</td>
+        </tr>
+        <tr>
+          <td><strong>Content</strong></td>
+          <td>How complete the code system is</td>
+          <td>complete | example | fragment</td>
+        </tr>
+        <tr>
+          <td><strong>Concepts</strong></td>
+          <td>The actual codes and definitions</td>
+          <td>Array of code/display pairs</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Creating a Custom Code System</h3>
+  <div class="example-box">
+    <h4>Blood Type Code System</h4>
+    <p>A custom code system defining blood type classifications:</p>
+    <div class="fhir-view">
+      <div class="code-container">
+        <input type="radio" name="term-cs" id="term-cs-j" class="fhir-sr-only fhir-tab-json" checked>
+        <input type="radio" name="term-cs" id="term-cs-v" class="fhir-sr-only fhir-tab-vis">
+        <div class="code-header">
+          <span class="code-title">Custom CodeSystem Resource</span>
+          <div class="fhir-view-tabs">
+            <label class="fhir-lbl-json" for="term-cs-j">JSON</label>
+            <label class="fhir-lbl-vis" for="term-cs-v">Visualize UI</label>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--json">
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"CodeSystem"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"url"</span>: <span class="string">"http://example.org/fhir/CodeSystem/blood-types"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"name"</span>: <span class="string">"BloodTypeCodeSystem"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"title"</span>: <span class="string">"Blood Type Classification"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"status"</span>: <span class="string">"active"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"description"</span>: <span class="string">"Blood type classification system"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"content"</span>: <span class="string">"complete"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"concept"</span>: <span class="bracket">[</span></span>
+            <span class="code-line indent-2"><span class="bracket">{</span></span>
+            <span class="code-line indent-3"><span class="key">"code"</span>: <span class="string">"A+"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"display"</span>: <span class="string">"A Positive"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"definition"</span>: <span class="string">"Blood type A with Rh positive"</span></span>
+            <span class="code-line indent-2"><span class="bracket">}</span>,</span>
+            <span class="code-line indent-2"><span class="bracket">{</span></span>
+            <span class="code-line indent-3"><span class="key">"code"</span>: <span class="string">"A-"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"display"</span>: <span class="string">"A Negative"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"definition"</span>: <span class="string">"Blood type A with Rh negative"</span></span>
+            <span class="code-line indent-2"><span class="bracket">}</span>,</span>
+            <span class="code-line indent-2"><span class="bracket">{</span></span>
+            <span class="code-line indent-3"><span class="key">"code"</span>: <span class="string">"B+"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"display"</span>: <span class="string">"B Positive"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"definition"</span>: <span class="string">"Blood type B with Rh positive"</span></span>
+            <span class="code-line indent-2"><span class="bracket">}</span>,</span>
+            <span class="code-line indent-2"><span class="bracket">{</span></span>
+            <span class="code-line indent-3"><span class="key">"code"</span>: <span class="string">"O+"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"display"</span>: <span class="string">"O Positive"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"definition"</span>: <span class="string">"Blood type O with Rh positive"</span></span>
+            <span class="code-line indent-2"><span class="bracket">}</span>,</span>
+            <span class="code-line indent-2"><span class="bracket">{</span></span>
+            <span class="code-line indent-3"><span class="key">"code"</span>: <span class="string">"AB+"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"display"</span>: <span class="string">"AB Positive"</span>,</span>
+            <span class="code-line indent-3"><span class="key">"definition"</span>: <span class="string">"Blood type AB with Rh positive"</span></span>
+            <span class="code-line indent-2"><span class="bracket">}</span></span>
+            <span class="code-line indent-1"><span class="bracket">]</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+        <div class="fhir-panel fhir-panel--visual">
+          <div class="visual-ui-container">
+            <p style="margin: 0 0 0.75rem; font-weight: 600; text-align: center">Concept table (subset)</p>
+            <div class="grid-boxes" style="margin: 0; gap: 0.5rem">
+              <div class="data-card" style="padding: 0.5rem 0.65rem"><strong>A+</strong> — A Positive</div>
+              <div class="data-card" style="padding: 0.5rem 0.65rem"><strong>A-</strong> — A Negative</div>
+              <div class="data-card" style="padding: 0.5rem 0.65rem"><strong>B+</strong> — B Positive</div>
+              <div class="data-card" style="padding: 0.5rem 0.65rem"><strong>O+</strong> — O Positive</div>
+              <div class="data-card" style="padding: 0.5rem 0.65rem"><strong>AB+</strong> — AB Positive</div>
+            </div>
+            <p style="text-align: center; margin: 0.85rem 0 0; font-size: 0.9rem; color: #475569">
+              Each <strong>concept</strong> pairs a <strong>code</strong> with <strong>display</strong> and optional <strong>definition</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Using the Code System</h3>
+  <div class="example-box">
+    <h4>Referencing Codes from the Code System</h4>
+    <div class="code-container">
+      <div class="code-header"><span class="code-title">Using Blood Type Code</span><span class="code-lang">JSON</span></div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"coding"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-2"><span class="bracket">{</span></span>
+        <span class="code-line indent-3"><span class="key">"system"</span>: <span class="string">"http://example.org/fhir/CodeSystem/blood-types"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"code"</span>: <span class="string">"A+"</span>,</span>
+        <span class="code-line indent-3"><span class="key">"display"</span>: <span class="string">"A Positive"</span></span>
+        <span class="code-line indent-2"><span class="bracket">}</span></span>
+        <span class="code-line indent-1"><span class="bracket">]</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+  </div>
+
+  <h3>FHIR-Defined Code Systems</h3>
+  <p>
+    FHIR defines several standard code systems built into the specification. They are
+    commonly used across resources for administrative and clinical purposes.
+  </p>
+
+  <div class="example-box">
+    <h4>Administrative Gender Code System</h4>
+    <p>
+      Represents administrative gender (distinct from biological sex), used for
+      registration and demographics.
+    </p>
+    <div class="code-container">
+      <div class="code-header"><span class="code-title">Administrative Gender CodeSystem</span><span class="code-lang">JSON</span></div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"CodeSystem"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"url"</span>: <span class="string">"http://hl7.org/fhir/administrative-gender"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"name"</span>: <span class="string">"AdministrativeGender"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"title"</span>: <span class="string">"Administrative Gender"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"status"</span>: <span class="string">"active"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"content"</span>: <span class="string">"complete"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"concept"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-2"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"male"</span>, <span class="key">"display"</span>: <span class="string">"Male"</span> <span class="bracket">}</span>,</span>
+        <span class="code-line indent-2"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"female"</span>, <span class="key">"display"</span>: <span class="string">"Female"</span> <span class="bracket">}</span>,</span>
+        <span class="code-line indent-2"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"other"</span>, <span class="key">"display"</span>: <span class="string">"Other"</span> <span class="bracket">}</span>,</span>
+        <span class="code-line indent-2"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"unknown"</span>, <span class="key">"display"</span>: <span class="string">"Unknown"</span> <span class="bracket">}</span></span>
+        <span class="code-line indent-1"><span class="bracket">]</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+    <div class="grid-boxes grid-boxes-2-col" style="margin-top: 1rem">
+      <div class="grid-box">
+        <h4>Usage in Patient Resource</h4>
+        <div class="code-container">
+          <div class="code-header"><span class="code-title">Patient.gender</span><span class="code-lang">JSON</span></div>
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Patient"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"gender"</span>: <span class="string">"male"</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="grid-box">
+        <h4>Available Codes</h4>
+        <ul>
+          <li><strong>male</strong> — Male</li>
+          <li><strong>female</strong> — Female</li>
+          <li><strong>other</strong> — Other</li>
+          <li><strong>unknown</strong> — Unknown</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h4>Observation Status Code System</h4>
+    <p>
+      Registration status of an observation: preliminary, final, amended, and other
+      states. Important for judging reliability and completeness of clinical data.
+    </p>
+    <div class="code-container">
+      <div class="code-header"><span class="code-title">Observation Status CodeSystem</span><span class="code-lang">JSON</span></div>
+      <div class="code-block">
+        <span class="code-line indent-0"><span class="bracket">{</span></span>
+        <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"CodeSystem"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"url"</span>: <span class="string">"http://hl7.org/fhir/observation-status"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"name"</span>: <span class="string">"ObservationStatus"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"title"</span>: <span class="string">"Observation Status"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"status"</span>: <span class="string">"active"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"content"</span>: <span class="string">"complete"</span>,</span>
+        <span class="code-line indent-1"><span class="key">"concept"</span>: <span class="bracket">[</span></span>
+        <span class="code-line indent-2"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"registered"</span>, <span class="key">"display"</span>: <span class="string">"Registered"</span> <span class="bracket">}</span>,</span>
+        <span class="code-line indent-2"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"preliminary"</span>, <span class="key">"display"</span>: <span class="string">"Preliminary"</span> <span class="bracket">}</span>,</span>
+        <span class="code-line indent-2"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"final"</span>, <span class="key">"display"</span>: <span class="string">"Final"</span> <span class="bracket">}</span>,</span>
+        <span class="code-line indent-2"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"amended"</span>, <span class="key">"display"</span>: <span class="string">"Amended"</span> <span class="bracket">}</span>,</span>
+        <span class="code-line indent-2"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"corrected"</span>, <span class="key">"display"</span>: <span class="string">"Corrected"</span> <span class="bracket">}</span>,</span>
+        <span class="code-line indent-2"><span class="bracket">{</span> <span class="key">"code"</span>: <span class="string">"cancelled"</span>, <span class="key">"display"</span>: <span class="string">"Cancelled"</span> <span class="bracket">}</span></span>
+        <span class="code-line indent-1"><span class="bracket">]</span></span>
+        <span class="code-line indent-0"><span class="bracket">}</span></span>
+      </div>
+    </div>
+    <div class="grid-boxes grid-boxes-2-col" style="margin-top: 1rem">
+      <div class="grid-box">
+        <h4>Usage in Observation Resource</h4>
+        <div class="code-container">
+          <div class="code-header"><span class="code-title">Observation.status</span><span class="code-lang">JSON</span></div>
+          <div class="code-block">
+            <span class="code-line indent-0"><span class="bracket">{</span></span>
+            <span class="code-line indent-1"><span class="key">"resourceType"</span>: <span class="string">"Observation"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"status"</span>: <span class="string">"final"</span>,</span>
+            <span class="code-line indent-1"><span class="key">"code"</span>: <span class="bracket">{</span></span>
+            <span class="code-line indent-2"><span class="key">"text"</span>: <span class="string">"Blood Glucose"</span></span>
+            <span class="code-line indent-1"><span class="bracket">}</span></span>
+            <span class="code-line indent-0"><span class="bracket">}</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="grid-box">
+        <h4>Status Codes Explained</h4>
+        <ul>
+          <li><strong>registered</strong> — Observation is registered but not complete</li>
+          <li><strong>preliminary</strong> — Results are preliminary and may change</li>
+          <li><strong>final</strong> — Results are final and verified</li>
+          <li><strong>amended</strong> — Results amended after finalization</li>
+          <li><strong>corrected</strong> — Results were corrected</li>
+          <li><strong>cancelled</strong> — Observation was cancelled</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-point">
+    <h4>Why FHIR-Defined Code Systems Matter</h4>
+    <ul>
+      <li><strong>Standardization:</strong> Consistent values across FHIR implementations</li>
+      <li><strong>Interoperability:</strong> Systems interpret the same codes without custom mappings</li>
+      <li><strong>Built-in support:</strong> Less need for custom code systems for common administrative values</li>
+      <li><strong>Validation:</strong> Servers can validate against these standard code systems</li>
+    </ul>
+  </div>
+
+  <div class="example-box">
+    <h4>Other Common FHIR-Defined Code Systems</h4>
+    <p>FHIR defines many standard code systems for administrative and technical use:</p>
+    <div class="grid-boxes">
+      <div class="grid-box">
+        <h4>Resource Type</h4>
+        <p><strong>System</strong></p>
+        <code class="fhir-code-inline">http://hl7.org/fhir/resource-types</code>
+        <p>Codes for all FHIR resource types (Patient, Observation, and others).</p>
+      </div>
+      <div class="grid-box">
+        <h4>HTTP Methods</h4>
+        <p><strong>System</strong></p>
+        <code class="fhir-code-inline">http://hl7.org/fhir/http-operations</code>
+        <p>Codes for RESTful operations (GET, POST, PUT, DELETE).</p>
+      </div>
+      <div class="grid-box">
+        <h4>Publication Status</h4>
+        <p><strong>System</strong></p>
+        <code class="fhir-code-inline">http://hl7.org/fhir/publication-status</code>
+        <p>Codes: <strong>draft</strong>, <strong>active</strong>, <strong>retired</strong>, <strong>unknown</strong></p>
+      </div>
+      <div class="grid-box">
+        <h4>Name Use</h4>
+        <p><strong>System</strong></p>
+        <code class="fhir-code-inline">http://hl7.org/fhir/name-use</code>
+        <p>Codes: <strong>usual</strong>, <strong>official</strong>, <strong>temp</strong>, <strong>nickname</strong>, <strong>anonymous</strong></p>
+      </div>
+    </div>
+  </div>
+</div>

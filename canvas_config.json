@@ -1,8 +1,8 @@
 {
     "canvas_config": {
       "base_url": "https://lms.mindbowser.com",
-      "api_token": "<ADD API TOKEN>",
-      "course_id": "113"
+      "api_token": "T36DsahBPhl93sx0oLnt0ZJ0Kv0RE4lzPJv2pkLxW4WDs4n6W7F2wqkInHYrqzuC",
+      "course_id": "117"
     },
     "course_info": {
       "short_name": "MERN2025",
