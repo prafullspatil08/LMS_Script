@@ -329,8 +329,10 @@ class CourseContentCreator:
     
     def create_or_update_page_item(self, item_config: Dict) -> Dict:
         """Create or update a wiki page"""
-        # Check if page exists
-        pages = self.api._make_request('GET', 'pages')
+        # Check if page exists. Use paginated fetch — the default GET returns only
+        # the first page (10 results), so without this large courses silently miss
+        # existing pages and Canvas auto-suffixes new URLs (practitioner-resource-7).
+        pages = self.api.get_all_pages('pages')
         page = next((p for p in pages if p['title'] == item_config['title']), None)
         page_data = {
             'title': item_config['title'],

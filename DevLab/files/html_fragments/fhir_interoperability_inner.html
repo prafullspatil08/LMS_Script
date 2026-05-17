@@ -1,0 +1,56 @@
+<div class="content-card">
+  <h2>🔄 FHIR Interoperability</h2>
+
+  <h3>Quick Check</h3>
+  <div class="example-box">
+    <h4>Question</h4>
+    <p>
+      If two systems both comply with FHIR, they'll fully interoperate.
+      <strong>True or False?</strong>
+    </p>
+    <details style="margin-top: 12px;">
+      <summary style="cursor: pointer; font-weight: 600; color: #764ba2; padding: 10px 0;">
+        Show Answer
+      </summary>
+      <div class="key-point" style="margin-top: 10px;">
+        <p><strong>Answer: False</strong></p>
+        <p>
+          FHIR compliance alone doesn't guarantee full interoperability.
+          Systems still need to align on specific profiles, versions, and
+          implementation guides before data flows correctly end to end.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <h3>Why FHIR Compliance Isn't Enough</h3>
+  <ul>
+    <li>
+      <strong>Profiles matter:</strong> The same resource (for example Patient)
+      can be constrained differently across organizations. Two compliant
+      servers may still disagree on required elements.
+    </li>
+    <li>
+      <strong>Versions matter:</strong> FHIR R4, R4B, and R5 share structure
+      but differ in detail. Mixing versions without negotiation breaks parsing.
+    </li>
+    <li>
+      <strong>Terminology matters:</strong> Codes from SNOMED CT, LOINC, ICD-10,
+      and local code systems must be agreed upon by both sender and receiver.
+    </li>
+    <li>
+      <strong>Implementation guides matter:</strong> Real-world programs
+      (US Core, IPS, regional IGs) pin down the rules that "FHIR" alone leaves open.
+    </li>
+  </ul>
+
+  <div class="key-point">
+    <h4>💡 Takeaway</h4>
+    <p>
+      FHIR provides the <em>foundation</em> for interoperability — common data
+      structures, a REST API, and shared terminologies. True interoperability
+      is achieved when systems also agree on profiles, versions, value sets,
+      and the implementation guide they conform to.
+    </p>
+  </div>
+</div>

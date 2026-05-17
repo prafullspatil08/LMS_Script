@@ -10,6 +10,7 @@ Build DevLab/files/fhir_fundamentals_canvas_modules.json from HTML fragments.
 from __future__ import annotations
 
 import json
+import re
 from html import escape
 from pathlib import Path
 
@@ -18,12 +19,21 @@ FRAG = ROOT / "html_fragments"
 OUT = ROOT / "fhir_fundamentals_canvas_modules.json"
 
 
+# Canvas renders the page title above the content body, so the leading <h2>
+# inside each content-card duplicates it. Strip the first <h2> in each fragment.
+_H2_STRIP = re.compile(r"(<div\s+class=\"content-card\"[^>]*>)\s*<h2[^>]*>.*?</h2>\s*", re.S)
+
+
+def strip_duplicate_title(inner_body: str) -> str:
+    return _H2_STRIP.sub(r"\1\n", inner_body, count=1)
+
+
 def wrap_canvas_page(inner_body: str) -> str:
     css = (FRAG / "fhir_lms_styles.css").read_text(encoding="utf-8")
     return (
         f'<div id="fhir-lms-root" class="fhir-lms">\n'
         f"<style>\n{css}\n</style>\n"
-        f"{inner_body.strip()}\n"
+        f"{strip_duplicate_title(inner_body).strip()}\n"
         f"</div>"
     )
 
@@ -34,7 +44,6 @@ def load_inner(slug: str, title: str) -> str:
         return path.read_text(encoding="utf-8")
     return (
         '<div class="content-card">'
-        f"<h2>{escape(title)}</h2>"
         '<div class="highlight">'
         "<p>Learning content for this topic will appear here once the HTML fragment "
         "is added to the course content repository.</p>"
@@ -106,8 +115,9 @@ MODULES_SPEC = [
         "position": 6,
         "published": True,
         "pages": [
-            ("FHIR Profiles", "fhir_profiles", 1),
-            ("FHIR Extensions", "fhir_extensions", 2),
+            ("FHIR Interoperability", "fhir_interoperability", 1),
+            ("FHIR Profiles", "fhir_profiles", 2),
+            ("FHIR Extensions", "fhir_extensions", 3),
         ],
     },
     {

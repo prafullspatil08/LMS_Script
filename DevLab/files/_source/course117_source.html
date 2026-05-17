@@ -1,0 +1,224 @@
+<body data-new-gr-c-s-check-loaded="14.1292.0" data-gr-ext-installed="">
+    <button class="mobile-menu-toggle" id="menuToggle">☰</button>
+
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h1>🏥 FHIR Fundamentals</h1>
+          <p>Deep Dive: Data Types &amp; Terminology</p>
+        </div>
+
+        <nav class="sidebar-menu">
+          <div class="menu-section">
+            <div class="menu-section-title">Introduction</div>
+            <div class="menu-item active" data-section="recap">
+              <span class="menu-item-icon">📚</span>
+              <span>Quick Recap</span>
+            </div>
+          </div>
+
+          <div class="menu-section">
+            <div class="menu-section-title">Foundation</div>
+            <div class="menu-item" data-section="datatypes">
+              <span class="menu-item-icon">🔤</span>
+              <span>Data Types</span>
+            </div>
+            <div class="menu-item" data-section="identifiers">
+              <span class="menu-item-icon">🎫</span>
+              <span>Identifiers</span>
+            </div>
+          </div>
+
+          <div class="menu-section">
+            <div class="menu-section-title">Terminology</div>
+            <div class="menu-item" data-section="codeable">
+              <span class="menu-item-icon">💡</span>
+              <span>Codeable Concepts</span>
+            </div>
+            <div class="menu-item" data-section="codesystems">
+              <span class="menu-item-icon">📚</span>
+              <span>Code Systems</span>
+            </div>
+            <div class="menu-item" data-section="valuesets">
+              <span class="menu-item-icon">📋</span>
+              <span>Value Sets</span>
+            </div>
+          </div>
+
+          <div class="menu-section">
+            <div class="menu-section-title">Resources &amp; Relationships</div>
+            <div class="menu-item" data-section="fhir-resources">
+              <span class="menu-item-icon">📦</span>
+              <span>Resources Overview</span>
+            </div>
+            <div class="menu-item" data-section="resource-categories">
+              <span class="menu-item-icon">📂</span>
+              <span>Resource Categories</span>
+            </div>
+            <div class="menu-item" data-section="resource-patient">
+              <span class="menu-item-icon">🧑</span>
+              <span>Patient Resource</span>
+            </div>
+            <div class="menu-item" data-section="resource-practitioner">
+              <span class="menu-item-icon">👨‍⚕️</span>
+              <span>Practitioner Resource</span>
+            </div>
+            <div class="menu-item" data-section="resource-practitionerrole">
+              <span class="menu-item-icon">🩺</span>
+              <span>PractitionerRole Resource</span>
+            </div>
+            <div class="menu-item" data-section="resource-organization">
+              <span class="menu-item-icon">🏢</span>
+              <span>Organization Resource</span>
+            </div>
+
+            <div class="menu-item" data-section="resource-observation">
+              <span class="menu-item-icon">🔬</span>
+              <span>Observation Resource</span>
+            </div>
+            <div class="menu-item" data-section="resource-appointment">
+              <span class="menu-item-icon">📅</span>
+              <span>Appointment Resource</span>
+            </div>
+            <div class="menu-item" data-section="resource-references">
+              <span class="menu-item-icon">🔗</span>
+              <span>References &amp; Relationships</span>
+            </div>
+          </div>
+
+          <div class="menu-section">
+            <div class="menu-section-title">Core Concepts</div>
+            <div class="menu-item" data-section="interoperability">
+              <span class="menu-item-icon">🔄</span>
+              <span>FHIR Interoperability</span>
+            </div>
+            <div class="menu-item" data-section="profiles">
+              <span class="menu-item-icon">📋</span>
+              <span>FHIR Profiles</span>
+            </div>
+            <div class="menu-item" data-section="extensions">
+              <span class="menu-item-icon">🔌</span>
+              <span>FHIR Extensions</span>
+            </div>
+          </div>
+
+          <div class="menu-section">
+            <div class="menu-section-title">Real-World Stories</div>
+            <div class="menu-item" data-section="dengue-story">
+              <span class="menu-item-icon">🦠</span>
+              <span>Dengue Fever Case</span>
+            </div>
+          </div>
+
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Interoperability Section -->
+        <section id="interoperability" class="content-section">
+          <div class="content-card">
+            <h2>🔄 FHIR Interoperability</h2>
+
+            <style>
+              .quiz-container {
+                background: linear-gradient(
+                  135deg,
+                  #667eea1a 0%,
+                  #764ba21a 100%
+                );
+                border: 2px solid #667eea;
+                border-radius: 15px;
+                padding: 30px;
+                margin: 20px 0;
+              }
+
+              .quiz-question {
+                font-size: 1.2em;
+                font-weight: 600;
+                color: #764ba2;
+                margin-bottom: 20px;
+                padding: 15px;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+              }
+
+              .show-answer-btn {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border: none;
+                padding: 12px 25px;
+                border-radius: 8px;
+                font-size: 1em;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                margin: 15px 0;
+              }
+
+              .show-answer-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+              }
+
+              .answer-container {
+                display: none;
+                background: white;
+                padding: 20px;
+                border-radius: 10px;
+                margin-top: 15px;
+                border-left: 4px solid #4caf50;
+              }
+
+              .answer-container.visible {
+                display: block;
+                animation: slideDown 0.3s ease;
+              }
+
+              @keyframes slideDown {
+                from {
+                  opacity: 0;
+                  transform: translateY(-10px);
+                }
+                to {
+                  opacity: 1;
+                  transform: translateY(0);
+                }
+              }
+            </style>
+
+            <div class="quiz-container">
+              <h4>Question</h4>
+              <div class="quiz-question">
+                If two systems both comply with FHIR, they'll fully
+                interoperate. True or False?
+              </div>
+              <button class="show-answer-btn" onclick="toggleAnswer(this)">
+                Show Answer
+              </button>
+              <div class="answer-container">
+                <p><strong>Answer: False</strong></p>
+                <p>
+                  FHIR compliance alone doesn't guarantee full interoperability.
+                  Systems need to align on specific profiles, versions, and
+                  implementation guides.
+                </p>
+              </div>
+            </div>
+
+            <script>
+              function toggleAnswer(btn) {
+                const answerContainer = btn.nextElementSibling;
+                answerContainer.classList.toggle("visible");
+                btn.textContent = answerContainer.classList.contains("visible")
+                  ? "Hide Answer"
+                  : "Show Answer";
+              }
+            </script>
+          </div>
+        </section>
+      </main>
+    </div>
+</body>
