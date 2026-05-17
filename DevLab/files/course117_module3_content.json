@@ -1,0 +1,21 @@
+{
+  "previous_module_filename": "course117_module2_content.json",
+  "next_module_filename": "course117_module4_content.json",
+  "modules": [
+    {
+      "name": "🌍 Transport Protocols",
+      "position": 3,
+      "published": true,
+      "items": [
+        {
+          "type": "page",
+          "title": "Transport Protocols",
+          "position": 1,
+          "published": true,
+          "url": "fhir-transport-protocols",
+          "content": "<h2 style=\"color: #1a1a2e; font-size: 22px; border-bottom: 2px solid #7133AE; padding-bottom: 6px; margin-top: 28px;\">🗄️ Multi-datastore Considerations</h2>\n<p style=\"line-height: 1.7;\">Some servers expose a FHIR endpoint that actually represents multiple data stores. For example, a system might expose a single <code style=\"background: rgba(113,51,174,0.1); color: #7133AE; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px;\">Observation</code> endpoint, even though internally there are distinct systems for labs, vitals, clinical assessments, and symptoms.</p>\n<p style=\"line-height: 1.7;\">Systems can handle such limitations in at least four ways:</p>\n\n<ol style=\"list-style: none; padding-left: 0; counter-reset: step;\"><li style=\"background: #fafaff; border-left: 4px solid #7133AE; padding: 12px 16px; margin: 10px 0; border-radius: 6px; display: flex; gap: 12px; align-items: flex-start;\"><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #7133AE, #38B8B3); color: white; font-weight: 700; font-size: 13px; flex-shrink: 0;\">1</span><span style=\"line-height: 1.6;\">By requiring that some searches include certain mandatory criteria.</span></li><li style=\"background: #fafaff; border-left: 4px solid #7133AE; padding: 12px 16px; margin: 10px 0; border-radius: 6px; display: flex; gap: 12px; align-items: flex-start;\"><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #7133AE, #38B8B3); color: white; font-weight: 700; font-size: 13px; flex-shrink: 0;\">2</span><span style=\"line-height: 1.6;\">By having the intermediary system perform supplementary filtering.</span></li><li style=\"background: #fafaff; border-left: 4px solid #7133AE; padding: 12px 16px; margin: 10px 0; border-radius: 6px; display: flex; gap: 12px; align-items: flex-start;\"><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #7133AE, #38B8B3); color: white; font-weight: 700; font-size: 13px; flex-shrink: 0;\">3</span><span style=\"line-height: 1.6;\">By returning a warning message in the search OperationOutcome.</span></li><li style=\"background: #fafaff; border-left: 4px solid #7133AE; padding: 12px 16px; margin: 10px 0; border-radius: 6px; display: flex; gap: 12px; align-items: flex-start;\"><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #7133AE, #38B8B3); color: white; font-weight: 700; font-size: 13px; flex-shrink: 0;\">4</span><span style=\"line-height: 1.6;\">By exposing distinct FHIR endpoints for each data source.</span></li></ol>\n\n<h2 style=\"color: #1a1a2e; font-size: 22px; border-bottom: 2px solid #7133AE; padding-bottom: 6px; margin-top: 32px;\">📦 Batching Search Requests</h2>\n<p style=\"line-height: 1.7;\">Servers MAY support batching multiple requests. In the context of search, this allows several searches to be performed serially via a single request. Note that each operation of a batch is independent, so it is not possible to use the results of one request as input to another in the same batch.</p>\n\n<div style=\"margin-top: 36px; padding: 16px; background: linear-gradient(135deg, rgba(113,51,174,0.08), rgba(56,184,179,0.08)); border-radius: 8px; text-align: center;\"><strong style=\"color: #7133AE;\">➡️ Next:</strong> Continue to <em>Search Parameters</em>.</div>"
+        }
+      ]
+    }
+  ]
+}

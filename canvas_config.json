@@ -2,12 +2,12 @@
     "canvas_config": {
       "base_url": "https://lms.mindbowser.com",
       "api_token": "<ADD API TOKEN>",
-      "course_id": "113"
+      "course_id": "119"
     },
     "course_info": {
-      "short_name": "MERN2025",
-      "full_name": "The MERN Course",
-      "description": "React JS Mastery for Healthcare Solutions"
+      "short_name": "FHIR-SEARCH-2026",
+      "full_name": "FHIR Search & Bundles",
+      "description": "Comprehensive guide to FHIR Search APIs, parameters, and advanced query patterns"
     },
     "settings": {
       "rate_limit_delay": 0.5,

@@ -407,28 +407,36 @@ class CourseContentCreator:
         return type_mapping.get(item_type, 'Page')
 
 def main():
-    """Example usage"""
-    # Load configuration
+    """Deploy course content from canvas_config.json + DevLab/files/course117_module*.json"""
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    config_path = os.path.join(script_dir, 'canvas_config.json')
+    with open(config_path, 'r', encoding='utf-8') as f:
+        cfg = json.load(f)['canvas_config']
+
     config = CanvasConfig(
-        base_url="https://your-canvas-domain.instructure.com",
-        api_token="your_api_token_here",
-        course_id="your_course_id_here"
+        base_url=cfg['base_url'],
+        api_token=cfg['api_token'],
+        course_id=cfg['course_id']
     )
-    
-    # Create API instance
     canvas_api = CanvasAPI(config)
-    
-    # Create content creator
     creator = CourseContentCreator(canvas_api)
-    
-    # Create content from JSON file
-    try:
-        results = creator.create_from_json('day1_module1_content.json')
-        print("Content creation completed successfully!")
-        print(f"Created {len(results['modules'])} modules")
-        
-    except Exception as e:
-        print(f"Error creating content: {e}")
+
+    files_dir = os.path.join(script_dir, 'DevLab', 'files')
+    module_files = [f'course117_module{i}_content.json' for i in range(1, 11)]
+
+    total_modules = 0
+    for fname in module_files:
+        fpath = os.path.join(files_dir, fname)
+        if not os.path.exists(fpath):
+            print(f"[WARN] {fname} not found, skipping")
+            continue
+        print(f"\n========== Deploying {fname} ==========")
+        try:
+            results = creator.create_from_json(fpath)
+            total_modules += len(results['modules'])
+        except Exception as e:
+            print(f"[ERROR] Failed to deploy {fname}: {e}")
+    print(f"\n✓ Deployment complete. {total_modules} module(s) created/updated on course {cfg['course_id']}.")
 
 if __name__ == "__main__":
     main()
