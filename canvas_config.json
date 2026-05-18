@@ -1,13 +1,13 @@
 {
     "canvas_config": {
       "base_url": "https://lms.mindbowser.com",
-      "api_token": "<ADD API TOKEN>",
-      "course_id": "113"
+      "api_token": "T36DsahBPhl93sx0oLnt0ZJ0Kv0RE4lzPJv2pkLxW4WDs4n6W7F2wqkInHYrqzuC",
+      "course_id": "120"
     },
     "course_info": {
-      "short_name": "MERN2025",
-      "full_name": "The MERN Course",
-      "description": "React JS Mastery for Healthcare Solutions"
+      "short_name": "USHC2026",
+      "full_name": "US Healthcare Market Overview",
+      "description": "Comprehensive guide to the US Healthcare ecosystem, players, regulations, and market dynamics"
     },
     "settings": {
       "rate_limit_delay": 0.5,
