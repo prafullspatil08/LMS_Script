@@ -1,0 +1,414 @@
+<section id="section-8" class="page-section">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> 5. SMART Scopes &amp; Permissions</h1>
+    <p class="lead">Every scope is a contract — it specifies exactly <em>whose</em> data, <em>which</em>
+        resource, and <em>what</em> operations your app is permitted to perform.</p>
+
+    <h3>1. v1 vs v2 — A Quick History</h3>
+    <p>SMART scopes have gone through two major generations. Most EHRs today support both, but v2 is the
+        current standard and what all new apps should target.</p>
+
+    <div class="feature-grid" style="margin-bottom: 8px;">
+        <div class="feature-card" style="text-align: left; background: rgba(239,68,68,0.03); border-color: rgba(239,68,68,0.2);">
+            <h3 style="margin-top: 0; color: #b91c1c;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> SMART v1 <span style="font-size: 0.75rem; font-weight: 500; color: #9ca3af; margin-left: 8px;">2016 –
+                    2022</span></h3>
+            <p style="margin-bottom: 12px;">Scopes used a simple <code>.read</code> / <code>.write</code> /
+                <code>.*</code> suffix. Coarse-grained — no way to say "read-only, no delete". A
+                <code>.read</code> scope granted both read <em>and</em> search; you couldn't separate them.
+            </p>
+            <div class="code-block" style="margin: 0;">
+                <div class="code-header">v1 Scope Examples</div>
+                <pre class="language-text" tabindex="0"><code class="language-text">patient/Observation.read    → read + search only
+patient/Condition.write     → create + update + delete
+patient/*.* OR patient/*.*  → everything (very broad)</code></pre>
+            </div>
+        </div>
+        <div class="feature-card" style="text-align: left; background: rgba(56,184,179,0.03); border-color: rgba(56,184,179,0.25);">
+            <h3 style="margin-top: 0; color: var(--color-primary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trending-up"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> SMART
+                v2 <span style="font-size: 0.75rem; font-weight: 500; color: #9ca3af; margin-left: 8px;">2022 –
+                    present</span></h3>
+            <p style="margin-bottom: 12px;">Replaced the blunt read/write with individual CRUD letters
+                <strong>c · r · u · d · s</strong>. Each operation can now be granted independently — an app
+                can search without being able to delete. Adds optional fine-grained query filters and
+                system-level scopes.
+            </p>
+            <div class="code-block" style="margin: 0;">
+                <div class="code-header">v2 Scope Examples</div>
+                <pre class="language-text" tabindex="0"><code class="language-text">patient/Observation.rs      → read + search, no write
+patient/Condition.cru       → create, read, update only
+system/*.rs                 → bulk read, server-wide</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="callout tip" style="margin-bottom: 32px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle callout-icon"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+        <div class="callout-content">
+            <strong>EHR backward compatibility:</strong> Servers advertising the <code>permission-v1</code>
+            capability automatically map legacy scopes — <code>.read</code> → <code>.rs</code>,
+            <code>.write</code> → <code>.cud</code>, <code>.*</code> → <code>.cruds</code>. All examples
+            from here on use <strong>v2 syntax</strong>.
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>2. The v2 Scope Formula</h3>
+    <p>SMART v2 scopes are machine-parseable strings built from three parts. Think of them as answering
+        three questions in sequence: <strong>Who owns it?</strong> → <strong>What resource?</strong> →
+        <strong>What can I do?</strong>
+    </p>
+
+    <div class="code-block">
+        <div class="code-header">SMART v2 Scope Syntax</div>
+        <pre class="language-text" tabindex="0"><code class="language-text">[context] / [ResourceType | *] . [c][r][u][d][s]  [? param=value ]
+   ↑               ↑                     ↑                    ↑
+patient|user    Observation           in-order             optional
+  system        Condition            subset of          fine-grained
+                    *                 "cruds"               filter</code></pre>
+    </div>
+
+    <div class="feature-grid" style="margin-top: 8px;">
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="color: var(--color-danger); margin-top:0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-target"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg> Context</h3>
+            <p style="margin-bottom: 8px;">The principal — who's data boundary applies?</p>
+            <ul class="benefits-list" style="padding: 0; margin: 0;">
+                <li style="display:block; padding: 8px 12px;"><code>patient</code> — one specific patient's
+                    chart</li>
+                <li style="display:block; padding: 8px 12px;"><code>user</code> — all records the logged-in
+                    user can access</li>
+                <li style="display:block; padding: 8px 12px;"><code>system</code> — server-to-server, no
+                    human involved</li>
+            </ul>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="color: var(--color-secondary); margin-top:0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-database"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                Resource Type</h3>
+            <p style="margin-bottom: 8px;">The FHIR resource or a wildcard.</p>
+            <ul class="benefits-list" style="padding: 0; margin: 0;">
+                <li style="display:block; padding: 8px 12px;"><code>Observation</code>,
+                    <code>Condition</code>, <code>MedicationRequest</code>…
+                </li>
+                <li style="display:block; padding: 8px 12px;"><code>*</code> — all resource types (use
+                    sparingly)</li>
+                <li style="display:block; padding: 8px 12px;">EHR may grant a narrower scope than
+                    requested.</li>
+            </ul>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="color: var(--color-primary); margin-top:0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit-2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg> CRUD
+                Actions</h3>
+            <p style="margin-bottom: 8px;">Letters <strong>must appear in order</strong>: c · r · u · d · s
+            </p>
+            <ul class="benefits-list" style="padding: 0; margin: 0;">
+                <li style="display:block; padding: 8px 12px;"><code>c</code> create &nbsp; <code>r</code>
+                    read &nbsp; <code>u</code> update</li>
+                <li style="display:block; padding: 8px 12px;"><code>d</code> delete &nbsp; <code>s</code>
+                    search</li>
+                <li style="display:block; padding: 8px 12px;">✅ <code>.rs</code> &nbsp; ✅
+                    <code>.cruds</code> &nbsp; ❌ <code>.sr</code>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>3. <code>patient/</code> — Patient-Level Scopes</h3>
+    <p>Restricts access to a <strong>single patient's data</strong>. The patient is established either by
+        the EHR Launch context (Embed Launch) or by requesting <code>launch/patient</code> in Standalone
+        Launch. This is the most common context for clinical and patient-facing apps.</p>
+
+    <div class="callout tip" style="margin-bottom: 24px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-info callout-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <div class="callout-content">
+            If an app requests <code>patient/*.rs</code> and the EHR grants it, the EHR
+            <strong>must</strong> establish a patient in context. An EHR may refuse
+            <code>patient/</code> scopes if no valid launch or <code>launch/patient</code> context exists.
+        </div>
+    </div>
+
+    <table class="ref-table">
+        <thead>
+            <tr>
+                <th>Scope</th>
+                <th>What it Unlocks</th>
+                <th>Typical Use Case</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>patient/Patient.rs</code></td>
+                <td>Read &amp; search the patient's demographic record</td>
+                <td>Any app that displays who the patient is</td>
+            </tr>
+            <tr>
+                <td><code>patient/Observation.rs</code></td>
+                <td>Read labs, vitals, smoking status, BMI</td>
+                <td>Clinical dashboard, diet &amp; activity tracker</td>
+            </tr>
+            <tr>
+                <td><code>patient/Condition.rs</code></td>
+                <td>Read problem list and diagnoses</td>
+                <td>Care plan, chronic disease management</td>
+            </tr>
+            <tr>
+                <td><code>patient/MedicationRequest.rs</code></td>
+                <td>Read active and historical prescriptions</td>
+                <td>Medication reconciliation, pharmacy integration</td>
+            </tr>
+            <tr>
+                <td><code>patient/AllergyIntolerance.rs</code></td>
+                <td>Read allergy and intolerance list</td>
+                <td>Clinical safety checks, pharmacy apps</td>
+            </tr>
+            <tr>
+                <td><code>patient/Encounter.rs</code></td>
+                <td>Read past and present visits/encounters</td>
+                <td>Visit history, care coordination</td>
+            </tr>
+            <tr>
+                <td><code>patient/DocumentReference.c</code></td>
+                <td>Write clinical notes back to the chart</td>
+                <td>AI-assisted clinical documentation</td>
+            </tr>
+            <tr>
+                <td><code>patient/QuestionnaireResponse.cru</code></td>
+                <td>Create, read, and update form responses</td>
+                <td>Patient intake forms, screening tools</td>
+            </tr>
+            <tr>
+                <td><code>patient/*.rs</code></td>
+                <td>Read-only access to all resource types for this patient</td>
+                <td>Comprehensive patient summary, care gap analysis</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="ref-divider"></div>
+
+    <h3>4. <code>user/</code> — User-Level Scopes</h3>
+    <p>Grants access to <strong>all data the currently logged-in clinician is permitted to see</strong>,
+        spanning multiple patients. The data boundary is the user's system permissions, not a single chart.
+        If a clinician is only authorized to see their own patients, the scope is still enforced by the
+        EHR's
+        underlying RBAC — SMART scopes cannot exceed those permissions.</p>
+
+    <table class="ref-table">
+        <thead>
+            <tr>
+                <th>Scope</th>
+                <th>What it Unlocks</th>
+                <th>Typical Use Case</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>user/Patient.rs</code></td>
+                <td>Search and read patients the user is authorized to access</td>
+                <td>Patient list views, patient selection UI</td>
+            </tr>
+            <tr>
+                <td><code>user/Appointment.cruds</code></td>
+                <td>Full CRUD over appointments in the user's schedule</td>
+                <td>Scheduling apps, calendar integration</td>
+            </tr>
+            <tr>
+                <td><code>user/Observation.rs</code></td>
+                <td>Read observations across all of the user's patients</td>
+                <td>Population health monitoring dashboards</td>
+            </tr>
+            <tr>
+                <td><code>user/Condition.rs</code></td>
+                <td>Read diagnoses across all accessible patients</td>
+                <td>Panel management, care gap identification</td>
+            </tr>
+            <tr>
+                <td><code>user/Practitioner.rs</code></td>
+                <td>Read provider directory information</td>
+                <td>Care team lookup, referral coordination</td>
+            </tr>
+            <tr>
+                <td><code>user/*.rs</code></td>
+                <td>Read all resources the user can access across their panel</td>
+                <td>Broad clinical decision support, audit tools</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="ref-divider"></div>
+
+    <h3>5. <code>system/</code> — System-Level Scopes</h3>
+    <p>Used exclusively in <strong>Backend (machine-to-machine) flows</strong> with no human user involved.
+        The client application itself is the principal. These require explicit trust established during app
+        registration — the EHR's administrator must approve system-level access. Never use
+        <code>system/</code> scopes in user-facing apps.
+    </p>
+
+    <table class="ref-table">
+        <thead>
+            <tr>
+                <th>Scope</th>
+                <th>What it Unlocks</th>
+                <th>Typical Use Case</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>system/Patient.rs</code></td>
+                <td>Read all patient records on the server</td>
+                <td>Patient index sync, deduplication pipelines</td>
+            </tr>
+            <tr>
+                <td><code>system/Observation.rs</code></td>
+                <td>Read all observations across the entire EHR</td>
+                <td>Quality measure calculation, BI export</td>
+            </tr>
+            <tr>
+                <td><code>system/Appointment.rs</code></td>
+                <td>Read all appointments facility-wide</td>
+                <td>Scheduling analytics, no-show prediction</td>
+            </tr>
+            <tr>
+                <td><code>system/*.rs</code></td>
+                <td>Read-only bulk access to all resources</td>
+                <td>FHIR Bulk Data ($export) for analytics or data warehouses</td>
+            </tr>
+            <tr>
+                <td><code>system/*.cruds</code></td>
+                <td>Full read/write access system-wide</td>
+                <td>EHR migration tools, master data management (high risk)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="ref-divider"></div>
+
+    <h3>6. Launch Context Scopes</h3>
+    <p>These scopes don't control resource access — they control <strong>what contextual information the EHR
+            attaches to the token response</strong>. Without them, your app won't know which patient or
+        encounter is active.</p>
+
+    <div class="feature-grid">
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top: 0; color: var(--color-secondary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zap"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <code>launch</code>
+            </h3>
+            <p>Used in <strong>Embed (EHR) Launch</strong> only. Tells the auth server to associate the
+                authorization request with the current EHR session. Your app passes back the
+                <code>launch=abc123</code> token the EHR injected into your URL. The EHR then automatically
+                attaches the active patient and encounter to your token response.
+            </p>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top: 0; color: var(--color-primary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <code>launch/patient</code>
+            </h3>
+            <p>Used in <strong>Standalone Launch</strong>. Tells the EHR: <em>"I need a patient in context —
+                    show a patient selector UI during login."</em> After the user picks a patient, the EHR
+                returns a <code>patient</code> ID in the token response. Without this scope,
+                <code>patient/</code> resource scopes have no patient to apply to.
+            </p>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top: 0; color: var(--color-danger);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clipboard"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                <code>launch/encounter</code>
+            </h3>
+            <p>Requests that an <strong>encounter be established</strong> in context (with an encounter
+                selector if needed). The token response will include an <code>encounter</code> ID. Use this
+                when your app needs to know the specific visit — not just the patient — for
+                documentation or billing workflows.
+            </p>
+        </div>
+    </div>
+
+    <div class="code-block" style="margin-top: 8px;">
+        <div class="code-header">Token Response — Launch Context Fields</div>
+        <pre class="language-json" tabindex="0"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"access_token"</span><span class="token operator">:</span> <span class="token string">"eyJhbGci..."</span><span class="token punctuation">,</span>
+  <span class="token property">"token_type"</span><span class="token operator">:</span>   <span class="token string">"Bearer"</span><span class="token punctuation">,</span>
+  <span class="token property">"expires_in"</span><span class="token operator">:</span>   <span class="token number">3600</span><span class="token punctuation">,</span>
+  <span class="token property">"scope"</span><span class="token operator">:</span>        <span class="token string">"launch/patient patient/Observation.rs openid fhirUser"</span><span class="token punctuation">,</span>
+  <span class="token property">"patient"</span><span class="token operator">:</span>      <span class="token string">"12b3c4d5"</span><span class="token punctuation">,</span>       <span class="token comment">// ← returned because launch/patient was requested</span>
+  <span class="token property">"encounter"</span><span class="token operator">:</span>    <span class="token string">"987654321"</span><span class="token punctuation">,</span>      <span class="token comment">// ← returned because launch/encounter was requested</span>
+  <span class="token property">"need_patient_banner"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>      <span class="token comment">// ← UX hint: should your app show a patient header?</span>
+  <span class="token property">"smart_style_url"</span><span class="token operator">:</span> <span class="token string">"https://..."</span>  <span class="token comment">// ← EHR theme colors for your UI to match</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>7. Identity &amp; Session Scopes</h3>
+    <p>These are <strong>OpenID Connect</strong> scopes that unlock user identity information and session
+        management. They are independent of clinical data access and work alongside any resource scopes.</p>
+
+    <div class="feature-grid">
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top: 0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-key"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg> <code>openid</code></h3>
+            <p><strong>Required for OIDC.</strong> Instructs the authorization server to issue an
+                <code>id_token</code> alongside the access token. Without this scope, you receive no ID
+                token and cannot verify the identity of who just logged in. Always pair with
+                <code>fhirUser</code>.
+            </p>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top: 0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user-check"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg> <code>fhirUser</code></h3>
+            <p><strong>SMART-specific OIDC extension.</strong> Adds the <code>fhirUser</code> claim to the
+                ID token — an absolute FHIR URL pointing to the logged-in user's FHIR resource (e.g.,
+                <code>Practitioner/12345</code> or <code>Patient/789</code>). Fetch that URL to get their
+                full demographics. This is what your app uses to display "Logged in as Dr. Smith."
+            </p>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top: 0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> <code>profile</code></h3>
+            <p>Standard OIDC scope. Requests basic user profile claims in the ID token: name, given_name,
+                family_name, locale, etc. Less useful than <code>fhirUser</code> in healthcare contexts
+                since FHIR resources contain richer structured data.
+            </p>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top: 0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-refresh-cw"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg> <code>offline_access</code></h3>
+            <p><strong>Requests a Refresh Token</strong> valid indefinitely (per server policy). Use for
+                background sync daemons or apps that need to access data after the user closes the browser.
+                The EHR may require additional user consent for this scope.</p>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top: 0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-wifi"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg> <code>online_access</code></h3>
+            <p><strong>Requests a Refresh Token</strong> valid only while the end-user remains online /
+                session-active. When the user logs out of the EHR, the refresh token is automatically
+                invalidated. Use for session-bound apps like embedded iFrames.</p>
+        </div>
+    </div>
+
+    <div class="callout tip" style="margin-top: 8px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-info callout-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <div class="callout-content">
+            <strong>Minimal scope principle:</strong> Always request the smallest set of scopes that
+            satisfies your use case. EHRs will grant a subset of what you request — your app must handle
+            receiving fewer permissions gracefully. Requesting <code>patient/*.cruds</code> as a catchall
+            is a red flag during App Orchard review.
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>8. Fine-Grained Scope Filters (v2)</h3>
+    <p>SMART v2 allows appending FHIR search parameters directly to a scope, creating a read access filter
+        that is enforced at the authorization level — not just at query time.</p>
+
+    <div class="code-block">
+        <div class="code-header">Fine-Grained Scope — Lab Results Only</div>
+        <pre class="language-text" tabindex="0"><code class="language-text">patient/Observation.rs?category=http://terminology.hl7.org/CodeSystem/observation-category|laboratory</code></pre>
+    </div>
+
+    <p>This tells the EHR: <em>"Grant read/search on Observations, but only for the laboratory
+            category."</em> The server must enforce this filter even if the client queries without the
+        parameter. This is a powerful tool for privacy-by-design. A mental health app could request
+        <code>patient/Observation.rs?category=...survey</code> and be structurally prevented from ever
+        seeing lab data.
+    </p>
+
+    <div class="page-navigation" style="margin-top: 48px;">
+        <button class="nav-btn prev" data-target="#section-4">Prev: Config &amp; Discovery</button>
+        <button class="nav-btn next" data-target="#section-10">Next: Launch Overview</button>
+    </div>
+</section>

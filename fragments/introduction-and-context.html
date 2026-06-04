@@ -1,0 +1,227 @@
+<style>
+.sof{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#334155;line-height:1.65;font-size:16px;max-width:1000px;margin:0 auto;padding:4px 2px 24px;}
+.sof h1{font-size:1.8rem;color:#0f172a;margin:6px 0 12px;line-height:1.3;}
+.sof h1 img.fi{width:29px;height:29px;vertical-align:-5px;margin-right:10px;}
+.sof .lead{font-size:1.08rem;color:#64748b;margin:0 0 30px;}
+.sof h3{font-size:1.26rem;color:#1e293b;margin:36px 0 14px;}
+.sof h3 img.fi{width:20px;height:20px;vertical-align:-3px;margin-right:6px;}
+.sof h4{font-size:1.04rem;color:#334155;margin:28px 0 10px;}
+.sof p{margin:0 0 16px;}
+.sof img.fi{width:18px;height:18px;vertical-align:-3px;border:0;}
+.sof code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.86em;background:#eef2f7;color:#0f172a;padding:2px 6px;}
+.sof pre{margin:0;}
+.sof pre code{background:none;color:inherit;padding:0;font-size:inherit;}
+.sof .table-scroll{overflow-x:auto;margin:0 0 26px;border:1px solid #e2e8f0;}
+.sof table.ref-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px;margin:0;}
+.sof .ref-table th{background:#f1f5f9;color:#0f172a;text-align:left;padding:12px 14px;border-bottom:2px solid #e2e8f0;}
+.sof .ref-table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
+.sof .ref-table tbody tr:nth-child(even){background:#fafbfd;}
+.sof .ref-table tr:last-child td{border-bottom:0;}
+.sof .feature-grid{margin:20px 0 26px;}
+.sof .feature-card{display:inline-block;vertical-align:top;width:calc(33.33% - 56px);min-width:262px;background:#fff;border:1px solid #e2e8f0;padding:18px 20px;margin:0 8px 16px 0;text-align:center;}
+.sof .g2>.feature-card{width:calc(50% - 58px);}
+.sof .g1>.feature-card{width:calc(100% - 52px);}
+.sof .feature-card>img.fi{width:26px;height:26px;}
+.sof .feature-card h3{margin:10px 0;font-size:1.05rem;}
+.sof .feature-card p{font-size:.93rem;margin:0 0 12px;}
+.sof .feature-card .code-block{text-align:left;}
+.sof .feature-card .code-block pre{font-size:.76rem;}
+.sof .tl{text-align:left;}
+.sof .card-red{background:#fdf3f3;border-color:#f5c6c6;}
+.sof .card-teal{background:#f2faf9;border-color:#bce5e3;}
+.sof .card-purple{background:#f7f3fa;border-color:#ddcdeb;}
+.sof .benefits-list{list-style:none;padding:0;margin:8px 0;text-align:left;}
+.sof .benefits-list li{padding:7px 2px;font-size:.92rem;}
+.sof .benefits-list img.fi{width:17px;height:17px;margin-right:7px;}
+.sof .hl-red{background:#fdf0f0;border:1px solid #f8d3d3;padding:8px 12px;margin-top:4px;}
+.sof .callout{border:1px solid;padding:14px 16px;margin:20px 0 28px;}
+.sof .callout img.callout-icon{width:22px;height:22px;vertical-align:top;margin:2px 0 0;}
+.sof .callout-content{display:inline-block;width:calc(100% - 42px);vertical-align:top;margin-left:12px;font-size:.95rem;}
+.sof .callout.tip{background:#eef8f8;border-color:#a9dedb;}
+.sof .callout.warning{background:#fdf5e7;border-color:#f0d09b;}
+.sof .code-block{background:#1e293b;border:1px solid #0f172a;margin:18px 0 26px;overflow:hidden;}
+.sof .code-header{background:#0f172a;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.78rem;padding:8px 14px;}
+.sof .code-block pre{padding:16px;overflow-x:auto;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.83rem;line-height:1.6;}
+.sof .code-block code{background:none;color:inherit;padding:0;}
+.sof .token.comment{color:#8d9bb3;}
+.sof .token.string,.sof .token.template-string,.sof .token.regex{color:#7ec699;}
+.sof .token.keyword{color:#cc99cd;}
+.sof .token.punctuation{color:#cbd5e1;}
+.sof .token.operator{color:#67cdcc;}
+.sof .token.number,.sof .token.boolean,.sof .token.constant{color:#f08d49;}
+.sof .token.property,.sof .token.literal-property,.sof .token.class-name{color:#f8c555;}
+.sof .token.function{color:#6196cc;}
+.sof .token.parameter{color:#e2e8f0;}
+.sof .token.interpolation-punctuation{color:#e2777a;}
+.sof .jwt-demo{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:16px 18px;margin:24px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.85rem;}
+.sof table.claims{width:100%;border-collapse:collapse;margin-top:10px;font-size:.8em;}
+.sof .claims td{padding:4px 6px;vertical-align:top;}
+.sof .claims td.k{white-space:nowrap;}
+.sof .claims-red td{color:#7f1d1d;border-bottom:1px solid #fca5a5;}
+.sof .claims-red td.k{color:#b91c1c;width:35%;}
+.sof .claims-red tr:last-child td{border-bottom:0;}
+.sof .claims-purple td{color:#581c87;border-bottom:1px solid #d8b4fe;}
+.sof .claims-purple td.k{color:#7234ae;width:30%;}
+.sof .claims-purple tr:last-child td{border-bottom:0;}
+.sof .chip{margin-top:16px;padding:12px 16px;font-size:.92rem;}
+.sof .chip-teal{background:#eef8f8;border:1px solid #c3e6e4;}
+.sof .chip-purple{background:#f5f0f9;border:1px solid #ddcdeb;}
+.sof .chip-red{background:#fdf0f0;border:1px solid #f8d3d3;}
+.sof .c-primary{color:#38b8b3;}
+.sof .c-secondary{color:#7234ae;}
+.sof .c-danger{color:#ef4444;}
+.sof .h-red{color:#b91c1c;}
+.sof .i-green{color:#22c55e;}
+.sof .i-red{color:#ef4444;}
+.sof .i-teal{color:#38b8b3;}
+.sof .i-purple{color:#7234ae;}
+.sof .i-blue{color:#3b82f6;}
+.sof .t-muted{color:#64748b;}
+.sof .vtag{font-size:.75rem;color:#9ca3af;margin-left:8px;}
+.sof .answer{margin:8px 0 0;color:#64748b;}
+.sof .fs1{font-size:1rem;}
+.sof .ref-divider{height:1px;background:#e2e8f0;margin:40px 0;}
+.sof .hidden{display:none;}
+.sof .m0{margin:0;}
+.sof .mt0{margin-top:0;}
+.sof .mt8{margin-top:8px;}
+.sof .mt12{margin-top:12px;}
+.sof .mt16{margin-top:16px;}
+.sof .mt24{margin-top:24px;}
+.sof .mt32{margin-top:32px;}
+.sof .mt48{margin-top:48px;}
+.sof .mb0{margin-bottom:0;}
+.sof .mb8{margin-bottom:8px;}
+.sof .mb12{margin-bottom:12px;}
+.sof .mb16{margin-bottom:16px;}
+.sof .mb24{margin-bottom:24px;}
+.sof .mb32{margin-bottom:32px;}
+.sof .cb-flush16{margin:16px 0 0;}
+.sof .cb-flush12{margin:12px 0 0;}
+.sof .cb-flush8{margin:8px 0 0;}
+.sof .diagram-container{border:1px solid #e2e8f0;background:#fff;padding:12px;margin:18px 0 30px;overflow-x:auto;}
+.sof img.mmd{width:1500px;max-width:1500px;border:0;display:block;}
+.sof img.mmd-sm{width:1240px;max-width:1240px;}
+</style>
+<div class="sof">
+<div class="page-section">
+    <h1><img class="fi" src="https://lms.mindbowser.com/files/1417/download?download_frd=1&verifier=6jAlrch5JslUK424rgyg3lCDAXejcGvK5FRFRLdG" alt="" width="29" height="29"> 1. Introduction &amp; Context</h1>
+    <p class="lead">From Basic FHIR APIs to Secure, Interoperable Health Apps — Why SMART on FHIR Exists and
+        Why It Matters for Every Healthcare Developer.</p>
+
+    <h3>1. The Historical Problem: A Decade of "Custom Integrations"</h3>
+    <p>Before healthcare data standardization, every hospital had its own proprietary way of exposing
+        patient data. If you wanted to build a third-party clinical decision support app, you would
+        negotiate a unique data feed with Epic, then a completely different one with Cerner, then yet
+        another with Allscripts. You were not building software — you were building an integration business
+        with each hospital as its own full-time project.</p>
+
+    <div class="table-scroll"><table class="ref-table mb32">
+        <thead>
+        <tr>
+                <th>Year</th>
+                <th>Standard / Event</th>
+                <th>What it Solved</th>
+                <th>What it Left Unsolved</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1987</strong></td>
+                <td>HL7 v2</td>
+                <td>Basic lab result messages between hospital departments.</td>
+                <td>Verbose, binary, difficult to parse. No REST API.</td>
+            </tr>
+            <tr>
+                <td><strong>2011</strong></td>
+                <td>HL7 v3 / CDA</td>
+                <td>Structured XML clinical documents (C-CDA).</td>
+                <td>Extremely complex XML schemas. Still no REST API.</td>
+            </tr>
+            <tr>
+                <td><strong>2014</strong></td>
+                <td>FHIR R2 Released</td>
+                <td>Modern JSON REST API + standardized resource types (Patient, Observation, etc.).</td>
+                <td>No defined security/authentication model. Left to implementers.</td>
+            </tr>
+            <tr>
+                <td><strong>2016</strong></td>
+                <td>SMART on FHIR v1</td>
+                <td>Defined OAuth 2.0 + OIDC as the universal security layer on top of FHIR.</td>
+                <td>Scope granularity was limited. v1 scopes like <code>patient/*.read</code> were coarse.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>2020</strong></td>
+                <td>21st Century Cures Act (US)</td>
+                <td>Mandated SMART on FHIR compliance for all certified US EHRs. Made it law.</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td><strong>2022</strong></td>
+                <td>SMART on FHIR v2</td>
+                <td>Granular CRUD scopes (<code>patient/Observation.rs</code>), asymmetric JWT auth,
+                    stronger security.</td>
+                <td>—</td>
+            </tr>
+        </tbody>
+    </table></div>
+
+    <h3>2. The Security Gap in Base FHIR</h3>
+    <p>FHIR explicitly specifies that it does not define security protocols. It is built expecting a
+        security layer to be applied on top of it. Without SMART, any organization implementing FHIR would
+        have to answer these questions independently:</p>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <img class="fi" src="https://lms.mindbowser.com/files/1429/download?download_frd=1&verifier=JFhXDwZwC1sngU85UBCoeDbdybdzg1SOVzMk5NKr" alt="" width="26" height="26">
+            <h3>Base FHIR Provides</h3>
+            <ul class="benefits-list">
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1418/download?download_frd=1&verifier=RWIwrrvmVQNDQb6PyfCrSsu0ms2dCpjEunRtWwt4" alt="" width="18" height="18"> Standard JSON resource schemas
+                    (Patient, Obs).</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1418/download?download_frd=1&verifier=RWIwrrvmVQNDQb6PyfCrSsu0ms2dCpjEunRtWwt4" alt="" width="18" height="18"> RESTful <code>GET</code>,
+                    <code>POST</code>, <code>PATCH</code> endpoints.
+                </li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1418/download?download_frd=1&verifier=RWIwrrvmVQNDQb6PyfCrSsu0ms2dCpjEunRtWwt4" alt="" width="18" height="18"> Search parameters and query syntax.
+                </li>
+            </ul>
+        </div>
+        <div class="feature-card card-red">
+            <img class="fi" src="https://lms.mindbowser.com/files/1415/download?download_frd=1&verifier=epOBVkATzwddN9WDCJ02lQ77uMWULLvQqOeTDYae" alt="" width="18" height="18">
+            <h3 class="h-red">Base FHIR Does NOT Provide</h3>
+            <ul class="benefits-list">
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1475/download?download_frd=1&verifier=Vi5u3gZojNphroPv0VMtYhLcHIz3QjqKMEwcElcD" alt="" width="18" height="18"> Authentication ("Who are you?" —
+                    Identity).</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1475/download?download_frd=1&verifier=Vi5u3gZojNphroPv0VMtYhLcHIz3QjqKMEwcElcD" alt="" width="18" height="18"> Authorization ("What can you see?" —
+                    Permissions).</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1475/download?download_frd=1&verifier=Vi5u3gZojNphroPv0VMtYhLcHIz3QjqKMEwcElcD" alt="" width="18" height="18"> Context (Which patient/visit is
+                    active?).</li>
+            </ul>
+        </div>
+        <div class="feature-card card-teal">
+            <img class="fi" src="https://lms.mindbowser.com/files/1421/download?download_frd=1&verifier=7SXnonZVafjoG2ktyyuMXRSSTzXmJaaZSw4F3VmB" alt="" width="18" height="18">
+            <h3>SMART on FHIR Adds</h3>
+            <ul class="benefits-list">
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1419/download?download_frd=1&verifier=hUzIpp1A4eHC9inTCb112P1ySLBAqzJyFBoafMo3" alt="" width="18" height="18"> OpenID Connect for Identity proof.
+                </li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1419/download?download_frd=1&verifier=hUzIpp1A4eHC9inTCb112P1ySLBAqzJyFBoafMo3" alt="" width="18" height="18"> OAuth 2.0 scopes for granular
+                    Permissions.</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1419/download?download_frd=1&verifier=hUzIpp1A4eHC9inTCb112P1ySLBAqzJyFBoafMo3" alt="" width="18" height="18"> Launch parameters for active EHR
+                    Context.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>3. The Regulatory Mandate</h3>
+    <div class="callout tip">
+        <img class="fi callout-icon" src="https://lms.mindbowser.com/files/1439/download?download_frd=1&verifier=xJ3ESj1tneupK9wBPWbrBGRCVDYDv2TUWVFqUTR2" alt="" width="22" height="22">
+        <div class="callout-content">
+            <strong>21st Century Cures Act (ONC Final Rule, 2020):</strong> This US federal law mandated
+            that all ONC-certified EHR systems (i.e., all major hospital EHRs) must expose SMART on FHIR R4
+            APIs by 2022. Non-compliance results in "information blocking" violations. This is why Epic,
+            Cerner, and Allscripts <em>must</em> implement what we're covering today.
+        </div>
+    </div>
+
+    </div>
+</div>

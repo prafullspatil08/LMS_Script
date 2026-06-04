@@ -1,0 +1,773 @@
+<section id="section-9" class="page-section">
+    <h1>Healthconnect Integration Module</h1>
+    <p class="lead">The ConnectHealth ECW Integration Submodule wraps all eClinicalWorks OAuth and FHIR
+        behavior behind a clean, vendor-agnostic TypeScript surface — handling PKCE, JWKS, token rotation,
+        and audit logging so you never touch raw OAuth mechanics.</p>
+
+    <div class="callout warning" style="display: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-alert-triangle callout-icon"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <div class="callout-content">
+            <strong>Factory classes not yet implemented.</strong> The README documents
+            <code>OAuthServiceFactory</code> and <code>FHIRServiceFactory</code> as the intended entry
+            points — but these factory classes <em>do not exist yet</em> in the codebase. Only the
+            underlying services are implemented: <code>ECWOAuthService</code>,
+            <code>ECWFHIRService</code>, and their shared <code>ECWIntegrationService</code> facade.
+            <strong>The factory wrapper needs to be built</strong> to store config-per-integration and
+            expose a clean call site.
+        </div>
+    </div>
+
+    <h3>1. What the Submodule Abstracts</h3>
+    <div class="feature-grid">
+        <div class="feature-card" style="text-align:left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <h3>Mandatory PKCE (S256)</h3>
+            <p>Every authorization flow automatically generates a <code>code_verifier</code> and
+                <code>code_challenge</code>. You never call the raw OAuth endpoints — PKCE is always
+                enforced.
+            </p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-key"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+            <h3>JWT Bearer (RS384)</h3>
+            <p>Backend tokens are built, signed with your RSA-384 private key, and sent to ECW's token
+                endpoint automatically. The <code>jti</code>, <code>exp</code>, and
+                <code>aud</code> claims are constructed internally.
+            </p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-globe"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <h3>JWKS &amp; Discovery</h3>
+            <p>Public-key hosting and SMART endpoint auto-discovery
+                (<code>.well-known/smart-configuration</code>) are handled internally. Your code only
+                passes a <code>fhir_base_url</code>.</p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-refresh-cw"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            <h3>90-Day Refresh Tokens</h3>
+            <p>ECW issues a new <code>refresh_token</code> on every refresh call — the previous one is
+                immediately invalidated. The submodule surfaces this clearly in <code>TokenResponse</code>
+                so you always store the latest.</p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-layers"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            <h3>Full FHIR R4 Surface</h3>
+            <p>Read, search, create, update, delete, batch, transaction, bulk export, and capability
+                statement — all as typed async methods on <code>ECWFHIRService</code>.</p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <h3>Audit Logging</h3>
+            <p>Every OAuth and FHIR operation is automatically audit-logged by the wrapped services.
+                Your application code needs no logging boilerplate.</p>
+        </div>
+    </div>
+
+    <h3>2. Architecture</h3>
+    <p><code>ECWIntegrationService</code> is the single entry point exported by the submodule. Resolve
+        it through <strong>typedi</strong>'s <code>Container</code> — the DI framework wires up all
+        internal dependencies automatically.</p>
+
+    <div class="code-block">
+        <div class="code-header">Call Chain</div>
+        <pre class="language-text" tabindex="0"><code class="language-text">Your code
+       ↓  Container.get(ECWIntegrationService)
+ ECWIntegrationService               ← submodule facade (OAuth + FHIR unified)
+       ↓
+ ECWOAuthService / ECWFHIRService    ← internal service layer
+       ↓
+ eClinicalWorks FHIR API</code></pre>
+    </div>
+
+    <div class="feature-grid" style="margin-top: 16px;">
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0; color: var(--color-primary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lock"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                Resolve the Service</h3>
+            <div class="code-block" style="margin: 8px 0 0 0;">
+                <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">import</span> Container <span class="token keyword">from</span> <span class="token string">'typedi'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> ECWIntegrationService <span class="token punctuation">}</span> <span class="token keyword">from</span>
+  <span class="token string">'healthconnect-ecw-integration-submodule-node-express'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> svc <span class="token operator">=</span> Container<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span>ECWIntegrationService<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+            </div>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0; color: var(--color-secondary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-database"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                One Instance — All Operations</h3>
+            <div class="code-block" style="margin: 8px 0 0 0;">
+                <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token comment">// svc exposes every OAuth + FHIR method.</span>
+<span class="token comment">// No separate OAuth / FHIR service needed.</span>
+<span class="token keyword">const</span> tokens <span class="token operator">=</span> <span class="token keyword">await</span> svc<span class="token punctuation">.</span><span class="token function">generateBackendToken</span><span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> patient <span class="token operator">=</span> <span class="token keyword">await</span> svc<span class="token punctuation">.</span><span class="token function">getResource</span><span class="token punctuation">(</span>
+  config<span class="token punctuation">,</span> <span class="token string">'Patient'</span><span class="token punctuation">,</span> id<span class="token punctuation">,</span> tokens<span class="token punctuation">.</span>access_token
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>3. The <code>ECWClient</code> Class — Bound-Config Pattern</h3>
+    <p>Wrap <code>ECWIntegrationService</code> in a class that captures the config once in its
+        constructor. Call sites never pass <code>config</code> again — just call the method.</p>
+
+    <div class="code-block">
+        <div class="code-header">ECWClient.ts</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">import</span> Container <span class="token keyword">from</span> <span class="token string">'typedi'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> ECWIntegrationService <span class="token punctuation">}</span> <span class="token keyword">from</span>
+  <span class="token string">'healthconnect-ecw-integration-submodule-node-express'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> type <span class="token punctuation">{</span> ECWConfig<span class="token punctuation">,</span> TokenResponse<span class="token punctuation">,</span> FHIRResourceResponse<span class="token punctuation">,</span> Bundle <span class="token punctuation">}</span>
+  <span class="token keyword">from</span> <span class="token string">'healthconnect-ecw-integration-submodule-node-express'</span><span class="token punctuation">;</span>
+
+<span class="token comment">/**
+ * Binds an ECW config to ECWIntegrationService.
+ * Instantiate once per tenant; reuse across the application.
+ */</span>
+<span class="token keyword">export</span> <span class="token keyword">class</span> <span class="token class-name">ECWClient</span> <span class="token punctuation">{</span>
+  <span class="token keyword">private</span> readonly svc<span class="token operator">:</span> ECWIntegrationService<span class="token punctuation">;</span>
+
+  <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token parameter"><span class="token keyword">private</span> readonly config<span class="token operator">:</span> ECWConfig</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">this</span><span class="token punctuation">.</span>svc <span class="token operator">=</span> Container<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span>ECWIntegrationService<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token comment">// ── Auth ────────────────────────────────────────────────────────────</span>
+  <span class="token function">getBackendToken</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">:</span> Promise<span class="token operator">&lt;</span>TokenResponse<span class="token operator">&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">generateBackendToken</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">generateAuthUrl</span><span class="token punctuation">(</span><span class="token parameter"><span class="token literal-property property">state</span><span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">redirectUri</span><span class="token operator">:</span> string</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">generateStandaloneAuthUrl</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">,</span> state<span class="token punctuation">,</span> redirectUri<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">exchangeCode</span><span class="token punctuation">(</span><span class="token parameter"><span class="token literal-property property">code</span><span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">verifier</span><span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">redirect</span><span class="token operator">:</span> string<span class="token punctuation">,</span> iss<span class="token operator">?</span><span class="token operator">:</span> string</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">exchangeCodeForToken</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">,</span> code<span class="token punctuation">,</span> verifier<span class="token punctuation">,</span> redirect<span class="token punctuation">,</span> iss<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">handleEmbedLaunch</span><span class="token punctuation">(</span><span class="token parameter"><span class="token literal-property property">iss</span><span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">launch</span><span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">redirect</span><span class="token operator">:</span> string<span class="token punctuation">,</span> state<span class="token operator">?</span><span class="token operator">:</span> string</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">handleEmbedLaunch</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">,</span> iss<span class="token punctuation">,</span> launch<span class="token punctuation">,</span> redirect<span class="token punctuation">,</span> state<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">refreshToken</span><span class="token punctuation">(</span>token<span class="token operator">:</span> string<span class="token punctuation">,</span> patientId<span class="token operator">?</span><span class="token operator">:</span> string<span class="token punctuation">)</span><span class="token operator">:</span> Promise<span class="token operator">&lt;</span>TokenResponse<span class="token operator">&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">refreshToken</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">,</span> token<span class="token punctuation">,</span> patientId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">introspectToken</span><span class="token punctuation">(</span><span class="token parameter"><span class="token literal-property property">token</span><span class="token operator">:</span> string</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">introspectToken</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">,</span> token<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token comment">// ── FHIR ────────────────────────────────────────────────────────────</span>
+  <span class="token function">getResource</span><span class="token punctuation">(</span>type<span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">id</span><span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">token</span><span class="token operator">:</span> string<span class="token punctuation">)</span><span class="token operator">:</span> Promise<span class="token operator">&lt;</span>FHIRResourceResponse<span class="token operator">&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">getResource</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">,</span> type<span class="token punctuation">,</span> id<span class="token punctuation">,</span> token<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">searchResources</span><span class="token punctuation">(</span>type<span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">params</span><span class="token operator">:</span> Record<span class="token operator">&lt;</span>string<span class="token punctuation">,</span> string<span class="token operator">&gt;</span><span class="token punctuation">,</span> <span class="token literal-property property">token</span><span class="token operator">:</span> string<span class="token punctuation">)</span><span class="token operator">:</span> Promise<span class="token operator">&lt;</span>Bundle<span class="token operator">&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">searchResources</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">,</span> type<span class="token punctuation">,</span> params<span class="token punctuation">,</span> token<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">createResource</span><span class="token punctuation">(</span>type<span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">resource</span><span class="token operator">:</span> object<span class="token punctuation">,</span> <span class="token literal-property property">token</span><span class="token operator">:</span> string<span class="token punctuation">)</span><span class="token operator">:</span> Promise<span class="token operator">&lt;</span>FHIRResourceResponse<span class="token operator">&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">createResource</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">,</span> type<span class="token punctuation">,</span> resource<span class="token punctuation">,</span> token<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">updateResource</span><span class="token punctuation">(</span>type<span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">id</span><span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">resource</span><span class="token operator">:</span> object<span class="token punctuation">,</span> <span class="token literal-property property">token</span><span class="token operator">:</span> string<span class="token punctuation">)</span><span class="token operator">:</span> Promise<span class="token operator">&lt;</span>FHIRResourceResponse<span class="token operator">&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">updateResource</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">,</span> type<span class="token punctuation">,</span> id<span class="token punctuation">,</span> resource<span class="token punctuation">,</span> token<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">deleteResource</span><span class="token punctuation">(</span>type<span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">id</span><span class="token operator">:</span> string<span class="token punctuation">,</span> <span class="token literal-property property">token</span><span class="token operator">:</span> string<span class="token punctuation">)</span><span class="token operator">:</span> Promise<span class="token operator">&lt;</span><span class="token keyword">void</span><span class="token operator">&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">deleteResource</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">,</span> type<span class="token punctuation">,</span> id<span class="token punctuation">,</span> token<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">batch</span><span class="token punctuation">(</span>bundle<span class="token operator">:</span> object<span class="token punctuation">,</span> <span class="token literal-property property">token</span><span class="token operator">:</span> string<span class="token punctuation">)</span><span class="token operator">:</span> Promise<span class="token operator">&lt;</span>Bundle<span class="token operator">&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">batch</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">,</span> bundle<span class="token punctuation">,</span> token<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">transaction</span><span class="token punctuation">(</span>bundle<span class="token operator">:</span> object<span class="token punctuation">,</span> <span class="token literal-property property">token</span><span class="token operator">:</span> string<span class="token punctuation">)</span><span class="token operator">:</span> Promise<span class="token operator">&lt;</span>Bundle<span class="token operator">&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>svc<span class="token punctuation">.</span><span class="token function">transaction</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>config<span class="token punctuation">,</span> bundle<span class="token punctuation">,</span> token<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <h4>Singleton Instantiation &amp; usage</h4>
+    <div class="code-block">
+        <div class="code-header">ecwSingleton.ts — instantiate once as a singleton</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">export</span> <span class="token keyword">const</span> ecw <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">ECWClient</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+  <span class="token literal-property property">client_id</span><span class="token operator">:</span>     process<span class="token punctuation">.</span>env<span class="token punctuation">.</span><span class="token constant">ECW_CLIENT_ID</span><span class="token operator">!</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">app_type</span><span class="token operator">:</span>      <span class="token string">'confidential'</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">fhir_base_url</span><span class="token operator">:</span> process<span class="token punctuation">.</span>env<span class="token punctuation">.</span><span class="token constant">ECW_FHIR_BASE_URL</span><span class="token operator">!</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">private_key</span><span class="token operator">:</span>   process<span class="token punctuation">.</span>env<span class="token punctuation">.</span><span class="token constant">ECW_PRIVATE_KEY</span><span class="token operator">!</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">kid</span><span class="token operator">:</span>           process<span class="token punctuation">.</span>env<span class="token punctuation">.</span><span class="token constant">ECW_KID</span><span class="token operator">!</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">token_url</span><span class="token operator">:</span>     process<span class="token punctuation">.</span>env<span class="token punctuation">.</span><span class="token constant">ECW_TOKEN_URL</span><span class="token operator">!</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">auth_scope</span><span class="token operator">:</span>    <span class="token string">'system/*.rs'</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">integrationId</span><span class="token operator">:</span> <span class="token string">'integration-123'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+    </div>
+
+    <div class="feature-grid" style="margin-top: 0;">
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0; color: var(--color-primary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-server"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                Backend job</h3>
+            <div class="code-block" style="margin: 8px 0 0 0;">
+                <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token comment">// Clean call site — no config arg</span>
+<span class="token keyword">const</span> <span class="token punctuation">{</span> access_token <span class="token punctuation">}</span> <span class="token operator">=</span>
+  <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">getBackendToken</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> bundle <span class="token operator">=</span> <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">searchResources</span><span class="token punctuation">(</span>
+  <span class="token string">'Appointment'</span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span> <span class="token literal-property property">status</span><span class="token operator">:</span> <span class="token string">'booked'</span><span class="token punctuation">,</span> <span class="token literal-property property">_count</span><span class="token operator">:</span> <span class="token string">'200'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  access_token
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+            </div>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0; color: var(--color-secondary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-layout"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                Embed launch handler</h3>
+            <div class="code-block" style="margin: 8px 0 0 0;">
+                <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token comment">// /launch route</span>
+<span class="token keyword">const</span> <span class="token punctuation">{</span> redirect<span class="token punctuation">,</span> code_verifier <span class="token punctuation">}</span> <span class="token operator">=</span>
+  <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">handleEmbedLaunch</span><span class="token punctuation">(</span>
+    req<span class="token punctuation">.</span>query<span class="token punctuation">.</span>iss<span class="token punctuation">,</span>
+    req<span class="token punctuation">.</span>query<span class="token punctuation">.</span>launch<span class="token punctuation">,</span>
+    <span class="token constant">CALLBACK_URL</span>
+  <span class="token punctuation">)</span><span class="token punctuation">;</span>
+res<span class="token punctuation">.</span><span class="token function">redirect</span><span class="token punctuation">(</span>redirect<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// /callback route</span>
+<span class="token keyword">const</span> tokens <span class="token operator">=</span> <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">exchangeCode</span><span class="token punctuation">(</span>
+  req<span class="token punctuation">.</span>query<span class="token punctuation">.</span>code<span class="token punctuation">,</span> code_verifier<span class="token punctuation">,</span>
+  <span class="token constant">CALLBACK_URL</span><span class="token punctuation">,</span> req<span class="token punctuation">.</span>session<span class="token punctuation">.</span>iss
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+            </div>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0; color: var(--color-primary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-refresh-cw"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                Token refresh</h3>
+            <div class="code-block" style="margin: 8px 0 0 0;">
+                <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token comment">// On 401 — refresh and retry</span>
+<span class="token keyword">const</span> newTokens <span class="token operator">=</span>
+  <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">refreshToken</span><span class="token punctuation">(</span>
+    storedRefreshToken<span class="token punctuation">,</span>
+    storedPatientId
+  <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Always persist the new token</span>
+<span class="token function">storeRefreshToken</span><span class="token punctuation">(</span>newTokens<span class="token punctuation">.</span>refresh_token<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="callout tip">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-info callout-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <div class="callout-content">
+            <strong>Multi-tenant pattern:</strong> For platforms serving multiple ECW practices,
+            maintain a <code>Map&lt;integrationId, ECWClient&gt;</code> and call
+            <code>new ECWClient(config)</code> once per tenant at startup. Each tenant's private key
+            and <code>fhir_base_url</code> differ — the class instance isolates that per tenant.
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>4. OAuth Flows — Full Reference</h3>
+
+    <h4>4a — Backend Token (System-to-System)</h4>
+    <p>No user. No browser. Pass your credentials config and get an access token scoped with
+        <code>system/</code> permissions.
+    </p>
+
+    <div class="code-block">
+        <div class="code-header">Backend Token — Config + Call</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> ecw <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'./ecwSingleton'</span><span class="token punctuation">;</span> <span class="token comment">// The pre-configured ECWClient</span>
+
+<span class="token keyword">const</span> tokens <span class="token operator">=</span> <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">getBackendToken</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>tokens<span class="token punctuation">.</span>access_token<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// Bearer token</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>tokens<span class="token punctuation">.</span>expires_in<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 3600s — cache and reuse</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>tokens<span class="token punctuation">.</span>token_type<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// "Bearer"</span></code></pre>
+    </div>
+
+    <div class="callout tip">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-info callout-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <div class="callout-content">
+            <strong>Token caching:</strong> Backend tokens expire in 3600 seconds. Cache
+            <code>access_token</code> and subtract a 30-second buffer before requesting a fresh
+            one. Re-calling <code>generateBackendToken</code> on every FHIR request is wasteful
+            and will hit ECW rate limits.
+        </div>
+    </div>
+
+    <h4>4b — Standalone Launch (Patient / Provider-Facing)</h4>
+    <p>Three-step flow: generate auth URL → user authorizes → exchange code for tokens. PKCE is
+        automatic.</p>
+
+    <div class="code-block">
+        <div class="code-header">Step 1 · Generate Authorization URL</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> ecw <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'./ecwSingleton'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token punctuation">{</span> authUrl<span class="token punctuation">,</span> code_verifier <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">generateAuthUrl</span><span class="token punctuation">(</span>
+  <span class="token string">'csrf-state-token'</span><span class="token punctuation">,</span>           <span class="token comment">// random state for CSRF protection</span>
+  <span class="token string">'https://yourapp.com/callback'</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// IMPORTANT: Persist code_verifier (sessionStorage / server session)</span>
+<span class="token comment">// before redirecting — you need it in Step 2.</span>
+<span class="token comment">// Redirect the user to authUrl.</span></code></pre>
+    </div>
+
+    <div class="code-block">
+        <div class="code-header">Step 2 · Exchange Code for Tokens (in your /callback handler)</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token comment">// code_verifier retrieved from where you stored it in Step 1</span>
+<span class="token keyword">const</span> tokens <span class="token operator">=</span> <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">exchangeCode</span><span class="token punctuation">(</span>
+  req<span class="token punctuation">.</span>query<span class="token punctuation">.</span>code<span class="token punctuation">,</span>               <span class="token comment">// authorization_code from ECW redirect</span>
+  code_verifier<span class="token punctuation">,</span>                <span class="token comment">// PKCE verifier from Step 1</span>
+  <span class="token string">'https://yourapp.com/callback'</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>tokens<span class="token punctuation">.</span>access_token<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// use for FHIR calls</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>tokens<span class="token punctuation">.</span>refresh_token<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// valid for 90 days — store securely</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>tokens<span class="token punctuation">.</span>patient<span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">// Patient ID in context (if launch/patient requested)</span></code></pre>
+    </div>
+
+    <div class="code-block">
+        <div class="code-header">Step 3 · Refresh When Token Expires</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token comment">// CRITICAL: A NEW refresh_token is issued — the old one becomes invalid.</span>
+<span class="token comment">// Always replace your stored refresh_token with newTokens.refresh_token.</span>
+<span class="token keyword">const</span> newTokens <span class="token operator">=</span> <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">refreshToken</span><span class="token punctuation">(</span>
+  tokens<span class="token punctuation">.</span>refresh_token<span class="token punctuation">,</span>
+  tokens<span class="token punctuation">.</span>patient               <span class="token comment">// required if original token had patient context</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Store newTokens.refresh_token — it replaces the previous one immediately.</span></code></pre>
+    </div>
+
+    <h4>4c — Embed (EHR) Launch</h4>
+    <p>ECW navigates your <code>/launch</code> URL with <code>?iss=…&amp;launch=…</code>. Pass both
+        values directly into <code>handleEmbedLaunch</code> — the submodule bundles PKCE generation,
+        SMART endpoint discovery, and authorization URL construction.</p>
+
+    <div class="code-block">
+        <div class="code-header">Step 1 · Handle /launch — Build Redirect URL</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> ecw <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'./ecwSingleton'</span><span class="token punctuation">;</span>
+
+<span class="token comment">// iss and launch come directly from ECW's query parameters</span>
+<span class="token keyword">const</span> <span class="token punctuation">{</span> redirect<span class="token punctuation">,</span> code_verifier <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">handleEmbedLaunch</span><span class="token punctuation">(</span>
+  req<span class="token punctuation">.</span>query<span class="token punctuation">.</span>iss<span class="token punctuation">,</span>               <span class="token comment">// 'https://fhir.eclinicalworks.com/fhir/r4'</span>
+  req<span class="token punctuation">.</span>query<span class="token punctuation">.</span>launch<span class="token punctuation">,</span>            <span class="token comment">// opaque launch token from ECW</span>
+  <span class="token string">'https://yourapp.com/embed-callback'</span><span class="token punctuation">,</span>
+  <span class="token string">'state-value'</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Store code_verifier, then redirect the browser to redirect URL.</span>
+res<span class="token punctuation">.</span><span class="token function">redirect</span><span class="token punctuation">(</span>redirect<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+    </div>
+
+    <div class="code-block">
+        <div class="code-header">Step 2 · Handle /embed-callback — Exchange Code</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> tokens <span class="token operator">=</span> <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">exchangeCode</span><span class="token punctuation">(</span>
+  req<span class="token punctuation">.</span>query<span class="token punctuation">.</span>code<span class="token punctuation">,</span>
+  code_verifier<span class="token punctuation">,</span>                                     <span class="token comment">// from Step 1</span>
+  <span class="token string">'https://yourapp.com/embed-callback'</span><span class="token punctuation">,</span>
+  <span class="token string">'https://fhir.eclinicalworks.com/fhir/r4'</span>         <span class="token comment">// iss for SMART discovery</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>tokens<span class="token punctuation">.</span>patient<span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// Active patient — injected by EHR</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>tokens<span class="token punctuation">.</span>encounter<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// Active encounter — injected by EHR</span></code></pre>
+    </div>
+
+    <h4>4d — Token Introspection</h4>
+    <div class="code-block">
+        <div class="code-header">Validate a Token</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> ecw <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'./ecwSingleton'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">introspectToken</span><span class="token punctuation">(</span>accessToken<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span>result<span class="token punctuation">.</span>active<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'Token valid'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'Scopes:'</span><span class="token punctuation">,</span>    result<span class="token punctuation">.</span>scope<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'Client ID:'</span><span class="token punctuation">,</span> result<span class="token punctuation">.</span>client_id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+  <span class="token comment">// Token expired or revoked — request a new one</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>5. FHIR Operations</h3>
+    <p>All FHIR calls share the same signature: <code>(config, …args, accessToken)</code>. Always pass the
+        access token you received from an OAuth flow.</p>
+
+    <h4>Read &amp; Search</h4>
+    <div class="code-block">
+        <div class="code-header">Read a Single Resource</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> patient <span class="token operator">=</span> <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">getResource</span><span class="token punctuation">(</span>
+  <span class="token string">'Patient'</span><span class="token punctuation">,</span>           <span class="token comment">// resourceType</span>
+  <span class="token string">'ecw-patient-id'</span><span class="token punctuation">,</span>    <span class="token comment">// FHIR resource ID</span>
+  accessToken
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>patient<span class="token punctuation">.</span>resourceType<span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// "Patient"</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>patient<span class="token punctuation">.</span>name<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span>family<span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// "Smith"</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>patient<span class="token punctuation">.</span>birthDate<span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// "1990-01-01"</span></code></pre>
+    </div>
+
+    <div class="code-block">
+        <div class="code-header">Search Resources</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> bundle <span class="token operator">=</span> <span class="token keyword">await</span> ecw<span class="token punctuation">.</span><span class="token function">searchResources</span><span class="token punctuation">(</span>
+  <span class="token string">'Patient'</span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span> <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Smith'</span><span class="token punctuation">,</span> <span class="token literal-property property">birthdate</span><span class="token operator">:</span> <span class="token string">'1990-01-01'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>  <span class="token comment">// query params object</span>
+  accessToken
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>bundle<span class="token punctuation">.</span>resourceType<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// "Bundle"</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>bundle<span class="token punctuation">.</span>total<span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// number of matches</span>
+
+bundle<span class="token punctuation">.</span>entry<span class="token operator">?.</span><span class="token function">forEach</span><span class="token punctuation">(</span><span class="token parameter">entry</span> <span class="token operator">=&gt;</span> <span class="token punctuation">{</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>entry<span class="token punctuation">.</span>resource<span class="token punctuation">.</span>name<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span>family<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+    </div>
+
+    <h4>Create &amp; Update</h4>
+    <div class="code-block">
+        <div class="code-header">Create a FHIR Resource</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> observation <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token literal-property property">resourceType</span><span class="token operator">:</span> <span class="token string">'Observation'</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">status</span><span class="token operator">:</span>       <span class="token string">'final'</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">code</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">coding</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span> <span class="token literal-property property">system</span><span class="token operator">:</span> <span class="token string">'http://loinc.org'</span><span class="token punctuation">,</span> <span class="token literal-property property">code</span><span class="token operator">:</span> <span class="token string">'8867-4'</span><span class="token punctuation">,</span> <span class="token literal-property property">display</span><span class="token operator">:</span> <span class="token string">'Heart rate'</span> <span class="token punctuation">}</span><span class="token punctuation">]</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">valueQuantity</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">value</span><span class="token operator">:</span> <span class="token number">72</span><span class="token punctuation">,</span> <span class="token literal-property property">unit</span><span class="token operator">:</span> <span class="token string">'beats/min'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> created <span class="token operator">=</span> <span class="token keyword">await</span> ecwFHIR<span class="token punctuation">.</span><span class="token function">createResource</span><span class="token punctuation">(</span>config<span class="token punctuation">,</span> <span class="token string">'Observation'</span><span class="token punctuation">,</span> observation<span class="token punctuation">,</span> accessToken<span class="token punctuation">)</span><span class="token punctuation">;</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'Created with ID:'</span><span class="token punctuation">,</span> created<span class="token punctuation">.</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+    </div>
+
+    <div class="code-block">
+        <div class="code-header">Update a FHIR Resource (Full Replacement — PUT)</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> updated <span class="token operator">=</span> <span class="token keyword">await</span> ecwFHIR<span class="token punctuation">.</span><span class="token function">updateResource</span><span class="token punctuation">(</span>
+  config<span class="token punctuation">,</span>
+  <span class="token string">'Observation'</span><span class="token punctuation">,</span>
+  <span class="token string">'existing-obs-id'</span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span> <span class="token operator">...</span>observation<span class="token punctuation">,</span> <span class="token literal-property property">status</span><span class="token operator">:</span> <span class="token string">'amended'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  accessToken
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+    </div>
+
+    <h4>Batch &amp; Transaction Bundles</h4>
+
+    <div class="feature-grid">
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0; color: var(--color-primary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-list"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> Batch</h3>
+            <p>Each entry in the bundle is executed <strong>independently</strong>. One failure does not
+                block the others. Each entry in the response bundle has its own status code.</p>
+            <div class="code-block" style="margin: 12px 0 0 0;">
+                <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token keyword">await</span> ecwFHIR<span class="token punctuation">.</span><span class="token function">batch</span><span class="token punctuation">(</span>config<span class="token punctuation">,</span> <span class="token punctuation">{</span>
+  <span class="token literal-property property">resourceType</span><span class="token operator">:</span> <span class="token string">'Bundle'</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">type</span><span class="token operator">:</span> <span class="token string">'batch'</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">entry</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">request</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">method</span><span class="token operator">:</span> <span class="token string">'GET'</span><span class="token punctuation">,</span> <span class="token literal-property property">url</span><span class="token operator">:</span> <span class="token string">'Patient/123'</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">request</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">method</span><span class="token operator">:</span> <span class="token string">'GET'</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">url</span><span class="token operator">:</span> <span class="token string">'Observation?patient=123'</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
+  <span class="token punctuation">]</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> accessToken<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// result.entry[0].response.status: "200 OK"</span>
+<span class="token comment">// result.entry[1].response.status: "200 OK"</span></code></pre>
+            </div>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0; color: var(--color-secondary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-git-merge"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M6 21V9a9 9 0 0 0 9 9"></path></svg>
+                Transaction</h3>
+            <p><strong>All-or-nothing.</strong> If any entry fails, the entire bundle is rolled back.
+                Use for multi-resource writes that must be atomic (e.g., Patient + Observation
+                together).</p>
+            <div class="code-block" style="margin: 12px 0 0 0;">
+                <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token keyword">await</span> ecwFHIR<span class="token punctuation">.</span><span class="token function">transaction</span><span class="token punctuation">(</span>config<span class="token punctuation">,</span> <span class="token punctuation">{</span>
+  <span class="token literal-property property">resourceType</span><span class="token operator">:</span> <span class="token string">'Bundle'</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">type</span><span class="token operator">:</span> <span class="token string">'transaction'</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">entry</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">resource</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">resourceType</span><span class="token operator">:</span> <span class="token string">'Patient'</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span> <span class="token literal-property property">family</span><span class="token operator">:</span> <span class="token string">'Smith'</span> <span class="token punctuation">}</span><span class="token punctuation">]</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token literal-property property">request</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">method</span><span class="token operator">:</span> <span class="token string">'POST'</span><span class="token punctuation">,</span> <span class="token literal-property property">url</span><span class="token operator">:</span> <span class="token string">'Patient'</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">resource</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">resourceType</span><span class="token operator">:</span> <span class="token string">'Observation'</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">status</span><span class="token operator">:</span> <span class="token string">'final'</span><span class="token punctuation">,</span> <span class="token comment">/* ... */</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token literal-property property">request</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">method</span><span class="token operator">:</span> <span class="token string">'POST'</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">url</span><span class="token operator">:</span> <span class="token string">'Observation'</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
+  <span class="token punctuation">]</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> accessToken<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// All entries committed, or all rolled back</span></code></pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>6. Configuration Reference</h3>
+    <p>Three config shapes — one per launch type. All fields are TypeScript-typed in
+        <code>src/common/config.ts</code>.
+    </p>
+
+    <table class="ref-table" style="margin-bottom: 32px;">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Standalone</th>
+                <th>Backend</th>
+                <th>Embed Launch</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>client_id</code></td>
+                <td>✅ Required</td>
+                <td>✅ Required</td>
+                <td>✅ Required</td>
+            </tr>
+            <tr>
+                <td><code>app_type</code></td>
+                <td><code>'public'</code> or <code>'confidential'</code></td>
+                <td>Must be <code>'confidential'</code></td>
+                <td><code>'public'</code> or <code>'confidential'</code></td>
+            </tr>
+            <tr>
+                <td><code>fhir_base_url</code></td>
+                <td>✅ Required</td>
+                <td>✅ Required</td>
+                <td>✅ Required</td>
+            </tr>
+            <tr>
+                <td><code>redirect_url</code></td>
+                <td>✅ Required</td>
+                <td>—</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td><code>auth_scope</code></td>
+                <td>✅ Required</td>
+                <td>Optional</td>
+                <td>Optional</td>
+            </tr>
+            <tr>
+                <td><code>token_url</code></td>
+                <td>—</td>
+                <td>✅ Required</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td><code>private_key</code></td>
+                <td>Confidential only</td>
+                <td>✅ Required</td>
+                <td>Confidential only</td>
+            </tr>
+            <tr>
+                <td><code>kid</code></td>
+                <td>Confidential only</td>
+                <td>✅ Required</td>
+                <td>Confidential only</td>
+            </tr>
+            <tr>
+                <td><code>integrationId</code></td>
+                <td>Optional</td>
+                <td>Optional</td>
+                <td>Optional</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="ref-divider"></div>
+
+    <h3>7. Full API Surface</h3>
+
+    <h4>ECWOAuthService</h4>
+    <table class="ref-table" style="margin-bottom: 32px;">
+        <thead>
+            <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Use When</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>generateAuthUrl(config, state, redirectUri)</code></td>
+                <td><code>{ authUrl, code_verifier }</code></td>
+                <td>Standalone — Step 1</td>
+            </tr>
+            <tr>
+                <td><code>exchangeCodeForToken(config, code, verifier, redirectUri, iss?)</code></td>
+                <td><code>TokenResponse</code></td>
+                <td>Standalone / Embed — final step</td>
+            </tr>
+            <tr>
+                <td><code>refreshToken(config, refreshToken, patientId?, scopes?)</code></td>
+                <td><code>TokenResponse</code></td>
+                <td>Renew an expired access token</td>
+            </tr>
+            <tr>
+                <td><code>introspectToken(config, token)</code></td>
+                <td><code>IntrospectionResponse</code></td>
+                <td>Validate a token before use</td>
+            </tr>
+            <tr>
+                <td><code>generateBackendToken(config)</code></td>
+                <td><code>TokenResponse</code></td>
+                <td>System-to-system auth</td>
+            </tr>
+            <tr>
+                <td><code>handleEmbedLaunch(config, iss, launch, redirectUri, state?)</code></td>
+                <td><code>{ redirect, code_verifier }</code></td>
+                <td>Embed — Step 1</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h4>ECWFHIRService</h4>
+    <table class="ref-table" style="margin-bottom: 32px;">
+        <thead>
+            <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>readResource(config, type, id, token)</code></td>
+                <td><code>FHIRResourceResponse</code></td>
+                <td>GET /{type}/{id}</td>
+            </tr>
+            <tr>
+                <td><code>searchResources(config, type, params, token)</code></td>
+                <td><code>Bundle</code></td>
+                <td>GET /{type}?{params}</td>
+            </tr>
+            <tr>
+                <td><code>createResource(config, type, resource, token)</code></td>
+                <td><code>FHIRResourceResponse</code></td>
+                <td>POST /{type}</td>
+            </tr>
+            <tr>
+                <td><code>updateResource(config, type, id, resource, token)</code></td>
+                <td><code>FHIRResourceResponse</code></td>
+                <td>PUT /{type}/{id} — full replacement</td>
+            </tr>
+            <tr>
+                <td><code>deleteResource(config, type, id, token)</code></td>
+                <td><code>void</code></td>
+                <td>DELETE /{type}/{id}</td>
+            </tr>
+            <tr>
+                <td><code>batch(config, bundle, token)</code></td>
+                <td><code>Bundle</code></td>
+                <td>Independent operations</td>
+            </tr>
+            <tr>
+                <td><code>transaction(config, bundle, token)</code></td>
+                <td><code>Bundle</code></td>
+                <td>Atomic all-or-nothing</td>
+            </tr>
+            <tr>
+                <td><code>getCapabilityStatement(config, token)</code></td>
+                <td><code>CapabilityStatement</code></td>
+                <td>GET /metadata</td>
+            </tr>
+            <tr>
+                <td><code>bulkDataKickOff(config, groupId, params, token)</code></td>
+                <td><code>string</code> (status URL)</td>
+                <td>Start a bulk export job</td>
+            </tr>
+            <tr>
+                <td><code>getBulkDataStatus(config, statusUrl, token)</code></td>
+                <td><code>BulkStatusResponse</code></td>
+                <td>Poll until <code>200</code> (complete)</td>
+            </tr>
+            <tr>
+                <td><code>getBulkDataFile(config, fileUrl, token)</code></td>
+                <td><code>string</code> (NDJSON)</td>
+                <td>Download completed export file</td>
+            </tr>
+            <tr>
+                <td><code>deleteBulkRequest(config, requestId, token)</code></td>
+                <td><code>void</code></td>
+                <td>Cancel an in-progress export</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="ref-divider"></div>
+
+    <h3>8. Error Handling</h3>
+    <p>Both services throw a <code>CustomError</code> with a <code>status</code> code and descriptive
+        <code>message</code> on any failure. Wrap all calls in try/catch.
+    </p>
+
+    <div class="code-block">
+        <div class="code-header">Error Handling Pattern</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">try</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> patient <span class="token operator">=</span> <span class="token keyword">await</span> ecwFHIR<span class="token punctuation">.</span><span class="token function">readResource</span><span class="token punctuation">(</span>config<span class="token punctuation">,</span> <span class="token string">'Patient'</span><span class="token punctuation">,</span> <span class="token string">'bad-id'</span><span class="token punctuation">,</span> token<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span>error<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token comment">// error.status:  404</span>
+  <span class="token comment">// error.message: "Resource not found: Patient/bad-id"</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>error<span class="token punctuation">.</span>status <span class="token operator">===</span> <span class="token number">401</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// Token expired — refresh and retry</span>
+    <span class="token keyword">const</span> newTokens <span class="token operator">=</span> <span class="token keyword">await</span> ecwOAuth<span class="token punctuation">.</span><span class="token function">refreshToken</span><span class="token punctuation">(</span>config<span class="token punctuation">,</span> storedRefreshToken<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <table class="ref-table">
+        <thead>
+            <tr>
+                <th>Status</th>
+                <th>Meaning</th>
+                <th>Common Cause</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>400</code></td>
+                <td>Bad Request</td>
+                <td>Invalid search params, missing PKCE, malformed resource</td>
+            </tr>
+            <tr>
+                <td><code>401</code></td>
+                <td>Unauthorized</td>
+                <td>Access token expired or revoked — call <code>refreshToken</code></td>
+            </tr>
+            <tr>
+                <td><code>403</code></td>
+                <td>Forbidden</td>
+                <td>Scope not granted — check your <code>auth_scope</code> config</td>
+            </tr>
+            <tr>
+                <td><code>404</code></td>
+                <td>Not Found</td>
+                <td>Resource ID doesn't exist on this ECW instance</td>
+            </tr>
+            <tr>
+                <td><code>422</code></td>
+                <td>Unprocessable</td>
+                <td>FHIR resource failed validation — check required fields</td>
+            </tr>
+            <tr>
+                <td><code>500</code></td>
+                <td>Server Error</td>
+                <td>ECW API or submodule internal failure</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout warning" style="margin-top: 32px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-alert-triangle callout-icon"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <div class="callout-content">
+            <strong>Security checklist:</strong> Never commit <code>private_key</code> or
+            <code>client_secret</code> to git. Load them from environment variables or a secrets
+            manager (AWS Secrets Manager, Vault). Token exchange must always happen on the server —
+            the submodule's <code>/workflow/auth/{integrationId}/callback</code> handles this.
+            Always store the latest <code>refresh_token</code> — the previous one is invalidated
+            the moment ECW issues a new one.
+        </div>
+    </div>
+
+    <div class="page-navigation">
+        <button class="nav-btn prev" data-target="#section-7">Prev: Backend Launch</button>
+        <div class="nav-spacer"></div>
+    </div>
+</section>

@@ -1,0 +1,343 @@
+<style>
+.sof{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#334155;line-height:1.65;font-size:16px;max-width:1000px;margin:0 auto;padding:4px 2px 24px;}
+.sof h1{font-size:1.8rem;color:#0f172a;margin:6px 0 12px;line-height:1.3;}
+.sof h1 img.fi{width:29px;height:29px;vertical-align:-5px;margin-right:10px;}
+.sof .lead{font-size:1.08rem;color:#64748b;margin:0 0 30px;}
+.sof h3{font-size:1.26rem;color:#1e293b;margin:36px 0 14px;}
+.sof h3 img.fi{width:20px;height:20px;vertical-align:-3px;margin-right:6px;}
+.sof h4{font-size:1.04rem;color:#334155;margin:28px 0 10px;}
+.sof p{margin:0 0 16px;}
+.sof img.fi{width:18px;height:18px;vertical-align:-3px;border:0;}
+.sof code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.86em;background:#eef2f7;color:#0f172a;padding:2px 6px;}
+.sof pre{margin:0;}
+.sof pre code{background:none;color:inherit;padding:0;font-size:inherit;}
+.sof .table-scroll{overflow-x:auto;margin:0 0 26px;border:1px solid #e2e8f0;}
+.sof table.ref-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px;margin:0;}
+.sof .ref-table th{background:#f1f5f9;color:#0f172a;text-align:left;padding:12px 14px;border-bottom:2px solid #e2e8f0;}
+.sof .ref-table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
+.sof .ref-table tbody tr:nth-child(even){background:#fafbfd;}
+.sof .ref-table tr:last-child td{border-bottom:0;}
+.sof .feature-grid{margin:20px 0 26px;}
+.sof .feature-card{display:inline-block;vertical-align:top;width:calc(33.33% - 56px);min-width:262px;background:#fff;border:1px solid #e2e8f0;padding:18px 20px;margin:0 8px 16px 0;text-align:center;}
+.sof .g2>.feature-card{width:calc(50% - 58px);}
+.sof .g1>.feature-card{width:calc(100% - 52px);}
+.sof .feature-card>img.fi{width:26px;height:26px;}
+.sof .feature-card h3{margin:10px 0;font-size:1.05rem;}
+.sof .feature-card p{font-size:.93rem;margin:0 0 12px;}
+.sof .feature-card .code-block{text-align:left;}
+.sof .feature-card .code-block pre{font-size:.76rem;}
+.sof .tl{text-align:left;}
+.sof .card-red{background:#fdf3f3;border-color:#f5c6c6;}
+.sof .card-teal{background:#f2faf9;border-color:#bce5e3;}
+.sof .card-purple{background:#f7f3fa;border-color:#ddcdeb;}
+.sof .benefits-list{list-style:none;padding:0;margin:8px 0;text-align:left;}
+.sof .benefits-list li{padding:7px 2px;font-size:.92rem;}
+.sof .benefits-list img.fi{width:17px;height:17px;margin-right:7px;}
+.sof .hl-red{background:#fdf0f0;border:1px solid #f8d3d3;padding:8px 12px;margin-top:4px;}
+.sof .callout{border:1px solid;padding:14px 16px;margin:20px 0 28px;}
+.sof .callout img.callout-icon{width:22px;height:22px;vertical-align:top;margin:2px 0 0;}
+.sof .callout-content{display:inline-block;width:calc(100% - 42px);vertical-align:top;margin-left:12px;font-size:.95rem;}
+.sof .callout.tip{background:#eef8f8;border-color:#a9dedb;}
+.sof .callout.warning{background:#fdf5e7;border-color:#f0d09b;}
+.sof .code-block{background:#1e293b;border:1px solid #0f172a;margin:18px 0 26px;overflow:hidden;}
+.sof .code-header{background:#0f172a;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.78rem;padding:8px 14px;}
+.sof .code-block pre{padding:16px;overflow-x:auto;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.83rem;line-height:1.6;}
+.sof .code-block code{background:none;color:inherit;padding:0;}
+.sof .token.comment{color:#8d9bb3;}
+.sof .token.string,.sof .token.template-string,.sof .token.regex{color:#7ec699;}
+.sof .token.keyword{color:#cc99cd;}
+.sof .token.punctuation{color:#cbd5e1;}
+.sof .token.operator{color:#67cdcc;}
+.sof .token.number,.sof .token.boolean,.sof .token.constant{color:#f08d49;}
+.sof .token.property,.sof .token.literal-property,.sof .token.class-name{color:#f8c555;}
+.sof .token.function{color:#6196cc;}
+.sof .token.parameter{color:#e2e8f0;}
+.sof .token.interpolation-punctuation{color:#e2777a;}
+.sof .jwt-demo{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:16px 18px;margin:24px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.85rem;}
+.sof table.claims{width:100%;border-collapse:collapse;margin-top:10px;font-size:.8em;}
+.sof .claims td{padding:4px 6px;vertical-align:top;}
+.sof .claims td.k{white-space:nowrap;}
+.sof .claims-red td{color:#7f1d1d;border-bottom:1px solid #fca5a5;}
+.sof .claims-red td.k{color:#b91c1c;width:35%;}
+.sof .claims-red tr:last-child td{border-bottom:0;}
+.sof .claims-purple td{color:#581c87;border-bottom:1px solid #d8b4fe;}
+.sof .claims-purple td.k{color:#7234ae;width:30%;}
+.sof .claims-purple tr:last-child td{border-bottom:0;}
+.sof .chip{margin-top:16px;padding:12px 16px;font-size:.92rem;}
+.sof .chip-teal{background:#eef8f8;border:1px solid #c3e6e4;}
+.sof .chip-purple{background:#f5f0f9;border:1px solid #ddcdeb;}
+.sof .chip-red{background:#fdf0f0;border:1px solid #f8d3d3;}
+.sof .c-primary{color:#38b8b3;}
+.sof .c-secondary{color:#7234ae;}
+.sof .c-danger{color:#ef4444;}
+.sof .h-red{color:#b91c1c;}
+.sof .i-green{color:#22c55e;}
+.sof .i-red{color:#ef4444;}
+.sof .i-teal{color:#38b8b3;}
+.sof .i-purple{color:#7234ae;}
+.sof .i-blue{color:#3b82f6;}
+.sof .t-muted{color:#64748b;}
+.sof .vtag{font-size:.75rem;color:#9ca3af;margin-left:8px;}
+.sof .answer{margin:8px 0 0;color:#64748b;}
+.sof .fs1{font-size:1rem;}
+.sof .ref-divider{height:1px;background:#e2e8f0;margin:40px 0;}
+.sof .hidden{display:none;}
+.sof .m0{margin:0;}
+.sof .mt0{margin-top:0;}
+.sof .mt8{margin-top:8px;}
+.sof .mt12{margin-top:12px;}
+.sof .mt16{margin-top:16px;}
+.sof .mt24{margin-top:24px;}
+.sof .mt32{margin-top:32px;}
+.sof .mt48{margin-top:48px;}
+.sof .mb0{margin-bottom:0;}
+.sof .mb8{margin-bottom:8px;}
+.sof .mb12{margin-bottom:12px;}
+.sof .mb16{margin-bottom:16px;}
+.sof .mb24{margin-bottom:24px;}
+.sof .mb32{margin-bottom:32px;}
+.sof .cb-flush16{margin:16px 0 0;}
+.sof .cb-flush12{margin:12px 0 0;}
+.sof .cb-flush8{margin:8px 0 0;}
+.sof .diagram-container{border:1px solid #e2e8f0;background:#fff;padding:12px;margin:18px 0 30px;overflow-x:auto;}
+.sof img.mmd{width:1500px;max-width:1500px;border:0;display:block;}
+.sof img.mmd-sm{width:1240px;max-width:1240px;}
+</style>
+<div class="sof">
+<div class="page-section">
+    <h1><img class="fi" src="https://lms.mindbowser.com/files/1451/download?download_frd=1&verifier=8DjomKWDNbXbUOgKtEbjI7G1WZTvLKutuq486hgH" alt="" width="29" height="29"> 6. SMART Launch — Overview</h1>
+    <p class="lead">Before choosing a launch pattern, you need to answer two questions: <strong>Is there a
+            human in the loop?</strong> and <strong>Can your app keep a secret?</strong> The answers
+        determine everything.</p>
+
+    <h3>1. The Two Integration Approaches</h3>
+    <p>SMART on FHIR supports two fundamentally different integration architectures. The choice is not a
+        preference — it is determined by whether a human clinician or patient is present in the flow, or
+        whether it is purely machine-to-machine.</p>
+
+    <div class="feature-grid mb8 g2">
+        <div class="feature-card tl">
+            <img class="fi" src="https://lms.mindbowser.com/files/1473/download?download_frd=1&verifier=2fn5T1rxfJMFa76ENYBM1wZtrHuYjOGVb6Cky9Hr" alt="" width="18" height="18">
+            <h3 class="c-primary">User-Facing (Frontend) Integration</h3>
+            <p>A <strong>human is present</strong> — a clinician inside the EHR, or a patient on their
+                phone. The OAuth flow requires the user to authenticate and grant consent. The app receives
+                tokens scoped to that specific person's session and data.</p>
+            <ul class="benefits-list m0">
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1418/download?download_frd=1&verifier=RWIwrrvmVQNDQb6PyfCrSsu0ms2dCpjEunRtWwt4" alt="" width="18" height="18"> Patient apps, clinician dashboards, iFrame widgets</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1418/download?download_frd=1&verifier=RWIwrrvmVQNDQb6PyfCrSsu0ms2dCpjEunRtWwt4" alt="" width="18" height="18"> Consent screen shown to user</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1418/download?download_frd=1&verifier=RWIwrrvmVQNDQb6PyfCrSsu0ms2dCpjEunRtWwt4" alt="" width="18" height="18"> Access is scoped to one patient or one user's view</li>
+            </ul>
+            <div class="chip chip-teal">
+                <strong class="c-primary">Launch patterns:</strong>
+                <span class="t-muted">Standalone Launch · Embed (EHR) Launch</span>
+            </div>
+        </div>
+        <div class="feature-card tl">
+            <img class="fi" src="https://lms.mindbowser.com/files/1457/download?download_frd=1&verifier=SXT4Elz2KUgQPRROAITh831MQZdEBbiUjBknV4P8" alt="" width="18" height="18">
+            <h3 class="c-secondary">System-to-System (Backend) Integration</h3>
+            <p><strong>No human is present.</strong> A server daemon, cron job, or ETL pipeline needs to
+                access EHR data autonomously — overnight syncs, analytics exports, or automated reporting.
+                The application itself authenticates using cryptographic keys, with no consent screen.</p>
+            <ul class="benefits-list m0">
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1418/download?download_frd=1&verifier=RWIwrrvmVQNDQb6PyfCrSsu0ms2dCpjEunRtWwt4" alt="" width="18" height="18"> Bulk data pipelines, reporting daemons, ETL jobs</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1475/download?download_frd=1&verifier=Vi5u3gZojNphroPv0VMtYhLcHIz3QjqKMEwcElcD" alt="" width="18" height="18"> No user login — no consent screen</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1418/download?download_frd=1&verifier=RWIwrrvmVQNDQb6PyfCrSsu0ms2dCpjEunRtWwt4" alt="" width="18" height="18"> Uses <code>system/</code> scopes, not
+                    <code>patient/</code> or <code>user/</code>
+                </li>
+            </ul>
+            <div class="chip chip-purple">
+                <strong class="c-secondary">Launch pattern:</strong>
+                <span class="t-muted">Backend Services (JWT Bearer)</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-scroll"><table class="ref-table mt24">
+        <thead>
+            <tr>
+                <th>Characteristic</th>
+                <th>User-Facing (Frontend)</th>
+                <th>System-to-System (Backend)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Human present?</strong></td>
+                <td>✅ Yes — patient or clinician</td>
+                <td>❌ No — fully automated</td>
+            </tr>
+            <tr>
+                <td><strong>Consent screen?</strong></td>
+                <td>✅ Shown to user</td>
+                <td>❌ None — pre-approved at registration</td>
+            </tr>
+            <tr>
+                <td><strong>Token scope</strong></td>
+                <td><code>patient/</code> or <code>user/</code></td>
+                <td><code>system/</code></td>
+            </tr>
+            <tr>
+                <td><strong>Authentication</strong></td>
+                <td>OAuth 2.0 Authorization Code + PKCE</td>
+                <td>JWT Bearer Assertion (signed with private key)</td>
+            </tr>
+            <tr>
+                <td><strong>Secret storage</strong></td>
+                <td>PKCE removes the need for a client secret</td>
+                <td>Private key stored server-side, never leaves</td>
+            </tr>
+            <tr>
+                <td><strong>Data access breadth</strong></td>
+                <td>One patient or one user's permitted view</td>
+                <td>Entire EHR dataset (server-approved)</td>
+            </tr>
+            <tr>
+                <td><strong>SMART launch pattern</strong></td>
+                <td>Standalone Launch or Embed Launch</td>
+                <td>Backend Services Launch</td>
+            </tr>
+        </tbody>
+    </table></div>
+
+    <div class="ref-divider"></div>
+
+    <h3>2. Public vs. Confidential Clients (Frontend Apps)</h3>
+    <p>Within user-facing integrations, there is a further split based on a single question: <strong>can
+            your app's execution environment protect a secret?</strong> This determines your client type and
+        directly dictates which security mechanism you must use.</p>
+
+    <div class="feature-grid mb16 g2">
+        <div class="feature-card tl card-red">
+            <img class="fi" src="https://lms.mindbowser.com/files/1464/download?download_frd=1&verifier=j3bd4NseUOrGYX8Y425cNuX7uOdzMJlU3cU8DhLE" alt="" width="18" height="18">
+            <h3 class="mt8 h-red">Public Client</h3>
+            <p><strong>Cannot protect secrets.</strong> The app runs on the end-user's device — in a browser
+                as a JavaScript SPA, or as a native mobile app. Anyone with the binary or the browser
+                devtools can inspect it. Embedding a <code>client_secret</code> in this code is the
+                equivalent of taping your house key to the front door.</p>
+            <p class="mb8"><strong>Examples:</strong></p>
+            <ul class="benefits-list m0">
+                <li>React / Vue / Angular SPAs in the browser</li>
+                <li>iOS / Android native apps</li>
+                <li>Desktop Electron apps</li>
+            </ul>
+            <div class="chip chip-red">
+                <strong class="h-red">Security mechanism:</strong> <strong>PKCE</strong> — a
+                dynamic per-session proof that replaces the static secret.
+            </div>
+        </div>
+        <div class="feature-card tl card-teal">
+            <img class="fi" src="https://lms.mindbowser.com/files/1450/download?download_frd=1&verifier=O15O8qWtSMF8CG9zAYwiX052GHRLjpJ268oRPqlZ" alt="" width="18" height="18">
+            <h3 class="mt8 c-primary">Confidential Client</h3>
+            <p><strong>Can protect secrets.</strong> The app runs on a server you control. User browsers
+                interact with your frontend, but the OAuth token exchange happens entirely on your backend
+                server — the secret never touches the browser. An attacker cannot read server memory
+                remotely.</p>
+            <p class="mb8"><strong>Examples:</strong></p>
+            <ul class="benefits-list m0">
+                <li>Node.js / Python / Java server-side apps</li>
+                <li>Traditional web apps with a backend (BFF
+                    pattern)</li>
+                <li>Apps registered with asymmetric JWKS keys</li>
+            </ul>
+            <div class="chip chip-teal">
+                <strong class="c-primary">Security mechanism:</strong>
+                <strong>client_secret</strong> or <strong>private_key_jwt</strong> (asymmetric — preferred).
+            </div>
+        </div>
+    </div>
+
+    <div class="table-scroll"><table class="ref-table">
+        <thead>
+            <tr>
+                <th>Property</th>
+                <th>Public Client</th>
+                <th>Confidential Client</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Can hold a secret?</strong></td>
+                <td>❌ No</td>
+                <td>✅ Yes</td>
+            </tr>
+            <tr>
+                <td><strong>Token exchange location</strong></td>
+                <td>In the browser / on device</td>
+                <td>On server (never in browser)</td>
+            </tr>
+            <tr>
+                <td><strong>Authentication method</strong></td>
+                <td>PKCE only — no client secret</td>
+                <td><code>client_secret</code> or <code>private_key_jwt</code></td>
+            </tr>
+            <tr>
+                <td><strong>Access token lifetime</strong></td>
+                <td>Short (EHR may restrict)</td>
+                <td>May be longer (server-side trust)</td>
+            </tr>
+            <tr>
+                <td><strong>SMART requirement</strong></td>
+                <td>PKCE <strong>mandatory</strong></td>
+                <td>PKCE recommended; secret / key required</td>
+            </tr>
+            <tr>
+                <td><strong>Typical SMART launch</strong></td>
+                <td>Standalone (SPA/mobile), Embed (JS widget)</td>
+                <td>Embed with BFF, Standalone with server backend</td>
+            </tr>
+        </tbody>
+    </table></div>
+
+    <div class="callout warning mt8">
+        <img class="fi callout-icon" src="https://lms.mindbowser.com/files/1414/download?download_frd=1&verifier=VQcFJ5AUoai30t6V1V0Zo684BlGu6dweZGnrsF5i" alt="" width="22" height="22">
+        <div class="callout-content">
+            <strong>The #1 SMART security mistake:</strong> Treating a server-rendered app as a public
+            client and skipping the secret, <em>or</em> embedding a <code>client_secret</code> in a React
+            SPA bundle and thinking it is safe. The client type is determined by execution environment —
+            not by what you prefer. If any part of the secret can reach a user's browser, it is a public
+            client.
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>3. Choosing the Right Pattern</h3>
+    <p>Use this decision tree when starting a new SMART integration:</p>
+
+    <div class="feature-grid grid-1 g1">
+        <div class="feature-card tl">
+            <p class="m0 fs1"><strong>Q1: Is there a human user
+                    authenticating?</strong></p>
+            <p class="answer">
+                <strong class="i-red">No</strong> → Use <strong>Backend Services Launch</strong>.
+                JWT Bearer, <code>system/</code> scopes, no consent screen. →
+                <em>See Backend Launch section.</em><br>
+                <strong class="i-green">Yes</strong> → Continue to Q2.
+            </p>
+        </div>
+        <div class="feature-card tl">
+            <p class="m0 fs1"><strong>Q2: Is the user already inside the EHR when they
+                    launch your app?</strong></p>
+            <p class="answer">
+                <strong class="i-green">Yes</strong> → Use <strong>Embed (EHR) Launch</strong>. The
+                EHR injects context (patient + encounter) automatically. SSO — no extra login. →
+                <em>See Embed Launch section.</em><br>
+                <strong class="i-red">No</strong> → Continue to Q3.
+            </p>
+        </div>
+        <div class="feature-card tl">
+            <p class="m0 fs1"><strong>Q3: Does your app run entirely in the browser or
+                    on a mobile device?</strong></p>
+            <p class="answer">
+                <strong class="i-green">Yes</strong> → <strong>Standalone Launch, Public
+                    Client</strong>. Use PKCE. No
+                secret. User picks their context. → <em>See Standalone Launch section.</em><br>
+                <strong class="i-red">No</strong> → <strong>Standalone Launch, Confidential
+                    Client</strong>. Token exchange on your server with
+                <code>private_key_jwt</code> or <code>client_secret</code>.
+            </p>
+        </div>
+    </div>
+
+    </div>
+</div>

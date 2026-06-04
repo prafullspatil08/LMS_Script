@@ -1,0 +1,411 @@
+<section id="section-6" class="page-section">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-layout"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> 8. Embed Launch (EHR Launch)</h1>
+    <p class="lead">The EHR opens your app from within its own interface. The clinician never logs in
+        twice — the active patient and encounter are injected automatically into your token response.</p>
+
+    <h3>1. The Use Case</h3>
+    <p><strong>Scenario:</strong> Dr. House is viewing Patient John Doe's chart in ECW. He clicks "Open
+        MAIA" in the sidebar. Your app appears in an iFrame — already scoped to John Doe, with the
+        active encounter ID ready to use. No login. No patient search. No manual context setup.</p>
+    <p>The mechanism is the <code>launch</code> parameter — an opaque, short-lived token the EHR
+        generates at the exact moment it navigates to your launch URL. It encodes the clinician's active
+        session context. Your app echoes it back during the authorization request, and the EHR's auth
+        server resolves it into a context-aware access token.</p>
+
+    <h3>2. How Embed Differs from Standalone</h3>
+
+    <table class="ref-table">
+        <thead>
+            <tr>
+                <th>Aspect</th>
+                <th>Standalone</th>
+                <th>Embed (EHR Launch)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Who starts the flow?</strong></td>
+                <td>The user (opens app directly)</td>
+                <td>The EHR (navigates to your <code>/launch</code> URL)</td>
+            </tr>
+            <tr>
+                <td><strong>FHIR server known upfront?</strong></td>
+                <td>Hardcoded or user-configured</td>
+                <td>Provided by EHR in <code>iss</code> query param</td>
+            </tr>
+            <tr>
+                <td><strong>Login screen?</strong></td>
+                <td>Always shown</td>
+                <td>Usually skipped (SSO with EHR session)</td>
+            </tr>
+            <tr>
+                <td><strong>Patient context</strong></td>
+                <td>User selects via <code>launch/patient</code> scope</td>
+                <td>EHR injects via <code>launch</code> token</td>
+            </tr>
+            <tr>
+                <td><strong>Extra scope required</strong></td>
+                <td><code>launch/patient</code></td>
+                <td><code>launch</code> (echo back the launch token)</td>
+            </tr>
+            <tr>
+                <td><strong>Token response extras</strong></td>
+                <td><code>patient</code> (from selector)</td>
+                <td><code>patient</code> + <code>encounter</code> + <code>need_patient_banner</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="ref-divider"></div>
+
+    <h3>3. The Initial Handshake — What the EHR Sends</h3>
+    <p>Before your app does anything, the EHR makes the first move. It navigates your registered launch
+        URL with exactly two query parameters. These two values are the entire starting context for the
+        embed flow — everything downstream is derived from them.</p>
+
+    <div class="code-block">
+        <div class="code-header">What the EHR navigates to — your /launch URL</div>
+        <pre class="language-text" tabindex="0"><code class="language-text">GET https://your-app.com/launch
+  ?iss=https://fhir.ecwcloud.com/fhir/r4/FFBJCD
+  &amp;launch=eyJhbGciOiJub25lIn0.eyJwYXRpZW50IjoiMTIzIn0.</code></pre>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top: 0; color: var(--color-primary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                <code>iss</code> — Issuer / FHIR Base URL
+            </h3>
+            <p><strong>What it is:</strong> The base URL of the EHR's FHIR server that this specific
+                clinician session is connected to. Think of it as the "address" of the EHR instance
+                that launched your app.</p>
+            <p><strong>What you do with it:</strong></p>
+            <ul class="benefits-list" style="padding: 0; margin: 0;">
+                <li style="display:block; padding: 8px 12px;">Append
+                    <code>/.well-known/smart-configuration</code> to discover the
+                    <code>authorization_endpoint</code> and <code>token_endpoint</code>.
+                </li>
+                <li style="display:block; padding: 8px 12px;">Use it as the <code>aud</code> parameter
+                    in your authorization request — binds your token to this specific server.</li>
+                <li style="display:block; padding: 8px 12px;">Use it as the base for all FHIR API calls
+                    (e.g., <code>{iss}/Patient/{id}</code>).</li>
+            </ul>
+            <div class="code-block" style="margin: 16px 0 0 0;">
+                <div class="code-header">ECW Example</div>
+                <pre class="language-text" tabindex="0"><code class="language-text">iss = https://fhir.ecwcloud.com/fhir/r4/FFBJCD
+              └── tenant-specific FHIR base
+                  (FFBJCD = the practice identifier)</code></pre>
+            </div>
+            <p style="margin-top: 12px; margin-bottom: 0;"><strong>Security:</strong> Always validate
+                that the <code>iss</code> value matches a known, expected FHIR base URL before making
+                any requests. Never blindly trust an arbitrary URL passed in by the EHR — a misconfigured
+                or malicious redirect could point your app at a different server.</p>
+        </div>
+
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top: 0; color: var(--color-secondary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-hash"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>
+                <code>launch</code> — Opaque Context Token
+            </h3>
+            <p><strong>What it is:</strong> A short-lived, opaque string the EHR generates
+                <em>at the moment</em> it opens your app. It is a sealed envelope that contains the
+                EHR's knowledge of the active session — which patient chart is open, which encounter
+                is active, which clinician is logged in. Your app cannot read its contents.
+            </p>
+            <p><strong>What you do with it:</strong></p>
+            <ul class="benefits-list" style="padding: 0; margin: 0;">
+                <li style="display:block; padding: 8px 12px;">Store it immediately in
+                    <code>sessionStorage</code> or your server session.
+                </li>
+                <li style="display:block; padding: 8px 12px;">Echo it back as the <code>launch</code>
+                    query parameter in your authorization request.</li>
+                <li style="display:block; padding: 8px 12px;">Include <code>launch</code> in your
+                    <code>scope</code> string to signal you're doing an EHR launch.
+                </li>
+                <li style="display:block; padding: 8px 12px; background: rgba(239,68,68,0.04); border-color: rgba(239,68,68,0.15);">
+                    <strong>Never</strong> attempt to decode, store long-term, or reuse it. It is valid
+                    only for a single authorization request and expires in seconds.
+                </li>
+            </ul>
+            <div class="code-block" style="margin: 16px 0 0 0;">
+                <div class="code-header">How it flows back in the auth request</div>
+                <pre class="language-text" tabindex="0"><code class="language-text">GET /authorize
+  ?response_type=code
+  &amp;client_id=YOUR_CLIENT_ID
+  &amp;launch=eyJhbGciOiJub25lIn0...   ← echoed back
+  &amp;scope=launch patient/*.rs openid
+                  ↑
+          signals EHR launch mode</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="callout tip" style="margin-top: 8px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-info callout-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <div class="callout-content">
+            <strong>Why is <code>launch</code> opaque?</strong> The EHR deliberately doesn't let your
+            app read the context from the launch token directly. The context is only revealed after a
+            successful OAuth flow — meaning the EHR has verified your <code>client_id</code>, confirmed
+            you're a registered app, and decided it's safe to hand over patient data. The opaque token
+            is the gatekeeper.
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>4. Sequence Diagram</h3>
+    <div class="diagram-container">
+        <div class="mermaid" data-processed="true"><svg id="mermaid-1780568048308" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="max-width: 1774px;" viewBox="-50 -10 1774 876" role="graphics-document document" aria-roledescription="sequence"><g><rect x="1524" y="855" fill="#eaeaea" stroke="#666" width="150" height="0" name="FHIR" rx="3" ry="3" class="actor actor-bottom"></rect><text x="1599" y="855" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="1599" dy="0">EHR FHIR API</tspan></text></g><g><rect x="1225" y="855" fill="#eaeaea" stroke="#666" width="150" height="0" name="Auth" rx="3" ry="3" class="actor actor-bottom"></rect><text x="1300" y="855" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="1300" dy="0">EHR Auth Server</tspan></text></g><g><rect x="691.5" y="855" fill="#eaeaea" stroke="#666" width="179" height="0" name="A" rx="3" ry="3" class="actor actor-bottom"></rect><text x="781" y="855" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="781" dy="0">SMART App (iFrame)</tspan></text></g><g><rect x="348" y="855" fill="#eaeaea" stroke="#666" width="150" height="0" name="EHR" rx="3" ry="3" class="actor actor-bottom"></rect><text x="423" y="855" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="423" dy="0">EHR UI (ECW)</tspan></text></g><g><rect x="0" y="855" fill="#eaeaea" stroke="#666" width="150" height="0" name="Doc" rx="3" ry="3" class="actor actor-bottom"></rect><text x="75" y="855" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="75" dy="0">Clinician</tspan></text></g><g><line id="actor8" x1="1599" y1="65" x2="1599" y2="855" class="actor-line 200" stroke-width="0.5px" stroke="#999" name="FHIR" data-et="life-line" data-id="FHIR"></line><g id="root-8" data-et="participant" data-type="participant" data-id="FHIR"><rect x="1524" y="0" fill="#eaeaea" stroke="#666" width="150" height="65" name="FHIR" rx="3" ry="3" class="actor actor-top"></rect><text x="1599" y="32.5" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="1599" dy="0">EHR FHIR API</tspan></text></g></g><g><line id="actor7" x1="1300" y1="65" x2="1300" y2="855" class="actor-line 200" stroke-width="0.5px" stroke="#999" name="Auth" data-et="life-line" data-id="Auth"></line><g id="root-7" data-et="participant" data-type="participant" data-id="Auth"><rect x="1225" y="0" fill="#eaeaea" stroke="#666" width="150" height="65" name="Auth" rx="3" ry="3" class="actor actor-top"></rect><text x="1300" y="32.5" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="1300" dy="0">EHR Auth Server</tspan></text></g></g><g><line id="actor6" x1="781" y1="65" x2="781" y2="855" class="actor-line 200" stroke-width="0.5px" stroke="#999" name="A" data-et="life-line" data-id="A"></line><g id="root-6" data-et="participant" data-type="participant" data-id="A"><rect x="691.5" y="0" fill="#eaeaea" stroke="#666" width="179" height="65" name="A" rx="3" ry="3" class="actor actor-top"></rect><text x="781" y="32.5" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="781" dy="0">SMART App (iFrame)</tspan></text></g></g><g><line id="actor5" x1="423" y1="65" x2="423" y2="855" class="actor-line 200" stroke-width="0.5px" stroke="#999" name="EHR" data-et="life-line" data-id="EHR"></line><g id="root-5" data-et="participant" data-type="participant" data-id="EHR"><rect x="348" y="0" fill="#eaeaea" stroke="#666" width="150" height="65" name="EHR" rx="3" ry="3" class="actor actor-top"></rect><text x="423" y="32.5" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="423" dy="0">EHR UI (ECW)</tspan></text></g></g><g><line id="actor4" x1="75" y1="65" x2="75" y2="855" class="actor-line 200" stroke-width="0.5px" stroke="#999" name="Doc" data-et="life-line" data-id="Doc"></line><g id="root-4" data-et="participant" data-type="participant" data-id="Doc"><rect x="0" y="0" fill="#eaeaea" stroke="#666" width="150" height="65" name="Doc" rx="3" ry="3" class="actor actor-top"></rect><text x="75" y="32.5" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="75" dy="0">Clinician</tspan></text></g></g><style>#mermaid-1780568048308{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#334155;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-1780568048308 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-1780568048308 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-1780568048308 .error-icon{fill:#fff;}#mermaid-1780568048308 .error-text{fill:#000000;stroke:#000000;}#mermaid-1780568048308 .edge-thickness-normal{stroke-width:1px;}#mermaid-1780568048308 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1780568048308 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1780568048308 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-1780568048308 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1780568048308 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1780568048308 .marker{fill:#645cbe;stroke:#645cbe;}#mermaid-1780568048308 .marker.cross{stroke:#645cbe;}#mermaid-1780568048308 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1780568048308 p{margin:0;}#mermaid-1780568048308 .actor{stroke:#818cf8;fill:#eef2ff;stroke-width:1;}#mermaid-1780568048308 rect.actor.outer-path[data-look="neo"]{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048308 rect.note[data-look="neo"]{stroke:#38b8b3;fill:rgba(56,184,179,0.08);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048308 text.actor&gt;tspan{fill:#334155;stroke:none;}#mermaid-1780568048308 .actor-line{stroke:#818cf8;}#mermaid-1780568048308 .innerArc{stroke-width:1.5;stroke-dasharray:none;}#mermaid-1780568048308 .messageLine0{stroke-width:1.5;stroke-dasharray:none;stroke:#334155;}#mermaid-1780568048308 .messageLine1{stroke-width:1.5;stroke-dasharray:2,2;stroke:#334155;}#mermaid-1780568048308 [id$="-arrowhead"] path{fill:#334155;stroke:#334155;}#mermaid-1780568048308 .sequenceNumber{fill:#9ba341;}#mermaid-1780568048308 [id$="-sequencenumber"]{fill:#334155;}#mermaid-1780568048308 [id$="-crosshead"] path{fill:#334155;stroke:#334155;}#mermaid-1780568048308 .messageText{fill:#334155;stroke:none;}#mermaid-1780568048308 .labelBox{stroke:#818cf8;fill:#eef2ff;filter:none;}#mermaid-1780568048308 .labelText,#mermaid-1780568048308 .labelText&gt;tspan{fill:#334155;stroke:none;}#mermaid-1780568048308 .loopText,#mermaid-1780568048308 .loopText&gt;tspan{fill:#334155;stroke:none;}#mermaid-1780568048308 .sectionTitle,#mermaid-1780568048308 .sectionTitle&gt;tspan{fill:#334155;stroke:none;}#mermaid-1780568048308 .loopLine{stroke-width:2px;stroke-dasharray:2,2;stroke:#818cf8;fill:#818cf8;}#mermaid-1780568048308 .note{stroke:#38b8b3;fill:rgba(56,184,179,0.08);}#mermaid-1780568048308 .noteText,#mermaid-1780568048308 .noteText&gt;tspan{fill:#334155;stroke:none;font-weight:normal;}#mermaid-1780568048308 .activation0{fill:#f8fafc;stroke:hsl(210, 40%, 88.0392156863%);}#mermaid-1780568048308 .activation1{fill:#f8fafc;stroke:hsl(210, 40%, 88.0392156863%);}#mermaid-1780568048308 .activation2{fill:#f8fafc;stroke:hsl(210, 40%, 88.0392156863%);}#mermaid-1780568048308 .actorPopupMenu{position:absolute;}#mermaid-1780568048308 .actorPopupMenuPanel{position:absolute;fill:#eef2ff;box-shadow:0px 8px 16px 0px rgba(0,0,0,0.2);filter:drop-shadow(3px 5px 2px rgb(0 0 0 / 0.4));}#mermaid-1780568048308 .actor-man circle,#mermaid-1780568048308 line{fill:#eef2ff;stroke-width:2px;}#mermaid-1780568048308 g rect.rect{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));stroke:#818cf8;}#mermaid-1780568048308 .node .neo-node{stroke:#818cf8;}#mermaid-1780568048308 [data-look="neo"].node rect,#mermaid-1780568048308 [data-look="neo"].cluster rect,#mermaid-1780568048308 [data-look="neo"].node polygon{stroke:url(#mermaid-1780568048308-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048308 [data-look="neo"].node path{stroke:url(#mermaid-1780568048308-gradient);stroke-width:1px;}#mermaid-1780568048308 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048308 [data-look="neo"].node .neo-line path{stroke:#818cf8;filter:none;}#mermaid-1780568048308 [data-look="neo"].node circle{stroke:url(#mermaid-1780568048308-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048308 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-1780568048308 [data-look="neo"].icon-shape .icon{fill:url(#mermaid-1780568048308-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048308 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mermaid-1780568048308-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048308 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g></g><defs><marker id="mermaid-1780568048308-arrowhead" refX="7.9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M -1 0 L 10 5 L 0 10 z"></path></marker></defs><defs><marker id="mermaid-1780568048308-crosshead" markerWidth="15" markerHeight="8" orient="auto" refX="4" refY="4.5"><path fill="none" stroke="#000000" stroke-width="1pt" d="M 1,2 L 6,7 M 6,2 L 1,7" style="stroke-dasharray: 0, 0;"></path></marker></defs><defs><marker id="mermaid-1780568048308-filled-head" refX="15.5" refY="7" markerWidth="20" markerHeight="28" orient="auto"><path d="M 18,7 L9,13 L14,7 L9,1 Z"></path></marker></defs><defs><marker id="mermaid-1780568048308-sequencenumber" refX="15" refY="15" markerWidth="60" markerHeight="40" orient="auto"><circle cx="15" cy="15" r="6"></circle></marker></defs><defs><marker id="mermaid-1780568048308-solidTopArrowHead" refX="7.9" refY="7.25" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 0 L 10 8 L 0 8 z"></path></marker></defs><defs><marker id="mermaid-1780568048308-solidBottomArrowHead" refX="7.9" refY="0.75" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 0 L 10 0 L 0 8 z"></path></marker></defs><defs><marker id="mermaid-1780568048308-stickTopArrowHead" refX="7.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 0 L 7 7" stroke="black" stroke-width="1.5" fill="none"></path></marker></defs><defs><marker id="mermaid-1780568048308-stickBottomArrowHead" refX="7.5" refY="0" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 7 L 7 0" stroke="black" stroke-width="1.5" fill="none"></path></marker></defs><g data-et="note" data-id="i6"><rect x="1051" y="405" fill="#EDF2AE" stroke="#666" width="498" height="20" class="note"></rect><text x="1300" y="410" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="noteText" dy="1em" style="font-size: 16px; font-weight: 400;"><tspan x="1300">Clinician already has EHR session — SSO, no login page shown</tspan></text></g><text x="248" y="80" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">Opens patient chart, clicks MAIA link</text><line x1="76" y1="115" x2="419" y2="115" class="messageLine0" data-et="message" data-id="i0" data-from="Doc" data-to="EHR" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="fill: none;"></line><text x="601" y="130" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">GET /launch with iss and launch token</text><line x1="424" y1="165" x2="777" y2="165" class="messageLine0" data-et="message" data-id="i1" data-from="EHR" data-to="A" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="fill: none;"></line><text x="1039" y="180" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">GET iss/.well-known/smart-configuration</text><line x1="782" y1="215" x2="1296" y2="215" class="messageLine0" data-et="message" data-id="i2" data-from="A" data-to="Auth" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="fill: none;"></line><text x="1042" y="230" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">authorization_endpoint, token_endpoint</text><line x1="1299" y1="265" x2="785" y2="265" class="messageLine1" data-et="message" data-id="i3" data-from="Auth" data-to="A" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="stroke-dasharray: 3, 3; fill: none;"></line><text x="782" y="280" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">Generate PKCE verifier and challenge, store state</text><path d="M 782,315 C 842,305 842,345 782,335" class="messageLine0" data-et="message" data-id="i4" data-from="A" data-to="A" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="fill: none;"></path><text x="1039" y="360" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">GET /authorize with launch token, scope, code_challenge</text><line x1="782" y1="395" x2="1296" y2="395" class="messageLine0" data-et="message" data-id="i5" data-from="A" data-to="Auth" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="fill: none;"></line><text x="1301" y="440" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">Unwrap launch token → patient + encounter resolved</text><path d="M 1301,475 C 1361,465 1361,505 1301,495" class="messageLine0" data-et="message" data-id="i7" data-from="Auth" data-to="Auth" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="fill: none;"></path><text x="1042" y="520" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">Redirect /callback?code=abc&amp;state=xyz</text><line x1="1299" y1="555" x2="785" y2="555" class="messageLine0" data-et="message" data-id="i8" data-from="Auth" data-to="A" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="fill: none;"></line><text x="782" y="570" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">Validate state</text><path d="M 782,605 C 842,595 842,635 782,625" class="messageLine0" data-et="message" data-id="i9" data-from="A" data-to="A" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="fill: none;"></path><text x="1039" y="650" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">POST /token (code + code_verifier)</text><line x1="782" y1="685" x2="1296" y2="685" class="messageLine0" data-et="message" data-id="i10" data-from="A" data-to="Auth" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="fill: none;"></line><text x="1042" y="700" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">access_token + patient + encounter + need_patient_banner</text><line x1="1299" y1="735" x2="785" y2="735" class="messageLine1" data-et="message" data-id="i11" data-from="Auth" data-to="A" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="stroke-dasharray: 3, 3; fill: none;"></line><text x="1189" y="750" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">GET /Patient/{patient} — Bearer token</text><line x1="782" y1="785" x2="1595" y2="785" class="messageLine0" data-et="message" data-id="i12" data-from="A" data-to="FHIR" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="fill: none;"></line><text x="1192" y="800" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">Patient resource (John Doe)</text><line x1="1598" y1="835" x2="785" y2="835" class="messageLine1" data-et="message" data-id="i13" data-from="FHIR" data-to="A" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048308-arrowhead)" style="stroke-dasharray: 3, 3; fill: none;"></line></svg></div>
+    </div>
+
+    <h3>5. The Token Response — What the EHR Gives You</h3>
+    <p>This is what makes Embed Launch special. Beyond the standard OAuth fields, the EHR injects
+        clinical context fields directly into the token JSON. Your app should read all of them.</p>
+
+    <div class="code-block">
+        <div class="code-header">Embed Launch Token Response (ECW Example)</div>
+        <pre class="language-json" tabindex="0"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"access_token"</span><span class="token operator">:</span>        <span class="token string">"eyJhbGciOiJSUzI1NiIsImtpZCI6Imp3dCJ9..."</span><span class="token punctuation">,</span>
+  <span class="token property">"token_type"</span><span class="token operator">:</span>          <span class="token string">"Bearer"</span><span class="token punctuation">,</span>
+  <span class="token property">"expires_in"</span><span class="token operator">:</span>          <span class="token number">3600</span><span class="token punctuation">,</span>
+  <span class="token property">"scope"</span><span class="token operator">:</span>               <span class="token string">"launch patient/Patient.rs patient/Observation.rs openid fhirUser"</span><span class="token punctuation">,</span>
+
+  <span class="token property">"patient"</span><span class="token operator">:</span>             <span class="token string">"c5b11811-45b8-4a3f-b0f1-00505684ce1b"</span><span class="token punctuation">,</span>
+  <span class="token property">"encounter"</span><span class="token operator">:</span>           <span class="token string">"68976711-1234-4960-abcd-11a37a19a9c9"</span><span class="token punctuation">,</span>
+  <span class="token property">"need_patient_banner"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+  <span class="token property">"smart_style_url"</span><span class="token operator">:</span>     <span class="token string">"https://fhir.ecwcloud.com/smart-style.json"</span><span class="token punctuation">,</span>
+
+  <span class="token property">"id_token"</span><span class="token operator">:</span>            <span class="token string">"eyJhbGciOiJSUzI1NiJ9..."</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <div class="feature-grid" style="margin-top: 8px;">
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> <code>patient</code></h3>
+            <p style="margin:0;">The FHIR Patient resource ID for the chart the doctor was viewing. Use
+                this as the <code>patient</code> query parameter in every FHIR call. Never ask the user
+                to pick a patient.</p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clipboard"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> <code>encounter</code></h3>
+            <p style="margin:0;">The active visit/encounter ID. Use this for documentation, order
+                creation, or any workflow that is encounter-scoped. Not all EHRs return this — check
+                before using.</p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-layout"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> <code>need_patient_banner</code>
+            </h3>
+            <p style="margin:0;">A UX hint from the EHR. <code>true</code> means the EHR is NOT already
+                showing a patient header — your app should display one. <code>false</code> means the EHR
+                UI already has the patient banner visible above your iFrame.</p>
+        </div>
+    </div>
+
+    <h3>6. Step-by-Step Implementation</h3>
+
+    <h4>Step 1 — Handle the <code>/launch</code> Route</h4>
+    <p>Register a launch URL with the EHR developer portal. The EHR navigates your iFrame to this URL
+        with <code>iss</code> and <code>launch</code> as query parameters. You have two implementation
+        options depending on your client type:</p>
+
+    <div class="feature-grid" style="margin-bottom: 16px;">
+        <div class="feature-card" style="text-align:left; background: rgba(56,184,179,0.03); border-color: rgba(56,184,179,0.25);">
+            <h3 style="margin-top:0; color: var(--color-primary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-monitor"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg> SPA /
+                Public Client</h3>
+            <p>The iFrame loads a React/Vue app. All OAuth logic runs in the browser. State is stored in
+                <code>sessionStorage</code>. This is the most common pattern for lightweight SMART widgets.
+            </p>
+        </div>
+        <div class="feature-card" style="text-align:left; background: rgba(114,52,174,0.03); border-color: rgba(114,52,174,0.2);">
+            <h3 style="margin-top:0; color: var(--color-secondary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-server"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                Server-Side / Confidential Client</h3>
+            <p>The iFrame loads a page served by your backend (Node/Express). The token exchange happens
+                on the server, never in the browser. Tokens live in a server-side session. More secure
+                — preferred for production apps.
+            </p>
+        </div>
+    </div>
+
+    <div class="code-block">
+        <div class="code-header">Step 1 · SPA — /launch.html (browser, public client)</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token comment">// Runs in the browser as soon as the EHR loads /launch</span>
+<span class="token keyword">const</span> params  <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">URLSearchParams</span><span class="token punctuation">(</span>window<span class="token punctuation">.</span>location<span class="token punctuation">.</span>search<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> iss     <span class="token operator">=</span> params<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">'iss'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> launch  <span class="token operator">=</span> params<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">'launch'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>iss <span class="token operator">||</span> <span class="token operator">!</span>launch<span class="token punctuation">)</span> <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">Error</span><span class="token punctuation">(</span><span class="token string">'Missing iss or launch'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 1. Discover EHR endpoints</span>
+<span class="token keyword">const</span> <span class="token punctuation">{</span> authorization_endpoint<span class="token punctuation">,</span> token_endpoint <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span>
+  <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>iss<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">/.well-known/smart-configuration</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span> <span class="token literal-property property">headers</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">Accept</span><span class="token operator">:</span> <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
+<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token parameter">r</span> <span class="token operator">=&gt;</span> r<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 2. Generate PKCE</span>
+<span class="token keyword">const</span> code_verifier  <span class="token operator">=</span> <span class="token function">generateVerifier</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>          <span class="token comment">// (same helpers as Standalone)</span>
+<span class="token keyword">const</span> code_challenge <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">generateChallenge</span><span class="token punctuation">(</span>code_verifier<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> state          <span class="token operator">=</span> crypto<span class="token punctuation">.</span><span class="token function">randomUUID</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 3. Persist state for the callback</span>
+sessionStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span><span class="token string">'smart_verifier'</span><span class="token punctuation">,</span>         code_verifier<span class="token punctuation">)</span><span class="token punctuation">;</span>
+sessionStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span><span class="token string">'smart_state'</span><span class="token punctuation">,</span>            state<span class="token punctuation">)</span><span class="token punctuation">;</span>
+sessionStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span><span class="token string">'smart_token_endpoint'</span><span class="token punctuation">,</span>   token_endpoint<span class="token punctuation">)</span><span class="token punctuation">;</span>
+sessionStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span><span class="token string">'smart_fhir_base'</span><span class="token punctuation">,</span>        iss<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 4. Redirect to EHR authorization — include `launch` param + `launch` scope</span>
+<span class="token keyword">const</span> authParams <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">URLSearchParams</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+  <span class="token literal-property property">response_type</span><span class="token operator">:</span>         <span class="token string">'code'</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">client_id</span><span class="token operator">:</span>             <span class="token string">'YOUR_CLIENT_ID'</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">redirect_uri</span><span class="token operator">:</span>          <span class="token string">'https://your-app.com/callback'</span><span class="token punctuation">,</span>
+  launch<span class="token punctuation">,</span>                                 <span class="token comment">// ← echo the EHR's opaque token</span>
+  <span class="token literal-property property">scope</span><span class="token operator">:</span>                 <span class="token string">'launch patient/Patient.rs patient/Observation.rs openid fhirUser'</span><span class="token punctuation">,</span>
+  state<span class="token punctuation">,</span>
+  <span class="token literal-property property">aud</span><span class="token operator">:</span>                   iss<span class="token punctuation">,</span>
+  code_challenge<span class="token punctuation">,</span>
+  <span class="token literal-property property">code_challenge_method</span><span class="token operator">:</span> <span class="token string">'S256'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+window<span class="token punctuation">.</span>location<span class="token punctuation">.</span><span class="token function">assign</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>authorization_endpoint<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">?</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>authParams<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+    </div>
+
+    <div class="code-block">
+        <div class="code-header">Step 1 · Server-Side — /launch route (Express, confidential client)</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript">app<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">'/launch'</span><span class="token punctuation">,</span> <span class="token keyword">async</span> <span class="token punctuation">(</span><span class="token parameter">req<span class="token punctuation">,</span> res</span><span class="token punctuation">)</span> <span class="token operator">=&gt;</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> <span class="token punctuation">{</span> iss<span class="token punctuation">,</span> launch <span class="token punctuation">}</span> <span class="token operator">=</span> req<span class="token punctuation">.</span>query<span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>iss <span class="token operator">||</span> <span class="token operator">!</span>launch<span class="token punctuation">)</span> <span class="token keyword">return</span> res<span class="token punctuation">.</span><span class="token function">status</span><span class="token punctuation">(</span><span class="token number">400</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">send</span><span class="token punctuation">(</span><span class="token string">'Missing iss or launch'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">const</span> <span class="token punctuation">{</span> authorization_endpoint<span class="token punctuation">,</span> token_endpoint <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span>
+    <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>iss<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">/.well-known/smart-configuration</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">headers</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">Accept</span><span class="token operator">:</span> <span class="token string">'application/json'</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
+  <span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token parameter">r</span> <span class="token operator">=&gt;</span> r<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">const</span> code_verifier  <span class="token operator">=</span> <span class="token function">generateVerifier</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> code_challenge <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">generateChallenge</span><span class="token punctuation">(</span>code_verifier<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> state          <span class="token operator">=</span> crypto<span class="token punctuation">.</span><span class="token function">randomUUID</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Store in server-side session (express-session / Redis)</span>
+  req<span class="token punctuation">.</span>session<span class="token punctuation">.</span>verifier        <span class="token operator">=</span> code_verifier<span class="token punctuation">;</span>
+  req<span class="token punctuation">.</span>session<span class="token punctuation">.</span>state           <span class="token operator">=</span> state<span class="token punctuation">;</span>
+  req<span class="token punctuation">.</span>session<span class="token punctuation">.</span>token_endpoint  <span class="token operator">=</span> token_endpoint<span class="token punctuation">;</span>
+  req<span class="token punctuation">.</span>session<span class="token punctuation">.</span>fhir_base       <span class="token operator">=</span> iss<span class="token punctuation">;</span>
+
+  <span class="token keyword">const</span> authParams <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">URLSearchParams</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">response_type</span><span class="token operator">:</span> <span class="token string">'code'</span><span class="token punctuation">,</span> <span class="token literal-property property">client_id</span><span class="token operator">:</span> process<span class="token punctuation">.</span>env<span class="token punctuation">.</span><span class="token constant">CLIENT_ID</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">redirect_uri</span><span class="token operator">:</span> <span class="token string">'https://your-app.com/callback'</span><span class="token punctuation">,</span>
+    launch<span class="token punctuation">,</span>                          <span class="token comment">// ← echo the launch token</span>
+    <span class="token literal-property property">scope</span><span class="token operator">:</span> <span class="token string">'launch patient/Patient.rs patient/Observation.rs openid fhirUser'</span><span class="token punctuation">,</span>
+    state<span class="token punctuation">,</span> <span class="token literal-property property">aud</span><span class="token operator">:</span> iss<span class="token punctuation">,</span> code_challenge<span class="token punctuation">,</span> <span class="token literal-property property">code_challenge_method</span><span class="token operator">:</span> <span class="token string">'S256'</span><span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  res<span class="token punctuation">.</span><span class="token function">redirect</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>authorization_endpoint<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">?</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>authParams<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+    </div>
+
+    <h4>Step 2 — Handle the Callback &amp; Exchange Code</h4>
+    <p>The token exchange is identical to Standalone — validate state, POST code + verifier. What
+        changes is what you do with the response: extract and store <code>patient</code>,
+        <code>encounter</code>, and <code>need_patient_banner</code>.
+    </p>
+
+    <div class="code-block">
+        <div class="code-header">Step 2 · Callback — SPA (browser)</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token comment">// /callback — runs in the browser</span>
+<span class="token keyword">const</span> urlParams     <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">URLSearchParams</span><span class="token punctuation">(</span>window<span class="token punctuation">.</span>location<span class="token punctuation">.</span>search<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> code          <span class="token operator">=</span> urlParams<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">'code'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> returnedState <span class="token operator">=</span> urlParams<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">'state'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span>returnedState <span class="token operator">!==</span> sessionStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">'smart_state'</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">Error</span><span class="token punctuation">(</span><span class="token string">'State mismatch — CSRF check failed'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">const</span> tokenResponse <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span>
+  sessionStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">'smart_token_endpoint'</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">method</span><span class="token operator">:</span> <span class="token string">'POST'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">headers</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token string-property property">'Content-Type'</span><span class="token operator">:</span> <span class="token string">'application/x-www-form-urlencoded'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">body</span><span class="token operator">:</span> <span class="token keyword">new</span> <span class="token class-name">URLSearchParams</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+      <span class="token literal-property property">grant_type</span><span class="token operator">:</span>    <span class="token string">'authorization_code'</span><span class="token punctuation">,</span>
+      code<span class="token punctuation">,</span>
+      <span class="token literal-property property">redirect_uri</span><span class="token operator">:</span>  <span class="token string">'https://your-app.com/callback'</span><span class="token punctuation">,</span>
+      <span class="token literal-property property">code_verifier</span><span class="token operator">:</span> sessionStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">'smart_verifier'</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+      <span class="token literal-property property">client_id</span><span class="token operator">:</span>     <span class="token string">'YOUR_CLIENT_ID'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token parameter">r</span> <span class="token operator">=&gt;</span> r<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Store context for the app to use</span>
+<span class="token keyword">const</span> ctx <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token literal-property property">accessToken</span><span class="token operator">:</span>        tokenResponse<span class="token punctuation">.</span>access_token<span class="token punctuation">,</span>
+  <span class="token literal-property property">fhirBase</span><span class="token operator">:</span>           sessionStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">'smart_fhir_base'</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">patientId</span><span class="token operator">:</span>          tokenResponse<span class="token punctuation">.</span>patient<span class="token punctuation">,</span>
+  <span class="token literal-property property">encounterId</span><span class="token operator">:</span>        tokenResponse<span class="token punctuation">.</span>encounter<span class="token punctuation">,</span>
+  <span class="token literal-property property">needPatientBanner</span><span class="token operator">:</span>  tokenResponse<span class="token punctuation">.</span>need_patient_banner<span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+sessionStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span><span class="token string">'smart_context'</span><span class="token punctuation">,</span> <span class="token constant">JSON</span><span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span>ctx<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Navigate to the app's main view</span>
+window<span class="token punctuation">.</span>location<span class="token punctuation">.</span><span class="token function">replace</span><span class="token punctuation">(</span><span class="token string">'/app'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+    </div>
+
+    <h4>Step 3 — Use Context in the App</h4>
+    <div class="code-block">
+        <div class="code-header">Step 3 · FHIR Calls Scoped to the Active Patient</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token comment">// React example — run on app mount</span>
+<span class="token keyword">function</span> <span class="token function">App</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> <span class="token punctuation">[</span>ctx<span class="token punctuation">]</span>       <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=&gt;</span> <span class="token constant">JSON</span><span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>sessionStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">'smart_context'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> <span class="token punctuation">[</span>patient<span class="token punctuation">,</span> setPatient<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token keyword">null</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token function">useEffect</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token comment">// Show patient banner if the EHR isn't already displaying one</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>ctx<span class="token punctuation">.</span>needPatientBanner<span class="token punctuation">)</span> <span class="token function">renderPatientBanner</span><span class="token punctuation">(</span>ctx<span class="token punctuation">.</span>patientId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">const</span> headers <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token literal-property property">Authorization</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Bearer </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>ctx<span class="token punctuation">.</span>accessToken<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// All calls are scoped to the active patient — never let the user change this</span>
+    Promise<span class="token punctuation">.</span><span class="token function">all</span><span class="token punctuation">(</span><span class="token punctuation">[</span>
+      <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>ctx<span class="token punctuation">.</span>fhirBase<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">/Patient/</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>ctx<span class="token punctuation">.</span>patientId<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span> <span class="token punctuation">{</span> headers <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token parameter">r</span> <span class="token operator">=&gt;</span> r<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+      <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>ctx<span class="token punctuation">.</span>fhirBase<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">/Condition?patient=</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>ctx<span class="token punctuation">.</span>patientId<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">&amp;clinical-status=active</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span> <span class="token punctuation">{</span> headers <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token parameter">r</span> <span class="token operator">=&gt;</span> r<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+      <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>ctx<span class="token punctuation">.</span>fhirBase<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">/MedicationRequest?patient=</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>ctx<span class="token punctuation">.</span>patientId<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">&amp;status=active</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>  <span class="token punctuation">{</span> headers <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token parameter">r</span> <span class="token operator">=&gt;</span> r<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">[</span>patientResource<span class="token punctuation">,</span> conditions<span class="token punctuation">,</span> meds<span class="token punctuation">]</span></span><span class="token punctuation">)</span> <span class="token operator">=&gt;</span> <span class="token punctuation">{</span>
+      <span class="token function">setPatient</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token operator">...</span>patientResource<span class="token punctuation">,</span> <span class="token literal-property property">conditions</span><span class="token operator">:</span> conditions<span class="token punctuation">.</span>entry<span class="token punctuation">,</span> <span class="token literal-property property">meds</span><span class="token operator">:</span> meds<span class="token punctuation">.</span>entry <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <h4>Step 4 — Handle Token Expiry Inside the EHR Session</h4>
+    <p>EHR-embedded tokens typically expire in 15–60 minutes. If the clinician is still in the EHR
+        session, you can silently refresh using a hidden iFrame redirect — but most production apps
+        simply prompt the user to reload the app tab, which triggers a new EHR launch automatically.</p>
+
+    <div class="code-block">
+        <div class="code-header">Step 4 · Detecting &amp; Handling Token Expiry</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">fhirFetch</span><span class="token punctuation">(</span><span class="token parameter">url</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> ctx <span class="token operator">=</span> <span class="token constant">JSON</span><span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>sessionStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">'smart_context'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span>url<span class="token punctuation">,</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">headers</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">Authorization</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Bearer </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>ctx<span class="token punctuation">.</span>accessToken<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span> <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>res<span class="token punctuation">.</span>status <span class="token operator">===</span> <span class="token number">401</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// Token expired — in an iFrame we can't re-run the full OAuth flow transparently</span>
+    <span class="token comment">// Show a non-blocking toast asking the clinician to reopen the app</span>
+    <span class="token function">showToast</span><span class="token punctuation">(</span><span class="token string">'Session expired. Please close and reopen MAIA from the EHR sidebar.'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token keyword">return</span> res<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <div class="callout warning">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-alert-triangle callout-icon"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <div class="callout-content">
+            <strong>The Golden Rule of Embed:</strong> Never render a patient search UI or allow the
+            user to switch patients. Your app must use only the <code>patient</code> ID from the token
+            response. Displaying a different patient's data inside an EHR chart view is a clinical
+            safety violation and a HIPAA risk.
+        </div>
+    </div>
+
+    <div class="page-navigation">
+        <button class="nav-btn prev" data-target="#section-5">Prev: Standalone Launch</button>
+        <button class="nav-btn next" data-target="#section-7">Next: Backend Launch</button>
+    </div>
+</section>

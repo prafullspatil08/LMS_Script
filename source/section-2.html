@@ -1,0 +1,186 @@
+<section id="section-2" class="page-section active">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-help-circle"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> 2. What is SMART on FHIR?</h1>
+    <p class="lead"><strong>S</strong>ubstitutable <strong>M</strong>edical <strong>A</strong>pplications,
+        <strong>R</strong>eusable <strong>T</strong>echnologies — coined by Harvard's Dr. Ken Mandl in 2010.
+    </p>
+
+    <h3>1. The USB Analogy: Type-C &amp; Display over Type-C</h3>
+    <p>The clearest way to understand the relationship between FHIR and SMART on FHIR is through the USB
+        Type-C standard.</p>
+
+    <div class="feature-grid">
+        <div class="feature-card" style="text-align: left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zap"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <h3>FHIR = USB Type-C</h3>
+            <p>USB Type-C defines the <strong>physical connector standard</strong> — the shape of the port,
+                the pin layout, and the basic power/data protocol. Every device that has a Type-C port can
+                at minimum charge and transfer data.</p>
+            <p>Similarly, <strong>FHIR defines the data connector standard</strong> — the shape of clinical
+                data (Patient, Observation), the REST API contract, and the query language. Any EHR with a
+                FHIR endpoint exposes data in a predictable way.</p>
+            <ul class="benefits-list" style="padding: 0; margin-top: 8px;">
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #38b8b3;"><polyline points="20 6 9 17 4 12"></polyline></svg> Universal physical connector shape.
+                </li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #38b8b3;"><polyline points="20 6 9 17 4 12"></polyline></svg> Basic power + data protocol
+                    included.</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x" style="color: #ef4444;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Does NOT define what flows over the
+                    wire (video? audio? identity?).</li>
+            </ul>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-monitor"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <h3>SMART on FHIR = Display over Type-C</h3>
+            <p><strong>DisplayPort Alt Mode over Type-C</strong> is an additional protocol that rides on top
+                of the same USB-C connector — but now the port can carry a full 4K video signal. The
+                connector didn't change. The cable didn't change. A capability layer was added on top.</p>
+            <p>Similarly, <strong>SMART on FHIR rides on top of FHIR</strong> — it adds the security and
+                identity capability layer (OAuth 2.0, OIDC, Scopes) on top of the same FHIR endpoints,
+                without changing the data model at all.</p>
+            <ul class="benefits-list" style="padding: 0; margin-top: 8px;">
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #7234ae;"><polyline points="20 6 9 17 4 12"></polyline></svg> Same FHIR port — no change to data
+                    model.</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #7234ae;"><polyline points="20 6 9 17 4 12"></polyline></svg> Adds authentication + authorization
+                    on top.</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #7234ae;"><polyline points="20 6 9 17 4 12"></polyline></svg> Unlocks rich, secure data flows
+                    (like Display unlocks 4K).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>2. The Web Analogy: HTML &amp; HTTPS</h3>
+    <p>For developers, the most familiar analogy — <strong>HTML is the data format, HTTPS is the secure
+            protocol that protects it.</strong></p>
+    <div class="feature-grid">
+        <div class="feature-card" style="text-align: left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-code"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <h3>FHIR = HTML</h3>
+            <p><strong>HTML is the data format</strong> of the web. It defines the structure and meaning of
+                content — headings, paragraphs, links, images. A browser can render HTML, a scraper can read
+                it, but HTML itself has zero security — anyone can copy or intercept it.</p>
+            <p>Similarly, <strong>FHIR is the data format of healthcare</strong>. It defines the structure
+                and meaning of clinical data — Patient resources, Observation JSON, FHIR search parameters.
+                Any app can call a FHIR endpoint, but FHIR itself has no authentication or authorization
+                built in.</p>
+            <ul class="benefits-list" style="padding: 0; margin-top: 8px;">
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #38b8b3;"><polyline points="20 6 9 17 4 12"></polyline></svg> Defines structure &amp; meaning of
+                    data.</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #38b8b3;"><polyline points="20 6 9 17 4 12"></polyline></svg> Universally readable — just make a
+                    REST call.</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x" style="color: #ef4444;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> No security, no identity, no access
+                    control.</li>
+            </ul>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lock"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <h3>SMART on FHIR = HTTPS</h3>
+            <p><strong>HTTPS wraps HTTP + HTML in TLS encryption</strong>. The HTML content didn't change.
+                The URL structure didn't change. But now the entire communication is encrypted, the server
+                identity is verified, and the data stream is tamper-proof.</p>
+            <p>Similarly, <strong>SMART on FHIR wraps FHIR in OAuth 2.0 + OIDC</strong>. The FHIR resources
+                didn't change. The endpoints didn't change. But now every request requires authorization,
+                the user's identity is proven, and granular data access is enforced.</p>
+            <ul class="benefits-list" style="padding: 0; margin-top: 8px;">
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #7234ae;"><polyline points="20 6 9 17 4 12"></polyline></svg> Same FHIR data format — nothing
+                    changes.</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #7234ae;"><polyline points="20 6 9 17 4 12"></polyline></svg> Adds identity + authorization on
+                    top.</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #7234ae;"><polyline points="20 6 9 17 4 12"></polyline></svg> Without SMART, FHIR is like plain
+                    HTML — unprotected.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>3. The EHR Vendor Ecosystem</h3>
+    <p>Each major EHR vendor has their own branded portal and implementation, but they all follow the same
+        SMART on FHIR specification under the hood. This is the key insight.</p>
+
+    <table class="ref-table">
+        <thead>
+            <tr>
+                <th>EHR Vendor</th>
+                <th>Developer Portal / App Marketplace</th>
+                <th>Auth Server Name</th>
+                <th>Key Sandbox URL</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Epic Systems</strong></td>
+                <td>Epic App Orchard</td>
+                <td>Epic MyChart OAuth</td>
+                <td><code>open.epic.com</code></td>
+            </tr>
+            <tr>
+                <td><strong>Oracle Cerner</strong></td>
+                <td>Cerner Code Gallery</td>
+                <td>Cerner Ignite Auth</td>
+                <td><code>fhir-myrecord.cerner.com</code></td>
+            </tr>
+            <tr>
+                <td><strong>eClinicalWorks (ECW)</strong></td>
+                <td>ECW Developer Network</td>
+                <td>ECW FHIR Auth Server</td>
+                <td><code>fhir.ecwcloud.com</code></td>
+            </tr>
+            <tr>
+                <td><strong>Veradigm (Allscripts)</strong></td>
+                <td>Veradigm Developer Program</td>
+                <td>Veradigm OAuth</td>
+                <td><code>open.allscripts.com</code></td>
+            </tr>
+            <tr>
+                <td><strong>Meditech</strong></td>
+                <td>Meditech App Credentials Portal</td>
+                <td>Meditech OAuth 2.0</td>
+                <td><code>live.meditech.com</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="ref-divider"></div>
+
+    <h3>3. The Trinity of Standards — Combined</h3>
+    <p>A core strength of SMART is that it doesn't invent novel security. It assembles three proven, massive
+        internet standards into a cohesive profile. Each layer has a precisely defined role and hands off to
+        the next.</p>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3 style="color: var(--color-secondary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> FHIR (HL7 R4)</h3>
+            <p><em>The Language of Clinical Data</em></p>
+            <ul class="benefits-list" style="text-align: left; padding: 0;">
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Defines JSON schemas (Patient, Obs).</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Provides RESTful search parameters.</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> Defines the server URLs your app calls.</li>
+            </ul>
+        </div>
+        <div class="feature-card">
+            <h3 style="color: var(--color-primary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-key"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg> OAuth 2.0 (RFC 6749)</h3>
+            <p><em>The Authorization Layer</em></p>
+            <ul class="benefits-list" style="text-align: left; padding: 0;">
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-unlock"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg> Handles asking user for explicit consent.</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lock"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Safely issues temporary Access Tokens.</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sliders"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg> Manages granular scope-based permissions.</li>
+            </ul>
+        </div>
+        <div class="feature-card">
+            <h3 style="color: var(--color-danger);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user-check"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg> OpenID Connect (OIDC)
+            </h3>
+            <p><em>The Identity Layer</em></p>
+            <ul class="benefits-list" style="text-align: left; padding: 0;">
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Proves who the logged-in user is.</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Issues ID Tokens (always a JWT).</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> Provides the <code>fhirUser</code> claim pointing to their
+                    FHIR profile.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="page-navigation">
+        <button class="nav-btn prev" data-target="#section-1">Prev: Intro</button>
+        <button class="nav-btn next" data-target="#section-3">Next: Core Standards</button>
+    </div>
+</section>

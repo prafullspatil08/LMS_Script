@@ -1,0 +1,124 @@
+<section id="section-1" class="page-section">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book-open"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg> 1. Introduction &amp; Context</h1>
+    <p class="lead">From Basic FHIR APIs to Secure, Interoperable Health Apps — Why SMART on FHIR Exists and
+        Why It Matters for Every Healthcare Developer.</p>
+
+    <h3>1. The Historical Problem: A Decade of "Custom Integrations"</h3>
+    <p>Before healthcare data standardization, every hospital had its own proprietary way of exposing
+        patient data. If you wanted to build a third-party clinical decision support app, you would
+        negotiate a unique data feed with Epic, then a completely different one with Cerner, then yet
+        another with Allscripts. You were not building software — you were building an integration business
+        with each hospital as its own full-time project.</p>
+
+    <table class="ref-table" style="margin-bottom: 32px;">
+        <thead>
+        <tr>
+                <th>Year</th>
+                <th>Standard / Event</th>
+                <th>What it Solved</th>
+                <th>What it Left Unsolved</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1987</strong></td>
+                <td>HL7 v2</td>
+                <td>Basic lab result messages between hospital departments.</td>
+                <td>Verbose, binary, difficult to parse. No REST API.</td>
+            </tr>
+            <tr>
+                <td><strong>2011</strong></td>
+                <td>HL7 v3 / CDA</td>
+                <td>Structured XML clinical documents (C-CDA).</td>
+                <td>Extremely complex XML schemas. Still no REST API.</td>
+            </tr>
+            <tr>
+                <td><strong>2014</strong></td>
+                <td>FHIR R2 Released</td>
+                <td>Modern JSON REST API + standardized resource types (Patient, Observation, etc.).</td>
+                <td>No defined security/authentication model. Left to implementers.</td>
+            </tr>
+            <tr>
+                <td><strong>2016</strong></td>
+                <td>SMART on FHIR v1</td>
+                <td>Defined OAuth 2.0 + OIDC as the universal security layer on top of FHIR.</td>
+                <td>Scope granularity was limited. v1 scopes like <code>patient/*.read</code> were coarse.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>2020</strong></td>
+                <td>21st Century Cures Act (US)</td>
+                <td>Mandated SMART on FHIR compliance for all certified US EHRs. Made it law.</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td><strong>2022</strong></td>
+                <td>SMART on FHIR v2</td>
+                <td>Granular CRUD scopes (<code>patient/Observation.rs</code>), asymmetric JWT auth,
+                    stronger security.</td>
+                <td>—</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2. The Security Gap in Base FHIR</h3>
+    <p>FHIR explicitly specifies that it does not define security protocols. It is built expecting a
+        security layer to be applied on top of it. Without SMART, any organization implementing FHIR would
+        have to answer these questions independently:</p>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-database"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+            <h3>Base FHIR Provides</h3>
+            <ul class="benefits-list" style="text-align: left; padding: 0;">
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #22c55e;"><polyline points="20 6 9 17 4 12"></polyline></svg> Standard JSON resource schemas
+                    (Patient, Obs).</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #22c55e;"><polyline points="20 6 9 17 4 12"></polyline></svg> RESTful <code>GET</code>,
+                    <code>POST</code>, <code>PATCH</code> endpoints.
+                </li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #22c55e;"><polyline points="20 6 9 17 4 12"></polyline></svg> Search parameters and query syntax.
+                </li>
+            </ul>
+        </div>
+        <div class="feature-card" style="background: rgba(239, 68, 68, 0.04); border-color: rgba(239, 68, 68, 0.25);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-alert-triangle" style="color: #ef4444;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <h3 style="color: #b91c1c;">Base FHIR Does NOT Provide</h3>
+            <ul class="benefits-list" style="text-align: left; padding: 0;">
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x" style="color: #ef4444;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Authentication ("Who are you?" —
+                    Identity).</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x" style="color: #ef4444;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Authorization ("What can you see?" —
+                    Permissions).</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x" style="color: #ef4444;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Context (Which patient/visit is
+                    active?).</li>
+            </ul>
+        </div>
+        <div class="feature-card" style="background: rgba(56, 184, 179, 0.04);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle" style="color: #38b8b3;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <h3>SMART on FHIR Adds</h3>
+            <ul class="benefits-list" style="text-align: left; padding: 0;">
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #38b8b3;"><polyline points="20 6 9 17 4 12"></polyline></svg> OpenID Connect for Identity proof.
+                </li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #38b8b3;"><polyline points="20 6 9 17 4 12"></polyline></svg> OAuth 2.0 scopes for granular
+                    Permissions.</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check" style="color: #38b8b3;"><polyline points="20 6 9 17 4 12"></polyline></svg> Launch parameters for active EHR
+                    Context.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>3. The Regulatory Mandate</h3>
+    <div class="callout tip">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-info callout-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <div class="callout-content">
+            <strong>21st Century Cures Act (ONC Final Rule, 2020):</strong> This US federal law mandated
+            that all ONC-certified EHR systems (i.e., all major hospital EHRs) must expose SMART on FHIR R4
+            APIs by 2022. Non-compliance results in "information blocking" violations. This is why Epic,
+            Cerner, and Allscripts <em>must</em> implement what we're covering today.
+        </div>
+    </div>
+
+    <div class="page-navigation">
+        <div class="nav-spacer"></div>
+        <button class="nav-btn next" data-target="#section-2">Next: What is SMART?</button>
+    </div>
+</section>

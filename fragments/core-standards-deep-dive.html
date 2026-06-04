@@ -1,0 +1,381 @@
+<style>
+.sof{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#334155;line-height:1.65;font-size:16px;max-width:1000px;margin:0 auto;padding:4px 2px 24px;}
+.sof h1{font-size:1.8rem;color:#0f172a;margin:6px 0 12px;line-height:1.3;}
+.sof h1 img.fi{width:29px;height:29px;vertical-align:-5px;margin-right:10px;}
+.sof .lead{font-size:1.08rem;color:#64748b;margin:0 0 30px;}
+.sof h3{font-size:1.26rem;color:#1e293b;margin:36px 0 14px;}
+.sof h3 img.fi{width:20px;height:20px;vertical-align:-3px;margin-right:6px;}
+.sof h4{font-size:1.04rem;color:#334155;margin:28px 0 10px;}
+.sof p{margin:0 0 16px;}
+.sof img.fi{width:18px;height:18px;vertical-align:-3px;border:0;}
+.sof code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.86em;background:#eef2f7;color:#0f172a;padding:2px 6px;}
+.sof pre{margin:0;}
+.sof pre code{background:none;color:inherit;padding:0;font-size:inherit;}
+.sof .table-scroll{overflow-x:auto;margin:0 0 26px;border:1px solid #e2e8f0;}
+.sof table.ref-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px;margin:0;}
+.sof .ref-table th{background:#f1f5f9;color:#0f172a;text-align:left;padding:12px 14px;border-bottom:2px solid #e2e8f0;}
+.sof .ref-table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
+.sof .ref-table tbody tr:nth-child(even){background:#fafbfd;}
+.sof .ref-table tr:last-child td{border-bottom:0;}
+.sof .feature-grid{margin:20px 0 26px;}
+.sof .feature-card{display:inline-block;vertical-align:top;width:calc(33.33% - 56px);min-width:262px;background:#fff;border:1px solid #e2e8f0;padding:18px 20px;margin:0 8px 16px 0;text-align:center;}
+.sof .g2>.feature-card{width:calc(50% - 58px);}
+.sof .g1>.feature-card{width:calc(100% - 52px);}
+.sof .feature-card>img.fi{width:26px;height:26px;}
+.sof .feature-card h3{margin:10px 0;font-size:1.05rem;}
+.sof .feature-card p{font-size:.93rem;margin:0 0 12px;}
+.sof .feature-card .code-block{text-align:left;}
+.sof .feature-card .code-block pre{font-size:.76rem;}
+.sof .tl{text-align:left;}
+.sof .card-red{background:#fdf3f3;border-color:#f5c6c6;}
+.sof .card-teal{background:#f2faf9;border-color:#bce5e3;}
+.sof .card-purple{background:#f7f3fa;border-color:#ddcdeb;}
+.sof .benefits-list{list-style:none;padding:0;margin:8px 0;text-align:left;}
+.sof .benefits-list li{padding:7px 2px;font-size:.92rem;}
+.sof .benefits-list img.fi{width:17px;height:17px;margin-right:7px;}
+.sof .hl-red{background:#fdf0f0;border:1px solid #f8d3d3;padding:8px 12px;margin-top:4px;}
+.sof .callout{border:1px solid;padding:14px 16px;margin:20px 0 28px;}
+.sof .callout img.callout-icon{width:22px;height:22px;vertical-align:top;margin:2px 0 0;}
+.sof .callout-content{display:inline-block;width:calc(100% - 42px);vertical-align:top;margin-left:12px;font-size:.95rem;}
+.sof .callout.tip{background:#eef8f8;border-color:#a9dedb;}
+.sof .callout.warning{background:#fdf5e7;border-color:#f0d09b;}
+.sof .code-block{background:#1e293b;border:1px solid #0f172a;margin:18px 0 26px;overflow:hidden;}
+.sof .code-header{background:#0f172a;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.78rem;padding:8px 14px;}
+.sof .code-block pre{padding:16px;overflow-x:auto;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.83rem;line-height:1.6;}
+.sof .code-block code{background:none;color:inherit;padding:0;}
+.sof .token.comment{color:#8d9bb3;}
+.sof .token.string,.sof .token.template-string,.sof .token.regex{color:#7ec699;}
+.sof .token.keyword{color:#cc99cd;}
+.sof .token.punctuation{color:#cbd5e1;}
+.sof .token.operator{color:#67cdcc;}
+.sof .token.number,.sof .token.boolean,.sof .token.constant{color:#f08d49;}
+.sof .token.property,.sof .token.literal-property,.sof .token.class-name{color:#f8c555;}
+.sof .token.function{color:#6196cc;}
+.sof .token.parameter{color:#e2e8f0;}
+.sof .token.interpolation-punctuation{color:#e2777a;}
+.sof .jwt-demo{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:16px 18px;margin:24px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.85rem;}
+.sof table.claims{width:100%;border-collapse:collapse;margin-top:10px;font-size:.8em;}
+.sof .claims td{padding:4px 6px;vertical-align:top;}
+.sof .claims td.k{white-space:nowrap;}
+.sof .claims-red td{color:#7f1d1d;border-bottom:1px solid #fca5a5;}
+.sof .claims-red td.k{color:#b91c1c;width:35%;}
+.sof .claims-red tr:last-child td{border-bottom:0;}
+.sof .claims-purple td{color:#581c87;border-bottom:1px solid #d8b4fe;}
+.sof .claims-purple td.k{color:#7234ae;width:30%;}
+.sof .claims-purple tr:last-child td{border-bottom:0;}
+.sof .chip{margin-top:16px;padding:12px 16px;font-size:.92rem;}
+.sof .chip-teal{background:#eef8f8;border:1px solid #c3e6e4;}
+.sof .chip-purple{background:#f5f0f9;border:1px solid #ddcdeb;}
+.sof .chip-red{background:#fdf0f0;border:1px solid #f8d3d3;}
+.sof .c-primary{color:#38b8b3;}
+.sof .c-secondary{color:#7234ae;}
+.sof .c-danger{color:#ef4444;}
+.sof .h-red{color:#b91c1c;}
+.sof .i-green{color:#22c55e;}
+.sof .i-red{color:#ef4444;}
+.sof .i-teal{color:#38b8b3;}
+.sof .i-purple{color:#7234ae;}
+.sof .i-blue{color:#3b82f6;}
+.sof .t-muted{color:#64748b;}
+.sof .vtag{font-size:.75rem;color:#9ca3af;margin-left:8px;}
+.sof .answer{margin:8px 0 0;color:#64748b;}
+.sof .fs1{font-size:1rem;}
+.sof .ref-divider{height:1px;background:#e2e8f0;margin:40px 0;}
+.sof .hidden{display:none;}
+.sof .m0{margin:0;}
+.sof .mt0{margin-top:0;}
+.sof .mt8{margin-top:8px;}
+.sof .mt12{margin-top:12px;}
+.sof .mt16{margin-top:16px;}
+.sof .mt24{margin-top:24px;}
+.sof .mt32{margin-top:32px;}
+.sof .mt48{margin-top:48px;}
+.sof .mb0{margin-bottom:0;}
+.sof .mb8{margin-bottom:8px;}
+.sof .mb12{margin-bottom:12px;}
+.sof .mb16{margin-bottom:16px;}
+.sof .mb24{margin-bottom:24px;}
+.sof .mb32{margin-bottom:32px;}
+.sof .cb-flush16{margin:16px 0 0;}
+.sof .cb-flush12{margin:12px 0 0;}
+.sof .cb-flush8{margin:8px 0 0;}
+.sof .diagram-container{border:1px solid #e2e8f0;background:#fff;padding:12px;margin:18px 0 30px;overflow-x:auto;}
+.sof img.mmd{width:1500px;max-width:1500px;border:0;display:block;}
+.sof img.mmd-sm{width:1240px;max-width:1240px;}
+</style>
+<div class="sof">
+<div class="page-section">
+    <h1><img class="fi" src="https://lms.mindbowser.com/files/1443/download?download_frd=1&verifier=UNPnFkxmlaCPp5aRXVZLAGWF7Z7RULvbDSoSa7CH" alt="" width="29" height="29"> 3. Core Standards Deep Dive</h1>
+    <p class="lead">Understanding the mechanics of OAuth 2.0, OpenID Connect (OIDC), and JSON Web Tokens
+        (JWTs) in the context of healthcare.</p>
+
+    <h3>1. The Foundation: OAuth 2.0 Actors</h3>
+    <p>OAuth 2.0 is an authorization framework that enables applications to obtain limited access to user
+        accounts on an HTTP service. To understand how a SMART app gets access to an EHR, you must first
+        understand the four key participants in any OAuth transaction.</p>
+
+    <div class="feature-grid mb32 g2">
+        <div class="feature-card">
+            <img class="fi" src="https://lms.mindbowser.com/files/1470/download?download_frd=1&verifier=0qkaJDX6DmnTTdLtfRPheyxkZ2WLTJSiCyEamlCM" alt="" width="26" height="26">
+            <h3>Resource Owner</h3>
+            <p><strong>Who:</strong> The Patient or the Clinician.</p>
+            <p><strong>Role:</strong> They are the entity capable of granting access to a protected
+                resource. When a patient logs into a portal to approve an app, they are acting as the
+                Resource Owner.</p>
+        </div>
+        <div class="feature-card">
+            <img class="fi" src="https://lms.mindbowser.com/files/1463/download?download_frd=1&verifier=IeLsifueS5DJN1yNEcHjIVCSFp1cY6nqhiQIfu9W" alt="" width="26" height="26">
+            <h3>Client</h3>
+            <p><strong>Who:</strong> Your SMART Application.</p>
+            <p><strong>Role:</strong> The application making protected resource requests on behalf of the
+                resource owner and with its authorization. Can be a mobile app, web SPA, or a backend
+                service.</p>
+        </div>
+    </div>
+    <div class="feature-grid mb32 g2">
+        <div class="feature-card">
+            <img class="fi" src="https://lms.mindbowser.com/files/1459/download?download_frd=1&verifier=855OSsuTmTWQaTR9w14JA78TpEDpzA1utT9D0A98" alt="" width="26" height="26">
+            <h3>Authorization Server</h3>
+            <p><strong>Who:</strong> The EHR's OAuth/Login Portal (e.g., Epic MyChart, Cerner Ignite).</p>
+            <p><strong>Role:</strong> The server issuing access tokens to the client after successfully
+                authenticating the resource owner and obtaining authorization.</p>
+        </div>
+        <div class="feature-card">
+            <img class="fi" src="https://lms.mindbowser.com/files/1429/download?download_frd=1&verifier=JFhXDwZwC1sngU85UBCoeDbdybdzg1SOVzMk5NKr" alt="" width="26" height="26">
+            <h3>Resource Server</h3>
+            <p><strong>Who:</strong> The EHR's FHIR API.</p>
+            <p><strong>Role:</strong> The server hosting the protected resources (clinical data), capable of
+                accepting and responding to protected resource requests using access tokens.</p>
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>2. The Identity Layer: OpenID Connect (OIDC)</h3>
+    <p>OAuth 2.0 was designed <em>exclusively</em> for authorization (granting access to APIs), not
+        authentication (proving exactly who the user is). Because platforms needed to know user identity,
+        they started writing custom, non-standard hacks on top of OAuth. This led to a fragmented ecosystem.
+    </p>
+    <p><strong>OpenID Connect (OIDC)</strong> is a standardized identity layer built directly on top of
+        OAuth 2.0. By adding OIDC to the SMART on FHIR flow, apps can securely authenticate the user and
+        authorize data access in a single unified step, receiving two distinct types of tokens.</p>
+
+    <div class="table-scroll"><table class="ref-table">
+        <thead>
+            <tr>
+                <th>Token Type</th>
+                <th>Protocol</th>
+                <th>Primary Purpose</th>
+                <th>Analogy</th>
+                <th>Format</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Access Token</strong></td>
+                <td>OAuth 2.0</td>
+                <td>Used in the <code>Authorization: Bearer</code> header to fetch FHIR data from the
+                    Resource Server. Instructs the API <em>what</em> the app is allowed to do.</td>
+                <td>A <strong>Valet Key</strong>. It lets the valet drive your car, but doesn't tell them
+                    who you are or let them open the glovebox.</td>
+                <td>Often an Opaque String (meaningless to the client app).</td>
+            </tr>
+            <tr>
+                <td><strong>ID Token</strong></td>
+                <td>OpenID Connect</td>
+                <td>Provides cryptographic proof to the Client application of exactly who just logged in,
+                    when they logged in, and how.</td>
+                <td>A <strong>Driver's License</strong>. It unequivocally proves your identity to the
+                    bouncer at the door.</td>
+                <td>Always a JSON Web Token (JWT).</td>
+            </tr>
+        </tbody>
+    </table></div>
+
+    <div class="ref-divider"></div>
+
+    <h3>3. Unpacking the ID Token: JSON Web Tokens (JWT)</h3>
+    <p>OIDC strictly specifies that the ID Token must be formatted as a JSON Web Token (JWT). A JWT is a
+        compact, URL-safe means of representing claims to be transferred between two parties. It consists of
+        three base64-url encoded parts separated by periods (<code>.</code>).</p>
+
+    <div class="code-block jwt-demo">
+        <span class="i-red"><strong>Header</strong></span>.<span class="i-purple"><strong>Payload</strong></span>.<span class="i-blue"><strong>Signature</strong></span><br><br>
+        <span class="i-red">eyJhbGciOiJSUzI1NiIsImtpZCI6IjFhMmIzYzRkIn0</span>.<span class="i-purple">eyJpc3MiOiJodHRwczovL2VociIsImV4cCI6MTY5OX0</span>.<span class="i-blue">SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</span>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card tl">
+            <h3 class="c-danger">1. The Header (JOSE Header)</h3>
+            <p>Tells the receiving server <em>how</em> to verify this token — which algorithm was used to
+                sign it, and which specific public key to look up from the JWKS endpoint.</p>
+            <div class="code-block mt12 mb8">
+                <div class="code-header">JWT Header</div>
+                <pre class="language-json" tabindex="0"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"x5t#S256"</span><span class="token operator">:</span> <span class="token string">"A3kPz-XKstu9w7B5iF8vxn58WiPqZGtu8EJH4VboZit"</span><span class="token punctuation">,</span>
+  <span class="token property">"kid"</span><span class="token operator">:</span>      <span class="token string">"jwt"</span><span class="token punctuation">,</span>
+  <span class="token property">"alg"</span><span class="token operator">:</span>      <span class="token string">"RS256"</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+            <table class="claims claims-red">
+                <tbody><tr>
+                    <td class="k"><strong>x5t#S256</strong></td>
+                    <td>SHA-256 thumbprint of the signing
+                        certificate. Used to locate the exact key.</td>
+                </tr>
+                <tr>
+                    <td class="k"><strong>kid</strong></td>
+                    <td>Key ID. Points to the matching public key in
+                        the EHR's JWKS endpoint.</td>
+                </tr>
+                <tr>
+                    <td class="k"><strong>alg</strong></td>
+                    <td>Signing algorithm. RS256 = RSA with SHA-256
+                        (asymmetric). Never HS256 in production SMART.</td>
+                </tr>
+            </tbody></table>
+        </div>
+
+        <div class="feature-card tl">
+            <h3 class="c-secondary">2. The Payload (Claims)</h3>
+            <p>Contains all identity and authorization information issued by ECW after a successful SMART
+                EHR launch. This is the decoded payload of a real <code>id_token</code>.</p>
+            <div class="code-block mt12 mb8">
+                <div class="code-header">JWT Payload (ECW id_token)</div>
+                <pre class="language-json" tabindex="0"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"sub"</span><span class="token operator">:</span>         <span class="token string">"c5b11811-45b8-xxxx-xxxx-00505684ce1b_68976711-xxxx"</span><span class="token punctuation">,</span>
+  <span class="token property">"iss"</span><span class="token operator">:</span>         <span class="token string">"https://staging-fhir.ecwcloud.com/fhir/r4/FFBJCD"</span><span class="token punctuation">,</span>
+  <span class="token property">"aud"</span><span class="token operator">:</span>         <span class="token punctuation">[</span><span class="token string">"jlIyWPTcKz175xxxxxxxxxxxxxxxxx"</span><span class="token punctuation">,</span> <span class="token string">"https://staging-fhir.ecwcloud.com/fhir/r4/FFBJCD"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"fhirUser"</span><span class="token operator">:</span>    <span class="token string">"https://staging-fhir.ecwcloud.com/fhir/r4/FFBJCD/Practitioner/xxxx"</span><span class="token punctuation">,</span>
+  <span class="token property">"clientName"</span><span class="token operator">:</span>  <span class="token string">"MAIA"</span><span class="token punctuation">,</span>
+  <span class="token property">"workflow"</span><span class="token operator">:</span>    <span class="token string">"launch"</span><span class="token punctuation">,</span>
+  <span class="token property">"vendorId"</span><span class="token operator">:</span>    <span class="token string">"2961"</span><span class="token punctuation">,</span>
+  <span class="token property">"scope"</span><span class="token operator">:</span>       <span class="token punctuation">[</span><span class="token string">"patient/Patient.read"</span><span class="token punctuation">,</span> <span class="token string">"patient/Condition.read"</span><span class="token punctuation">,</span> <span class="token string">"openid"</span><span class="token punctuation">,</span> <span class="token string">"launch"</span><span class="token punctuation">,</span> <span class="token string">"..."</span> <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"iat"</span><span class="token operator">:</span>         <span class="token number">1773042664</span><span class="token punctuation">,</span>
+  <span class="token property">"exp"</span><span class="token operator">:</span>         <span class="token number">1773042964</span><span class="token punctuation">,</span>
+  <span class="token property">"nbf"</span><span class="token operator">:</span>         <span class="token number">1773042664</span><span class="token punctuation">,</span>
+  <span class="token property">"jti"</span><span class="token operator">:</span>         <span class="token string">"a0807002-xxxx-4960-xxxx-11a37a19a9c9"</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+            <table class="claims claims-purple">
+                <tbody><tr>
+                    <td class="k"><strong>sub</strong></td>
+                    <td>Unique stable ID of the logged-in user
+                        (Practitioner). Scoped per EHR + Practice.</td>
+                </tr>
+                <tr>
+                    <td class="k"><strong>iss</strong></td>
+                    <td>Issuer — the full FHIR base URL of the ECW
+                        tenant. Must match your discovery URL.</td>
+                </tr>
+                <tr>
+                    <td class="k"><strong>aud</strong></td>
+                    <td>Audience — your client ID AND the FHIR
+                        server URL. Both must be validated by your app.</td>
+                </tr>
+                <tr>
+                    <td class="k"><strong>fhirUser</strong></td>
+                    <td><strong>SMART-specific.</strong> Absolute
+                        URL to the Practitioner FHIR resource. Fetch this to get demographics.</td>
+                </tr>
+                <tr>
+                    <td class="k"><strong>workflow</strong></td>
+                    <td>ECW-specific. Tells you the launch mode —
+                        <code>launch</code> = EHR Embed Launch.
+                    </td>
+                </tr>
+                <tr>
+                    <td class="k"><strong>scope</strong></td>
+                    <td>The exact SMART scopes that were granted.
+                        Always validate this matches what your app requested.</td>
+                </tr>
+                <tr>
+                    <td class="k"><strong>iat / exp / nbf</strong></td>
+                    <td>Unix timestamps — issued at, expires at, not
+                        valid before. Token is valid for 5 minutes only.</td>
+                </tr>
+            </tbody></table>
+        </div>
+
+        <div class="feature-card tl">
+            <h3 class="i-blue">3. The Signature</h3>
+            <p>To create the signature part, you take the encoded header, the encoded payload, a secret, the
+                algorithm specified in the header, and sign that.</p>
+            <p>For example, if using HMAC SHA256:</p>
+            <div class="code-block mt12">
+                <div class="code-header">HMAC-SHA256 Signature Formula</div>
+                <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token constant">HMACSHA256</span><span class="token punctuation">(</span>
+  <span class="token function">base64UrlEncode</span><span class="token punctuation">(</span>header<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token string">"."</span> <span class="token operator">+</span>
+  <span class="token function">base64UrlEncode</span><span class="token punctuation">(</span>payload<span class="token punctuation">)</span><span class="token punctuation">,</span>
+  secret
+<span class="token punctuation">)</span></code></pre>
+            </div>
+            <p class="mt12"><strong>This guarantees the token hasn't been altered by a
+                    Man-in-the-Middle.</strong></p>
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>4. Deep Dive: SMART on FHIR Payload Claims</h3>
+    <p>When an EHR issues an ID token during a SMART launch, the payload contains specific standard OIDC
+        claims alongside a very critical SMART-specific claim.</p>
+
+    <div class="code-block">
+        <div class="code-header">Example Decoded SMART ID Token Payload</div>
+        <pre class="language-json" tabindex="0"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"iss"</span><span class="token operator">:</span> <span class="token string">"https://ehr.hospital.org/oauth2"</span><span class="token punctuation">,</span>
+  <span class="token property">"sub"</span><span class="token operator">:</span> <span class="token string">"Practitioner/12345"</span><span class="token punctuation">,</span>
+  <span class="token property">"aud"</span><span class="token operator">:</span> <span class="token string">"my-app-client-id"</span><span class="token punctuation">,</span>
+  <span class="token property">"iat"</span><span class="token operator">:</span> <span class="token number">1700000000</span><span class="token punctuation">,</span>
+  <span class="token property">"exp"</span><span class="token operator">:</span> <span class="token number">1700003600</span><span class="token punctuation">,</span>
+  <span class="token property">"fhirUser"</span><span class="token operator">:</span> <span class="token string">"https://ehr.hospital.org/fhir/Practitioner/12345"</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <div class="feature-grid mt24">
+        <div class="feature-card">
+            <h3><img class="fi" src="https://lms.mindbowser.com/files/1458/download?download_frd=1&verifier=zphWH0VDKqUqdyypUicXNWHaXFDC6Lfv4U0yp0wD" alt="" width="20" height="20"> Security Claims</h3>
+            <ul class="benefits-list mt8">
+                <li><strong>iss
+                        (Issuer):</strong> The URL of the EHR
+                    Authorization Server that issued the token. Must exactly match the EHR's known endpoint.
+                </li>
+                <li><strong>aud
+                        (Audience):</strong> Your app's
+                    <code>client_id</code>. If this doesn't match your app, the token was stolen from
+                    another app and must be rejected.
+                </li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <h3><img class="fi" src="https://lms.mindbowser.com/files/1424/download?download_frd=1&verifier=XY22tknuFjx6PINwJ67nzuPZoe6KARzw3l6cmrO8" alt="" width="20" height="20"> Lifecycle Claims</h3>
+            <ul class="benefits-list mt8">
+                <li><strong>iat (Issued
+                        At):</strong> Unix timestamp of when the
+                    token was created.</li>
+                <li><strong>exp
+                        (Expiration):</strong> Unix timestamp of when
+                    the token dies. Your backend must reject the token if the current time is past this
+                    value.</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <h3><img class="fi" src="https://lms.mindbowser.com/files/1469/download?download_frd=1&verifier=wjXDE1CKv2uXMeo4wG318lDSCafhvuq9ZU5ir4BU" alt="" width="20" height="20"> Identity Claims</h3>
+            <ul class="benefits-list mt8">
+                <li><strong>sub
+                        (Subject):</strong> A unique, stable identifier
+                    for the user within the EHR (often their internal DB ID).</li>
+                <li><strong>fhirUser:</strong>
+                    <em>(SMART Specific)</em> The
+                    absolute FHIR URL to read the user's demographic profile! Example:
+                    <code>.../fhir/Patient/789</code>.
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    </div>
+</div>

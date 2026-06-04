@@ -1,0 +1,238 @@
+<style>
+.sof{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#334155;line-height:1.65;font-size:16px;max-width:1000px;margin:0 auto;padding:4px 2px 24px;}
+.sof h1{font-size:1.8rem;color:#0f172a;margin:6px 0 12px;line-height:1.3;}
+.sof h1 img.fi{width:29px;height:29px;vertical-align:-5px;margin-right:10px;}
+.sof .lead{font-size:1.08rem;color:#64748b;margin:0 0 30px;}
+.sof h3{font-size:1.26rem;color:#1e293b;margin:36px 0 14px;}
+.sof h3 img.fi{width:20px;height:20px;vertical-align:-3px;margin-right:6px;}
+.sof h4{font-size:1.04rem;color:#334155;margin:28px 0 10px;}
+.sof p{margin:0 0 16px;}
+.sof img.fi{width:18px;height:18px;vertical-align:-3px;border:0;}
+.sof code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.86em;background:#eef2f7;color:#0f172a;padding:2px 6px;}
+.sof pre{margin:0;}
+.sof pre code{background:none;color:inherit;padding:0;font-size:inherit;}
+.sof .table-scroll{overflow-x:auto;margin:0 0 26px;border:1px solid #e2e8f0;}
+.sof table.ref-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px;margin:0;}
+.sof .ref-table th{background:#f1f5f9;color:#0f172a;text-align:left;padding:12px 14px;border-bottom:2px solid #e2e8f0;}
+.sof .ref-table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
+.sof .ref-table tbody tr:nth-child(even){background:#fafbfd;}
+.sof .ref-table tr:last-child td{border-bottom:0;}
+.sof .feature-grid{margin:20px 0 26px;}
+.sof .feature-card{display:inline-block;vertical-align:top;width:calc(33.33% - 56px);min-width:262px;background:#fff;border:1px solid #e2e8f0;padding:18px 20px;margin:0 8px 16px 0;text-align:center;}
+.sof .g2>.feature-card{width:calc(50% - 58px);}
+.sof .g1>.feature-card{width:calc(100% - 52px);}
+.sof .feature-card>img.fi{width:26px;height:26px;}
+.sof .feature-card h3{margin:10px 0;font-size:1.05rem;}
+.sof .feature-card p{font-size:.93rem;margin:0 0 12px;}
+.sof .feature-card .code-block{text-align:left;}
+.sof .feature-card .code-block pre{font-size:.76rem;}
+.sof .tl{text-align:left;}
+.sof .card-red{background:#fdf3f3;border-color:#f5c6c6;}
+.sof .card-teal{background:#f2faf9;border-color:#bce5e3;}
+.sof .card-purple{background:#f7f3fa;border-color:#ddcdeb;}
+.sof .benefits-list{list-style:none;padding:0;margin:8px 0;text-align:left;}
+.sof .benefits-list li{padding:7px 2px;font-size:.92rem;}
+.sof .benefits-list img.fi{width:17px;height:17px;margin-right:7px;}
+.sof .hl-red{background:#fdf0f0;border:1px solid #f8d3d3;padding:8px 12px;margin-top:4px;}
+.sof .callout{border:1px solid;padding:14px 16px;margin:20px 0 28px;}
+.sof .callout img.callout-icon{width:22px;height:22px;vertical-align:top;margin:2px 0 0;}
+.sof .callout-content{display:inline-block;width:calc(100% - 42px);vertical-align:top;margin-left:12px;font-size:.95rem;}
+.sof .callout.tip{background:#eef8f8;border-color:#a9dedb;}
+.sof .callout.warning{background:#fdf5e7;border-color:#f0d09b;}
+.sof .code-block{background:#1e293b;border:1px solid #0f172a;margin:18px 0 26px;overflow:hidden;}
+.sof .code-header{background:#0f172a;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.78rem;padding:8px 14px;}
+.sof .code-block pre{padding:16px;overflow-x:auto;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.83rem;line-height:1.6;}
+.sof .code-block code{background:none;color:inherit;padding:0;}
+.sof .token.comment{color:#8d9bb3;}
+.sof .token.string,.sof .token.template-string,.sof .token.regex{color:#7ec699;}
+.sof .token.keyword{color:#cc99cd;}
+.sof .token.punctuation{color:#cbd5e1;}
+.sof .token.operator{color:#67cdcc;}
+.sof .token.number,.sof .token.boolean,.sof .token.constant{color:#f08d49;}
+.sof .token.property,.sof .token.literal-property,.sof .token.class-name{color:#f8c555;}
+.sof .token.function{color:#6196cc;}
+.sof .token.parameter{color:#e2e8f0;}
+.sof .token.interpolation-punctuation{color:#e2777a;}
+.sof .jwt-demo{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:16px 18px;margin:24px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.85rem;}
+.sof table.claims{width:100%;border-collapse:collapse;margin-top:10px;font-size:.8em;}
+.sof .claims td{padding:4px 6px;vertical-align:top;}
+.sof .claims td.k{white-space:nowrap;}
+.sof .claims-red td{color:#7f1d1d;border-bottom:1px solid #fca5a5;}
+.sof .claims-red td.k{color:#b91c1c;width:35%;}
+.sof .claims-red tr:last-child td{border-bottom:0;}
+.sof .claims-purple td{color:#581c87;border-bottom:1px solid #d8b4fe;}
+.sof .claims-purple td.k{color:#7234ae;width:30%;}
+.sof .claims-purple tr:last-child td{border-bottom:0;}
+.sof .chip{margin-top:16px;padding:12px 16px;font-size:.92rem;}
+.sof .chip-teal{background:#eef8f8;border:1px solid #c3e6e4;}
+.sof .chip-purple{background:#f5f0f9;border:1px solid #ddcdeb;}
+.sof .chip-red{background:#fdf0f0;border:1px solid #f8d3d3;}
+.sof .c-primary{color:#38b8b3;}
+.sof .c-secondary{color:#7234ae;}
+.sof .c-danger{color:#ef4444;}
+.sof .h-red{color:#b91c1c;}
+.sof .i-green{color:#22c55e;}
+.sof .i-red{color:#ef4444;}
+.sof .i-teal{color:#38b8b3;}
+.sof .i-purple{color:#7234ae;}
+.sof .i-blue{color:#3b82f6;}
+.sof .t-muted{color:#64748b;}
+.sof .vtag{font-size:.75rem;color:#9ca3af;margin-left:8px;}
+.sof .answer{margin:8px 0 0;color:#64748b;}
+.sof .fs1{font-size:1rem;}
+.sof .ref-divider{height:1px;background:#e2e8f0;margin:40px 0;}
+.sof .hidden{display:none;}
+.sof .m0{margin:0;}
+.sof .mt0{margin-top:0;}
+.sof .mt8{margin-top:8px;}
+.sof .mt12{margin-top:12px;}
+.sof .mt16{margin-top:16px;}
+.sof .mt24{margin-top:24px;}
+.sof .mt32{margin-top:32px;}
+.sof .mt48{margin-top:48px;}
+.sof .mb0{margin-bottom:0;}
+.sof .mb8{margin-bottom:8px;}
+.sof .mb12{margin-bottom:12px;}
+.sof .mb16{margin-bottom:16px;}
+.sof .mb24{margin-bottom:24px;}
+.sof .mb32{margin-bottom:32px;}
+.sof .cb-flush16{margin:16px 0 0;}
+.sof .cb-flush12{margin:12px 0 0;}
+.sof .cb-flush8{margin:8px 0 0;}
+.sof .diagram-container{border:1px solid #e2e8f0;background:#fff;padding:12px;margin:18px 0 30px;overflow-x:auto;}
+.sof img.mmd{width:1500px;max-width:1500px;border:0;display:block;}
+.sof img.mmd-sm{width:1240px;max-width:1240px;}
+</style>
+<div class="sof">
+<div class="page-section">
+    <h1><img class="fi" src="https://lms.mindbowser.com/files/1428/download?download_frd=1&verifier=Hnw6GkPns2SpVEc8yqJ1ewzBaNYJtfOycy1TypfS" alt="" width="29" height="29"> 4. SMART Configuration &amp; Discovery</h1>
+    <p class="lead">How applications dynamically discover an EHR's specific security endpoints without
+        hardcoding URLs.</p>
+
+    <h3>1. The Auto-Discovery Mechanism</h3>
+    <p>Unlike standard APIs where endpoints (like <code>/oauth/token</code>) might be hardcoded in
+        application logic, SMART on FHIR relies on dynamic discovery. Because every hospital might configure
+        their EHR slightly differently, SMART requires the EHR to host a JSON configuration file at a
+        standard location relative to the FHIR Base URL.</p>
+    <div class="callout tip">
+        <img class="fi callout-icon" src="https://lms.mindbowser.com/files/1428/download?download_frd=1&verifier=Hnw6GkPns2SpVEc8yqJ1ewzBaNYJtfOycy1TypfS" alt="" width="22" height="22">
+        <div class="callout-content">
+            <strong>The Discovery URL:</strong> <code>[FHIR_BASE]/.well-known/smart-configuration</code>
+        </div>
+    </div>
+
+    <h3>2. Anatomy of the Discovery JSON</h3>
+    <p>When an app boots up, it fetches this JSON file to learn exactly what capabilities the EHR server
+        supports, where security endpoints live, and what authentication methods are required.</p>
+
+    <div class="code-block">
+        <div class="code-header">Example Epic SMART Config Response · GET
+            [FHIR_BASE]/.well-known/smart-configuration</div>
+        <pre class="language-json" tabindex="0"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"authorization_endpoint"</span><span class="token operator">:</span> <span class="token string">"https://fhir.epic.com/interconnect-fhir-oauth/oauth2/authorize"</span><span class="token punctuation">,</span>
+  <span class="token property">"token_endpoint"</span><span class="token operator">:</span> <span class="token string">"https://fhir.epic.com/interconnect-fhir-oauth/oauth2/token"</span><span class="token punctuation">,</span>
+  <span class="token property">"token_endpoint_auth_methods_supported"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token string">"client_secret_post"</span><span class="token punctuation">,</span> <span class="token string">"client_secret_basic"</span><span class="token punctuation">,</span> <span class="token string">"private_key_jwt"</span>
+  <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"scopes_supported"</span><span class="token operator">:</span> <span class="token punctuation">[</span> <span class="token string">"epic.scanning.dmsusername"</span><span class="token punctuation">,</span> <span class="token string">"fhirUser"</span><span class="token punctuation">,</span> <span class="token string">"launch"</span><span class="token punctuation">,</span> <span class="token string">"openid"</span><span class="token punctuation">,</span> <span class="token string">"profile"</span> <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"response_types_supported"</span><span class="token operator">:</span> <span class="token punctuation">[</span> <span class="token string">"code"</span> <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"capabilities"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token string">"launch-ehr"</span><span class="token punctuation">,</span> <span class="token string">"launch-standalone"</span><span class="token punctuation">,</span> <span class="token string">"client-public"</span><span class="token punctuation">,</span> <span class="token string">"client-confidential-symmetric"</span><span class="token punctuation">,</span>
+    <span class="token string">"client-confidential-asymmetric"</span><span class="token punctuation">,</span> <span class="token string">"context-banner"</span><span class="token punctuation">,</span> <span class="token string">"context-style"</span><span class="token punctuation">,</span> <span class="token string">"context-ehr-patient"</span><span class="token punctuation">,</span>
+    <span class="token string">"context-ehr-encounter"</span><span class="token punctuation">,</span> <span class="token string">"context-standalone-patient"</span><span class="token punctuation">,</span> <span class="token string">"permission-offline"</span><span class="token punctuation">,</span>
+    <span class="token string">"permission-patient"</span><span class="token punctuation">,</span> <span class="token string">"permission-user"</span><span class="token punctuation">,</span> <span class="token string">"permission-v1"</span><span class="token punctuation">,</span> <span class="token string">"permission-v2"</span><span class="token punctuation">,</span> <span class="token string">"sso-openid-connect"</span><span class="token punctuation">,</span>
+    <span class="token string">"authorize-post"</span>
+  <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"grant_types_supported"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token string">"authorization_code"</span><span class="token punctuation">,</span> <span class="token string">"refresh_token"</span><span class="token punctuation">,</span> <span class="token string">"client_credentials"</span><span class="token punctuation">,</span>
+    <span class="token string">"urn:ietf:params:oauth:grant-type:jwt-bearer"</span><span class="token punctuation">,</span> <span class="token string">"urn:ietf:params:oauth:grant-type:token-exchange"</span>
+  <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"code_challenge_methods_supported"</span><span class="token operator">:</span> <span class="token punctuation">[</span> <span class="token string">"S256"</span> <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"issuer"</span><span class="token operator">:</span> <span class="token string">"https://fhir.epic.com/interconnect-fhir-oauth/oauth2"</span><span class="token punctuation">,</span>
+  <span class="token property">"jwks_uri"</span><span class="token operator">:</span> <span class="token string">"https://fhir.epic.com/interconnect-fhir-oauth/api/epic/2019/Security/Open/PublicKeys/530027/OIDC"</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <div class="feature-grid mt24">
+        <div class="feature-card tl">
+            <h3><img class="fi" src="https://lms.mindbowser.com/files/1447/download?download_frd=1&verifier=GnqXIKtv8aT2hs2IzVTTytJWAZKgh7kFUE9O8BmS" alt="" width="20" height="20"> The Core Endpoints</h3>
+            <p>How do we get these URLs? Your app must fetch them dynamically at runtime from the
+                <code>/.well-known/smart-configuration</code> discovery URL.
+            </p>
+            <ul class="benefits-list mt8">
+                <li>
+                    <strong><code>authorization_endpoint</code></strong>: Where you redirect the user's
+                    browser for login and consent (Starts the flow).
+                </li>
+                <li>
+                    <strong><code>token_endpoint</code></strong>: The backend API where your server
+                    exchanges the Auth Code for actual Access/ID tokens.
+                </li>
+            </ul>
+        </div>
+        <div class="feature-card tl">
+            <h3><img class="fi" src="https://lms.mindbowser.com/files/1440/download?download_frd=1&verifier=NsEqyYWOmwOoF4EsN0YOG3Gofdlm079Vsy49gy7w" alt="" width="20" height="20"> JWT Validation (JWKS)</h3>
+            <p>How do you verify the token you receive isn't forged?</p>
+            <ul class="benefits-list mt8">
+                <li><strong>1. Fetch Keys:</strong> Make a GET
+                    request to the <code>jwks_uri</code> provided in this config. It returns public keys.
+                </li>
+                <li><strong>2. Match <code>kid</code>:</strong>
+                    Look at the <code>kid</code> in your JWT header, and find the matching key in the JWKS
+                    response.</li>
+                <li><strong>3. Verify:</strong> Use that public
+                    key alongside the `RS256` algorithm to verify the JWT signature mathematically.</li>
+            </ul>
+        </div>
+        <div class="feature-card tl">
+            <h3><img class="fi" src="https://lms.mindbowser.com/files/1461/download?download_frd=1&verifier=4znt05zEhRea3Ed0hFABWNK3zyjMYtdVBpwGSBQ8" alt="" width="20" height="20"> Security Parameters</h3>
+            <ul class="benefits-list mt8">
+                <li>
+                    <strong><code>token_endpoint_auth_methods</code></strong>: Tells you how to
+                    authenticate. Epic allows <code>private_key_jwt</code> (asymmetric) for backend apps.
+                </li>
+                <li>
+                    <strong><code>code_challenge_methods</code></strong>: Indicates support for
+                    <code>S256</code> (PKCE) which secures mobile/SPA apps.
+                </li>
+                <li><strong><code>issuer</code></strong>: Must
+                    exactly match the <code>iss</code> claim inside the returned JWT!</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>3. Client Registration Paradigms</h3>
+    <p>Before any app can utilize the discovered endpoints, the EHR must know it exists. The EHR issues a
+        unique <code>client_id</code> during Registration.</p>
+
+    <div class="table-scroll"><table class="ref-table">
+        <thead>
+            <tr>
+                <th>Registration Type</th>
+                <th>Process</th>
+                <th>Common Use Case</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Static Registration</strong></td>
+                <td>Developer manually logs into the EHR Vendor's Developer Portal (e.g., Epic App Orchard,
+                    Cerner Code), fills out a form, uploads JWKS URLs, and is issued a static
+                    <code>client_id</code>.
+                </td>
+                <td>99% of production healthcare applications.</td>
+            </tr>
+            <tr>
+                <td><strong>Dynamic Registration</strong></td>
+                <td>The app programmatically sends an HTTP POST request to the EHR's registration endpoint
+                    with its metadata and is instantly issued a <code>client_id</code> over the wire.</td>
+                <td>Automated test suites, sandbox environments. Rarely supported in live production EHRs.
+                </td>
+            </tr>
+        </tbody>
+    </table></div>
+
+    </div>
+</div>

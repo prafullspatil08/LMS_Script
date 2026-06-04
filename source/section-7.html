@@ -1,0 +1,319 @@
+<section id="section-7" class="page-section">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-server"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg> 9. Backend Launch (System-to-System)</h1>
+    <p class="lead">No user. No browser. No consent screen. A server daemon authenticates directly to the
+        EHR using asymmetric cryptography — signing a JWT with its private key as proof of identity.</p>
+
+    <h3>1. The Problem: No Human "Consent"</h3>
+    <p>For background tasks — overnight appointment syncs, quality measure calculations, bulk data
+        exports — there is no human to click "I Agree". The application itself must prove its identity.
+        Sharing a <code>client_secret</code> is too weak for this trust level; instead, the EHR and your
+        server establish trust through Public Key Cryptography registered at onboarding time.</p>
+
+    <h3>2. Sequence Diagram</h3>
+    <div class="diagram-container">
+        <div class="mermaid" data-processed="true"><svg id="mermaid-1780568048329" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="max-width: 1278.5px;" viewBox="-140 -10 1278.5 676" role="graphics-document document" aria-roledescription="sequence"><g><rect x="938.5" y="655" fill="#eaeaea" stroke="#666" width="150" height="0" name="FHIR" rx="3" ry="3" class="actor actor-bottom"></rect><text x="1013.5" y="655" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="1013.5" dy="0">EHR FHIR API</tspan></text></g><g><rect x="677.5" y="655" fill="#eaeaea" stroke="#666" width="174" height="0" name="Auth" rx="3" ry="3" class="actor actor-bottom"></rect><text x="764.5" y="655" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="764.5" dy="0">EHR Token Endpoint</tspan></text></g><g><rect x="0" y="655" fill="#eaeaea" stroke="#666" width="219" height="0" name="App" rx="3" ry="3" class="actor actor-bottom"></rect><text x="109.5" y="655" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="109.5" dy="0">Backend Server (Daemon)</tspan></text></g><g><line id="actor11" x1="1013.5" y1="65" x2="1013.5" y2="655" class="actor-line 200" stroke-width="0.5px" stroke="#999" name="FHIR" data-et="life-line" data-id="FHIR"></line><g id="root-11" data-et="participant" data-type="participant" data-id="FHIR"><rect x="938.5" y="0" fill="#eaeaea" stroke="#666" width="150" height="65" name="FHIR" rx="3" ry="3" class="actor actor-top"></rect><text x="1013.5" y="32.5" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="1013.5" dy="0">EHR FHIR API</tspan></text></g></g><g><line id="actor10" x1="764.5" y1="65" x2="764.5" y2="655" class="actor-line 200" stroke-width="0.5px" stroke="#999" name="Auth" data-et="life-line" data-id="Auth"></line><g id="root-10" data-et="participant" data-type="participant" data-id="Auth"><rect x="677.5" y="0" fill="#eaeaea" stroke="#666" width="174" height="65" name="Auth" rx="3" ry="3" class="actor actor-top"></rect><text x="764.5" y="32.5" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="764.5" dy="0">EHR Token Endpoint</tspan></text></g></g><g><line id="actor9" x1="109.5" y1="65" x2="109.5" y2="655" class="actor-line 200" stroke-width="0.5px" stroke="#999" name="App" data-et="life-line" data-id="App"></line><g id="root-9" data-et="participant" data-type="participant" data-id="App"><rect x="0" y="0" fill="#eaeaea" stroke="#666" width="219" height="65" name="App" rx="3" ry="3" class="actor actor-top"></rect><text x="109.5" y="32.5" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="109.5" dy="0">Backend Server (Daemon)</tspan></text></g></g><style>#mermaid-1780568048329{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#334155;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-1780568048329 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-1780568048329 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-1780568048329 .error-icon{fill:#fff;}#mermaid-1780568048329 .error-text{fill:#000000;stroke:#000000;}#mermaid-1780568048329 .edge-thickness-normal{stroke-width:1px;}#mermaid-1780568048329 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1780568048329 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1780568048329 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-1780568048329 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1780568048329 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1780568048329 .marker{fill:#645cbe;stroke:#645cbe;}#mermaid-1780568048329 .marker.cross{stroke:#645cbe;}#mermaid-1780568048329 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1780568048329 p{margin:0;}#mermaid-1780568048329 .actor{stroke:#818cf8;fill:#eef2ff;stroke-width:1;}#mermaid-1780568048329 rect.actor.outer-path[data-look="neo"]{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048329 rect.note[data-look="neo"]{stroke:#38b8b3;fill:rgba(56,184,179,0.08);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048329 text.actor&gt;tspan{fill:#334155;stroke:none;}#mermaid-1780568048329 .actor-line{stroke:#818cf8;}#mermaid-1780568048329 .innerArc{stroke-width:1.5;stroke-dasharray:none;}#mermaid-1780568048329 .messageLine0{stroke-width:1.5;stroke-dasharray:none;stroke:#334155;}#mermaid-1780568048329 .messageLine1{stroke-width:1.5;stroke-dasharray:2,2;stroke:#334155;}#mermaid-1780568048329 [id$="-arrowhead"] path{fill:#334155;stroke:#334155;}#mermaid-1780568048329 .sequenceNumber{fill:#9ba341;}#mermaid-1780568048329 [id$="-sequencenumber"]{fill:#334155;}#mermaid-1780568048329 [id$="-crosshead"] path{fill:#334155;stroke:#334155;}#mermaid-1780568048329 .messageText{fill:#334155;stroke:none;}#mermaid-1780568048329 .labelBox{stroke:#818cf8;fill:#eef2ff;filter:none;}#mermaid-1780568048329 .labelText,#mermaid-1780568048329 .labelText&gt;tspan{fill:#334155;stroke:none;}#mermaid-1780568048329 .loopText,#mermaid-1780568048329 .loopText&gt;tspan{fill:#334155;stroke:none;}#mermaid-1780568048329 .sectionTitle,#mermaid-1780568048329 .sectionTitle&gt;tspan{fill:#334155;stroke:none;}#mermaid-1780568048329 .loopLine{stroke-width:2px;stroke-dasharray:2,2;stroke:#818cf8;fill:#818cf8;}#mermaid-1780568048329 .note{stroke:#38b8b3;fill:rgba(56,184,179,0.08);}#mermaid-1780568048329 .noteText,#mermaid-1780568048329 .noteText&gt;tspan{fill:#334155;stroke:none;font-weight:normal;}#mermaid-1780568048329 .activation0{fill:#f8fafc;stroke:hsl(210, 40%, 88.0392156863%);}#mermaid-1780568048329 .activation1{fill:#f8fafc;stroke:hsl(210, 40%, 88.0392156863%);}#mermaid-1780568048329 .activation2{fill:#f8fafc;stroke:hsl(210, 40%, 88.0392156863%);}#mermaid-1780568048329 .actorPopupMenu{position:absolute;}#mermaid-1780568048329 .actorPopupMenuPanel{position:absolute;fill:#eef2ff;box-shadow:0px 8px 16px 0px rgba(0,0,0,0.2);filter:drop-shadow(3px 5px 2px rgb(0 0 0 / 0.4));}#mermaid-1780568048329 .actor-man circle,#mermaid-1780568048329 line{fill:#eef2ff;stroke-width:2px;}#mermaid-1780568048329 g rect.rect{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));stroke:#818cf8;}#mermaid-1780568048329 .node .neo-node{stroke:#818cf8;}#mermaid-1780568048329 [data-look="neo"].node rect,#mermaid-1780568048329 [data-look="neo"].cluster rect,#mermaid-1780568048329 [data-look="neo"].node polygon{stroke:url(#mermaid-1780568048329-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048329 [data-look="neo"].node path{stroke:url(#mermaid-1780568048329-gradient);stroke-width:1px;}#mermaid-1780568048329 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048329 [data-look="neo"].node .neo-line path{stroke:#818cf8;filter:none;}#mermaid-1780568048329 [data-look="neo"].node circle{stroke:url(#mermaid-1780568048329-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048329 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-1780568048329 [data-look="neo"].icon-shape .icon{fill:url(#mermaid-1780568048329-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048329 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mermaid-1780568048329-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1780568048329 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g></g><defs><marker id="mermaid-1780568048329-arrowhead" refX="7.9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M -1 0 L 10 5 L 0 10 z"></path></marker></defs><defs><marker id="mermaid-1780568048329-crosshead" markerWidth="15" markerHeight="8" orient="auto" refX="4" refY="4.5"><path fill="none" stroke="#000000" stroke-width="1pt" d="M 1,2 L 6,7 M 6,2 L 1,7" style="stroke-dasharray: 0, 0;"></path></marker></defs><defs><marker id="mermaid-1780568048329-filled-head" refX="15.5" refY="7" markerWidth="20" markerHeight="28" orient="auto"><path d="M 18,7 L9,13 L14,7 L9,1 Z"></path></marker></defs><defs><marker id="mermaid-1780568048329-sequencenumber" refX="15" refY="15" markerWidth="60" markerHeight="40" orient="auto"><circle cx="15" cy="15" r="6"></circle></marker></defs><defs><marker id="mermaid-1780568048329-solidTopArrowHead" refX="7.9" refY="7.25" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 0 L 10 8 L 0 8 z"></path></marker></defs><defs><marker id="mermaid-1780568048329-solidBottomArrowHead" refX="7.9" refY="0.75" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 0 L 10 0 L 0 8 z"></path></marker></defs><defs><marker id="mermaid-1780568048329-stickTopArrowHead" refX="7.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 0 L 7 7" stroke="black" stroke-width="1.5" fill="none"></path></marker></defs><defs><marker id="mermaid-1780568048329-stickBottomArrowHead" refX="7.5" refY="0" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 7 L 7 0" stroke="black" stroke-width="1.5" fill="none"></path></marker></defs><g data-et="note" data-id="i0"><rect x="84.5" y="75" fill="#EDF2AE" stroke="#666" width="954" height="20" class="note"></rect><text x="562" y="80" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="noteText" dy="1em" style="font-size: 16px; font-weight: 400;"><tspan x="562">Cron job / event triggers</tspan></text></g><text x="111" y="110" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">1. Build JWT assertion payload (iss, sub, aud, exp, jti)</text><path d="M 110.5,145 C 170.5,135 170.5,175 110.5,165" class="messageLine0" data-et="message" data-id="i1" data-from="App" data-to="App" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048329-arrowhead)" style="fill: none;"></path><text x="111" y="190" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">2. Sign JWT with RSA-384 private key</text><path d="M 110.5,225 C 170.5,215 170.5,255 110.5,245" class="messageLine0" data-et="message" data-id="i2" data-from="App" data-to="App" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048329-arrowhead)" style="fill: none;"></path><text x="436" y="270" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">3. POST /token — grant_type=client_credentials, client_assertion=signedJWT</text><line x1="110.5" y1="305" x2="760.5" y2="305" class="messageLine0" data-et="message" data-id="i3" data-from="App" data-to="Auth" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048329-arrowhead)" style="fill: none;"></line><text x="439" y="320" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">4. GET https://your-app.com/.well-known/jwks.json</text><line x1="763.5" y1="355" x2="113.5" y2="355" class="messageLine0" data-et="message" data-id="i4" data-from="Auth" data-to="App" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048329-arrowhead)" style="fill: none;"></line><text x="436" y="370" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">5. Return public key set (JWKS)</text><line x1="110.5" y1="405" x2="760.5" y2="405" class="messageLine1" data-et="message" data-id="i5" data-from="App" data-to="Auth" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048329-arrowhead)" style="stroke-dasharray: 3, 3; fill: none;"></line><text x="766" y="420" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">6. Verify signature, check exp/jti, confirm client_id</text><path d="M 765.5,455 C 825.5,445 825.5,485 765.5,475" class="messageLine0" data-et="message" data-id="i6" data-from="Auth" data-to="Auth" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048329-arrowhead)" style="fill: none;"></path><text x="439" y="500" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">7. access_token (expires in ~300s), scope=system/*.rs</text><line x1="763.5" y1="535" x2="113.5" y2="535" class="messageLine1" data-et="message" data-id="i7" data-from="Auth" data-to="App" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048329-arrowhead)" style="stroke-dasharray: 3, 3; fill: none;"></line><text x="560" y="550" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">8. GET /Patient?_count=1000 (Bearer token)</text><line x1="110.5" y1="585" x2="1009.5" y2="585" class="messageLine0" data-et="message" data-id="i8" data-from="App" data-to="FHIR" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048329-arrowhead)" style="fill: none;"></line><text x="563" y="600" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">9. FHIR Bundle — all patients</text><line x1="1012.5" y1="635" x2="113.5" y2="635" class="messageLine1" data-et="message" data-id="i9" data-from="FHIR" data-to="App" stroke-width="2" stroke="none" marker-end="url(#mermaid-1780568048329-arrowhead)" style="stroke-dasharray: 3, 3; fill: none;"></line></svg></div>
+    </div>
+
+    <h3>3. The Token Exchange Anatomy — What Your Server Sends &amp; Gets</h3>
+    <p>Unlike Standalone or Embed launch, there is no browser redirect, no authorization code, and no
+        user interaction. Your server makes a single POST to the token endpoint with a signed JWT as its
+        identity proof. Here is the exact anatomy of that exchange.</p>
+
+    <div class="ref-divider"></div>
+
+    <h4>Part A — The JWT Assertion Claims</h4>
+    <p>The JWT you sign is your server's identity credential. It must include exactly five claims — no
+        more, no less. Missing any one will cause the EHR to reject the request.</p>
+
+    <div class="feature-grid">
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top:0; color: var(--color-primary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <code>iss</code> &amp; <code>sub</code> — Who You Are
+            </h3>
+            <p>Both are set to your <strong>registered <code>client_id</code></strong>. This tells the
+                EHR which application is making the request. The EHR uses <code>iss</code> to look up
+                your registered JWKS URL and fetch your public key.</p>
+            <div class="code-block" style="margin: 12px 0 0 0;">
+                <div class="code-header">Example</div>
+                <pre class="language-json" tabindex="0"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"iss"</span><span class="token operator">:</span> <span class="token string">"mindbowser-maia-backend"</span><span class="token punctuation">,</span>
+  <span class="token property">"sub"</span><span class="token operator">:</span> <span class="token string">"mindbowser-maia-backend"</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top:0; color: var(--color-secondary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-target"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                <code>aud</code> — Where You're Sending It
+            </h3>
+            <p>The <strong>exact URL of the token endpoint</strong> you're posting to. This binds the
+                JWT to a specific server — a JWT signed for Epic's token endpoint cannot be replayed
+                against ECW's token endpoint.</p>
+            <div class="code-block" style="margin: 12px 0 0 0;">
+                <div class="code-header">Example</div>
+                <pre class="language-json" tabindex="0"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"aud"</span><span class="token operator">:</span> <span class="token string">"https://fhir.ecwcloud.com/oauth2/token"</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top:0; color: var(--color-primary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <code>exp</code> — Short-Lived Window
+            </h3>
+            <p>Unix timestamp — <strong>must be within 5 minutes</strong> of the current time. The EHR
+                will reject assertions with an expiry further than 300 seconds in the future. This
+                forces key rotation and prevents stale credentials from being reused.</p>
+            <div class="code-block" style="margin: 12px 0 0 0;">
+                <div class="code-header">Example (now + 300s)</div>
+                <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token literal-property property">exp</span><span class="token operator">:</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span>Date<span class="token punctuation">.</span><span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">1000</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token number">300</span></code></pre>
+            </div>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <h3 style="margin-top:0; color: var(--color-secondary);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shuffle"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                <code>jti</code> — Replay Prevention
+            </h3>
+            <p>A <strong>unique identifier per request</strong> — typically a UUID v4. The EHR caches
+                seen <code>jti</code> values for the JWT's lifetime window. Sending the same
+                <code>jti</code> twice (even with a fresh <code>exp</code>) results in a
+                <code>invalid_grant</code> rejection.
+            </p>
+            <div class="code-block" style="margin: 12px 0 0 0;">
+                <div class="code-header">Example</div>
+                <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token literal-property property">jti</span><span class="token operator">:</span> crypto<span class="token punctuation">.</span><span class="token function">randomUUID</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token comment">// fresh every call</span></code></pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h4>Part B — The Full POST /token Request</h4>
+    <div class="code-block">
+        <div class="code-header">Backend Token Request — form-encoded body</div>
+        <pre class="language-text" tabindex="0"><code class="language-text">POST https://fhir.ecwcloud.com/oauth2/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type            = client_credentials
+client_assertion_type = urn:ietf:params:oauth:client-assertion-type:jwt-bearer
+client_assertion      = eyJhbGciOiJSUzM4NCI...  ← your signed JWT
+scope                 = system/Patient.rs system/Observation.rs system/Appointment.rs</code></pre>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h4>Part C — The Token Response</h4>
+    <p>The backend token response is deliberately minimal. There is <strong>no patient, no encounter, no
+            identity token</strong> — the system scope has no user context to attach.</p>
+
+    <div class="code-block">
+        <div class="code-header">Backend Token Response (ECW / Epic)</div>
+        <pre class="language-json" tabindex="0"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"access_token"</span><span class="token operator">:</span> <span class="token string">"eyJhbGciOiJSUzI1NiIsImtpZCI6Imp3dCJ9..."</span><span class="token punctuation">,</span>
+  <span class="token property">"token_type"</span><span class="token operator">:</span>   <span class="token string">"bearer"</span><span class="token punctuation">,</span>
+  <span class="token property">"expires_in"</span><span class="token operator">:</span>   <span class="token number">300</span><span class="token punctuation">,</span>
+  <span class="token property">"scope"</span><span class="token operator">:</span>        <span class="token string">"system/Patient.rs system/Observation.rs system/Appointment.rs"</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <div class="feature-grid" style="margin-top: 8px;">
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-key"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg> <code>access_token</code></h3>
+            <p style="margin:0;">A signed JWT. Use it as <code>Authorization: Bearer &lt;token&gt;</code>
+                on every FHIR API call. Valid for <code>expires_in</code> seconds — cache it and reuse
+                it until near expiry.</p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> <code>expires_in</code></h3>
+            <p style="margin:0;"><strong>Usually 300 seconds (5 min)</strong> per the SMART Backend
+                Services spec. Never hardcode this — read the value from the response and subtract a
+                30-second buffer before requesting a fresh token.</p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+            <h3 style="margin-top:0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> <code>scope</code></h3>
+            <p style="margin:0;">The EHR may grant a <em>narrower</em> scope than requested. Always
+                parse the returned <code>scope</code> string and verify you received the permissions your
+                job needs before executing bulk queries.</p>
+        </div>
+    </div>
+
+    <div class="callout tip" style="margin-top: 8px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-info callout-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <div class="callout-content">
+            <strong>No patient context — by design.</strong> Backend tokens carry <code>system/</code>
+            scopes that grant access to <em>all patients</em> on the server (subject to EHR admin
+            approval). You supply the patient ID yourself in every FHIR query:
+            <code>GET /Patient/abc123</code>. There is no EHR-injected context because there is no
+            active user session.
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>4. The Cryptographic Trust Model</h3>
+    <div class="feature-grid">
+        <div class="feature-card" style="text-align: left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-key" style="color: var(--color-secondary);"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+            <h3>1. Generate a Keypair</h3>
+            <p>Generate an RSA (2048+ bit) or EC keypair. The <strong>private key never leaves your
+                    server</strong>. Store it in a secrets manager (Vault, AWS Secrets Manager, env
+                variable). The corresponding public key is what the EHR uses to verify your identity.</p>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-globe" style="color: var(--color-primary);"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <h3>2. Host a JWKS Endpoint</h3>
+            <p>Convert your public key to JWK format and expose it at a publicly reachable URL (e.g.,
+                <code>https://your-app.com/.well-known/jwks.json</code>). This URL is registered with
+                the EHR during onboarding. The EHR fetches it on-demand to verify your JWT signatures.
+            </p>
+        </div>
+        <div class="feature-card" style="text-align: left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text" style="color: var(--color-danger);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <h3>3. Sign a JWT Assertion</h3>
+            <p>Instead of a password, you construct a short-lived JWT, sign it with your private key,
+                and send it to the token endpoint. The EHR fetches your public key, verifies the
+                signature, and issues an access token. No shared secret ever travels over the network.
+            </p>
+        </div>
+    </div>
+
+    <h3>5. Step-by-Step Implementation</h3>
+
+    <h4>Step 1 — Generate &amp; Export Your Keypair</h4>
+    <div class="code-block">
+        <div class="code-header">Step 1 · Generate RSA Keypair (Node.js)</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> <span class="token punctuation">{</span> generateKeyPairSync <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'crypto'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token punctuation">{</span> privateKey<span class="token punctuation">,</span> publicKey <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token function">generateKeyPairSync</span><span class="token punctuation">(</span><span class="token string">'rsa'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+  <span class="token literal-property property">modulusLength</span><span class="token operator">:</span> <span class="token number">2048</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">publicKeyEncoding</span><span class="token operator">:</span>  <span class="token punctuation">{</span> <span class="token literal-property property">type</span><span class="token operator">:</span> <span class="token string">'spki'</span><span class="token punctuation">,</span>  <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'pem'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token literal-property property">privateKeyEncoding</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">type</span><span class="token operator">:</span> <span class="token string">'pkcs8'</span><span class="token punctuation">,</span> <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'pem'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Store privateKey in secrets manager — never commit to git</span>
+<span class="token comment">// publicKey is used to build the JWKS endpoint</span></code></pre>
+    </div>
+
+    <h4>Step 2 — Serve a JWKS Endpoint</h4>
+    <div class="code-block">
+        <div class="code-header">Step 2 · JWKS Endpoint (Express)</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> jose <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'jose'</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// npm install jose</span>
+
+<span class="token comment">// Convert PEM public key to JWK format</span>
+<span class="token keyword">const</span> publicKeyObj <span class="token operator">=</span> <span class="token keyword">await</span> jose<span class="token punctuation">.</span><span class="token function">importSPKI</span><span class="token punctuation">(</span>publicKeyPem<span class="token punctuation">,</span> <span class="token string">'RS256'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> jwk <span class="token operator">=</span> <span class="token keyword">await</span> jose<span class="token punctuation">.</span><span class="token function">exportJWK</span><span class="token punctuation">(</span>publicKeyObj<span class="token punctuation">)</span><span class="token punctuation">;</span>
+jwk<span class="token punctuation">.</span>use <span class="token operator">=</span> <span class="token string">'sig'</span><span class="token punctuation">;</span>
+jwk<span class="token punctuation">.</span>alg <span class="token operator">=</span> <span class="token string">'RS256'</span><span class="token punctuation">;</span>
+jwk<span class="token punctuation">.</span>kid <span class="token operator">=</span> <span class="token string">'key-001'</span><span class="token punctuation">;</span> <span class="token comment">// Must match the `kid` in your JWT header</span>
+
+<span class="token comment">// Register this URL with the EHR developer portal:</span>
+<span class="token comment">// https://your-app.com/.well-known/jwks.json</span>
+app<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">'/.well-known/jwks.json'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">req<span class="token punctuation">,</span> res</span><span class="token punctuation">)</span> <span class="token operator">=&gt;</span> <span class="token punctuation">{</span>
+  res<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token literal-property property">keys</span><span class="token operator">:</span> <span class="token punctuation">[</span>jwk<span class="token punctuation">]</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+    </div>
+
+    <h4>Step 3 — Build &amp; Sign the JWT Assertion</h4>
+    <p>The JWT is your identity credential. It must contain five specific claims and must expire within
+        5 minutes. The <code>jti</code> must be a unique ID per request — EHRs reject replayed JWTs.
+    </p>
+    <div class="code-block">
+        <div class="code-header">Step 3 · JWT Assertion Claims</div>
+        <pre class="language-json" tabindex="0"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"iss"</span><span class="token operator">:</span> <span class="token string">"YOUR_CLIENT_ID"</span><span class="token punctuation">,</span>        <span class="token comment">// who you are — your registered client_id</span>
+  <span class="token property">"sub"</span><span class="token operator">:</span> <span class="token string">"YOUR_CLIENT_ID"</span><span class="token punctuation">,</span>        <span class="token comment">// same as iss for backend clients</span>
+  <span class="token property">"aud"</span><span class="token operator">:</span> <span class="token string">"https://fhir.ehr.org/oauth2/token"</span><span class="token punctuation">,</span>  <span class="token comment">// the token endpoint URL</span>
+  <span class="token property">"exp"</span><span class="token operator">:</span> <span class="token number">1700003900</span><span class="token punctuation">,</span>              <span class="token comment">// now + 300 seconds (5 min max)</span>
+  <span class="token property">"jti"</span><span class="token operator">:</span> <span class="token string">"f47ac10b-58cc-4372-a567-0e02b2c3d479"</span>  <span class="token comment">// unique per request</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+    <div class="code-block">
+        <div class="code-header">Step 3 · Sign the JWT (Node.js)</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> jwt <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'jsonwebtoken'</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// npm install jsonwebtoken</span>
+
+<span class="token keyword">function</span> <span class="token function">buildClientAssertion</span><span class="token punctuation">(</span><span class="token parameter">clientId<span class="token punctuation">,</span> tokenEndpoint<span class="token punctuation">,</span> privateKeyPem</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> now <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span>Date<span class="token punctuation">.</span><span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">1000</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">iss</span><span class="token operator">:</span> clientId<span class="token punctuation">,</span>
+    <span class="token literal-property property">sub</span><span class="token operator">:</span> clientId<span class="token punctuation">,</span>
+    <span class="token literal-property property">aud</span><span class="token operator">:</span> tokenEndpoint<span class="token punctuation">,</span>
+    <span class="token literal-property property">exp</span><span class="token operator">:</span> now <span class="token operator">+</span> <span class="token number">300</span><span class="token punctuation">,</span>          <span class="token comment">// 5-minute window</span>
+    <span class="token literal-property property">jti</span><span class="token operator">:</span> crypto<span class="token punctuation">.</span><span class="token function">randomUUID</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token comment">// unique per call — prevents replay attacks</span>
+  <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">return</span> jwt<span class="token punctuation">.</span><span class="token function">sign</span><span class="token punctuation">(</span>payload<span class="token punctuation">,</span> privateKeyPem<span class="token punctuation">,</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">algorithm</span><span class="token operator">:</span> <span class="token string">'RS384'</span><span class="token punctuation">,</span>      <span class="token comment">// ECW uses RS384; Epic uses RS384 or RS256</span>
+    <span class="token literal-property property">header</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">kid</span><span class="token operator">:</span> <span class="token string">'key-001'</span><span class="token punctuation">,</span> <span class="token literal-property property">alg</span><span class="token operator">:</span> <span class="token string">'RS384'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <h4>Step 4 — Request an Access Token</h4>
+    <p>POST to the token endpoint with <code>grant_type=client_credentials</code> and the signed JWT.
+        No authorization code, no redirect, no user interaction.</p>
+    <div class="code-block">
+        <div class="code-header">Step 4 · Token Request</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">getBackendToken</span><span class="token punctuation">(</span><span class="token parameter">clientId<span class="token punctuation">,</span> tokenEndpoint<span class="token punctuation">,</span> privateKeyPem</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> client_assertion <span class="token operator">=</span> <span class="token function">buildClientAssertion</span><span class="token punctuation">(</span>clientId<span class="token punctuation">,</span> tokenEndpoint<span class="token punctuation">,</span> privateKeyPem<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">const</span> response <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span>tokenEndpoint<span class="token punctuation">,</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">method</span><span class="token operator">:</span> <span class="token string">'POST'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">headers</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token string-property property">'Content-Type'</span><span class="token operator">:</span> <span class="token string">'application/x-www-form-urlencoded'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">body</span><span class="token operator">:</span> <span class="token keyword">new</span> <span class="token class-name">URLSearchParams</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+      <span class="token literal-property property">grant_type</span><span class="token operator">:</span>            <span class="token string">'client_credentials'</span><span class="token punctuation">,</span>
+      <span class="token literal-property property">client_assertion_type</span><span class="token operator">:</span> <span class="token string">'urn:ietf:params:oauth:client-assertion-type:jwt-bearer'</span><span class="token punctuation">,</span>
+      client_assertion<span class="token punctuation">,</span>
+      <span class="token literal-property property">scope</span><span class="token operator">:</span>                 <span class="token string">'system/Patient.rs system/Observation.rs system/Appointment.rs'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>response<span class="token punctuation">.</span>ok<span class="token punctuation">)</span> <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">Error</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Token request failed: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>response<span class="token punctuation">.</span>status<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> response<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token comment">// { access_token, token_type: 'bearer', expires_in: 300, scope: '...' }</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <h4>Step 5 — Use the Token &amp; Handle Expiry</h4>
+    <p>Backend tokens are intentionally short-lived (≤300 seconds per spec). Cache the token and
+        re-request a fresh one before it expires — don't re-request on every FHIR call.</p>
+    <div class="code-block">
+        <div class="code-header">Step 5 · Token Cache &amp; FHIR Calls</div>
+        <pre class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">let</span> cachedToken <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+<span class="token keyword">let</span> tokenExpiresAt <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">getValidToken</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> bufferSeconds <span class="token operator">=</span> <span class="token number">30</span><span class="token punctuation">;</span> <span class="token comment">// refresh 30s before actual expiry</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>cachedToken <span class="token operator">||</span> Date<span class="token punctuation">.</span><span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">1000</span> <span class="token operator">&gt;</span> tokenExpiresAt <span class="token operator">-</span> bufferSeconds<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">getBackendToken</span><span class="token punctuation">(</span><span class="token constant">CLIENT_ID</span><span class="token punctuation">,</span> <span class="token constant">TOKEN_ENDPOINT</span><span class="token punctuation">,</span> <span class="token constant">PRIVATE_KEY</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    cachedToken    <span class="token operator">=</span> result<span class="token punctuation">.</span>access_token<span class="token punctuation">;</span>
+    tokenExpiresAt <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span>Date<span class="token punctuation">.</span><span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">1000</span><span class="token punctuation">)</span> <span class="token operator">+</span> result<span class="token punctuation">.</span>expires_in<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  <span class="token keyword">return</span> cachedToken<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// Bulk fetch all active appointments</span>
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">syncAppointments</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> token <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">getValidToken</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> bundle <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span>
+    <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token constant">FHIR_BASE</span><span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">/Appointment?status=booked&amp;_count=200</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">headers</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">Authorization</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Bearer </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>token<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
+  <span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token parameter">r</span> <span class="token operator">=&gt;</span> r<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> entry <span class="token keyword">of</span> bundle<span class="token punctuation">.</span>entry <span class="token operator">??</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">await</span> <span class="token function">processAppointment</span><span class="token punctuation">(</span>entry<span class="token punctuation">.</span>resource<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+    </div>
+
+    <div class="callout warning">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-alert-triangle callout-icon"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <div class="callout-content">
+            <strong>EHR must explicitly grant system-level access.</strong> Backend tokens use
+            <code>system/</code> scopes — the EHR administrator must approve these during app
+            registration. The app cannot self-authorize bulk access; it requires human approval in the
+            EHR's admin portal (e.g., Epic App Orchard, ECW Developer Network).
+        </div>
+    </div>
+
+    <div class="page-navigation">
+        <button class="nav-btn prev" data-target="#section-6">Prev: Embed Launch</button>
+        <button class="nav-btn next" data-target="#section-9">Next: HC Integration Module</button>
+    </div>
+</section>

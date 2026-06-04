@@ -1,0 +1,289 @@
+<style>
+.sof{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#334155;line-height:1.65;font-size:16px;max-width:1000px;margin:0 auto;padding:4px 2px 24px;}
+.sof h1{font-size:1.8rem;color:#0f172a;margin:6px 0 12px;line-height:1.3;}
+.sof h1 img.fi{width:29px;height:29px;vertical-align:-5px;margin-right:10px;}
+.sof .lead{font-size:1.08rem;color:#64748b;margin:0 0 30px;}
+.sof h3{font-size:1.26rem;color:#1e293b;margin:36px 0 14px;}
+.sof h3 img.fi{width:20px;height:20px;vertical-align:-3px;margin-right:6px;}
+.sof h4{font-size:1.04rem;color:#334155;margin:28px 0 10px;}
+.sof p{margin:0 0 16px;}
+.sof img.fi{width:18px;height:18px;vertical-align:-3px;border:0;}
+.sof code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.86em;background:#eef2f7;color:#0f172a;padding:2px 6px;}
+.sof pre{margin:0;}
+.sof pre code{background:none;color:inherit;padding:0;font-size:inherit;}
+.sof .table-scroll{overflow-x:auto;margin:0 0 26px;border:1px solid #e2e8f0;}
+.sof table.ref-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px;margin:0;}
+.sof .ref-table th{background:#f1f5f9;color:#0f172a;text-align:left;padding:12px 14px;border-bottom:2px solid #e2e8f0;}
+.sof .ref-table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
+.sof .ref-table tbody tr:nth-child(even){background:#fafbfd;}
+.sof .ref-table tr:last-child td{border-bottom:0;}
+.sof .feature-grid{margin:20px 0 26px;}
+.sof .feature-card{display:inline-block;vertical-align:top;width:calc(33.33% - 56px);min-width:262px;background:#fff;border:1px solid #e2e8f0;padding:18px 20px;margin:0 8px 16px 0;text-align:center;}
+.sof .g2>.feature-card{width:calc(50% - 58px);}
+.sof .g1>.feature-card{width:calc(100% - 52px);}
+.sof .feature-card>img.fi{width:26px;height:26px;}
+.sof .feature-card h3{margin:10px 0;font-size:1.05rem;}
+.sof .feature-card p{font-size:.93rem;margin:0 0 12px;}
+.sof .feature-card .code-block{text-align:left;}
+.sof .feature-card .code-block pre{font-size:.76rem;}
+.sof .tl{text-align:left;}
+.sof .card-red{background:#fdf3f3;border-color:#f5c6c6;}
+.sof .card-teal{background:#f2faf9;border-color:#bce5e3;}
+.sof .card-purple{background:#f7f3fa;border-color:#ddcdeb;}
+.sof .benefits-list{list-style:none;padding:0;margin:8px 0;text-align:left;}
+.sof .benefits-list li{padding:7px 2px;font-size:.92rem;}
+.sof .benefits-list img.fi{width:17px;height:17px;margin-right:7px;}
+.sof .hl-red{background:#fdf0f0;border:1px solid #f8d3d3;padding:8px 12px;margin-top:4px;}
+.sof .callout{border:1px solid;padding:14px 16px;margin:20px 0 28px;}
+.sof .callout img.callout-icon{width:22px;height:22px;vertical-align:top;margin:2px 0 0;}
+.sof .callout-content{display:inline-block;width:calc(100% - 42px);vertical-align:top;margin-left:12px;font-size:.95rem;}
+.sof .callout.tip{background:#eef8f8;border-color:#a9dedb;}
+.sof .callout.warning{background:#fdf5e7;border-color:#f0d09b;}
+.sof .code-block{background:#1e293b;border:1px solid #0f172a;margin:18px 0 26px;overflow:hidden;}
+.sof .code-header{background:#0f172a;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.78rem;padding:8px 14px;}
+.sof .code-block pre{padding:16px;overflow-x:auto;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.83rem;line-height:1.6;}
+.sof .code-block code{background:none;color:inherit;padding:0;}
+.sof .token.comment{color:#8d9bb3;}
+.sof .token.string,.sof .token.template-string,.sof .token.regex{color:#7ec699;}
+.sof .token.keyword{color:#cc99cd;}
+.sof .token.punctuation{color:#cbd5e1;}
+.sof .token.operator{color:#67cdcc;}
+.sof .token.number,.sof .token.boolean,.sof .token.constant{color:#f08d49;}
+.sof .token.property,.sof .token.literal-property,.sof .token.class-name{color:#f8c555;}
+.sof .token.function{color:#6196cc;}
+.sof .token.parameter{color:#e2e8f0;}
+.sof .token.interpolation-punctuation{color:#e2777a;}
+.sof .jwt-demo{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:16px 18px;margin:24px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.85rem;}
+.sof table.claims{width:100%;border-collapse:collapse;margin-top:10px;font-size:.8em;}
+.sof .claims td{padding:4px 6px;vertical-align:top;}
+.sof .claims td.k{white-space:nowrap;}
+.sof .claims-red td{color:#7f1d1d;border-bottom:1px solid #fca5a5;}
+.sof .claims-red td.k{color:#b91c1c;width:35%;}
+.sof .claims-red tr:last-child td{border-bottom:0;}
+.sof .claims-purple td{color:#581c87;border-bottom:1px solid #d8b4fe;}
+.sof .claims-purple td.k{color:#7234ae;width:30%;}
+.sof .claims-purple tr:last-child td{border-bottom:0;}
+.sof .chip{margin-top:16px;padding:12px 16px;font-size:.92rem;}
+.sof .chip-teal{background:#eef8f8;border:1px solid #c3e6e4;}
+.sof .chip-purple{background:#f5f0f9;border:1px solid #ddcdeb;}
+.sof .chip-red{background:#fdf0f0;border:1px solid #f8d3d3;}
+.sof .c-primary{color:#38b8b3;}
+.sof .c-secondary{color:#7234ae;}
+.sof .c-danger{color:#ef4444;}
+.sof .h-red{color:#b91c1c;}
+.sof .i-green{color:#22c55e;}
+.sof .i-red{color:#ef4444;}
+.sof .i-teal{color:#38b8b3;}
+.sof .i-purple{color:#7234ae;}
+.sof .i-blue{color:#3b82f6;}
+.sof .t-muted{color:#64748b;}
+.sof .vtag{font-size:.75rem;color:#9ca3af;margin-left:8px;}
+.sof .answer{margin:8px 0 0;color:#64748b;}
+.sof .fs1{font-size:1rem;}
+.sof .ref-divider{height:1px;background:#e2e8f0;margin:40px 0;}
+.sof .hidden{display:none;}
+.sof .m0{margin:0;}
+.sof .mt0{margin-top:0;}
+.sof .mt8{margin-top:8px;}
+.sof .mt12{margin-top:12px;}
+.sof .mt16{margin-top:16px;}
+.sof .mt24{margin-top:24px;}
+.sof .mt32{margin-top:32px;}
+.sof .mt48{margin-top:48px;}
+.sof .mb0{margin-bottom:0;}
+.sof .mb8{margin-bottom:8px;}
+.sof .mb12{margin-bottom:12px;}
+.sof .mb16{margin-bottom:16px;}
+.sof .mb24{margin-bottom:24px;}
+.sof .mb32{margin-bottom:32px;}
+.sof .cb-flush16{margin:16px 0 0;}
+.sof .cb-flush12{margin:12px 0 0;}
+.sof .cb-flush8{margin:8px 0 0;}
+.sof .diagram-container{border:1px solid #e2e8f0;background:#fff;padding:12px;margin:18px 0 30px;overflow-x:auto;}
+.sof img.mmd{width:1500px;max-width:1500px;border:0;display:block;}
+.sof img.mmd-sm{width:1240px;max-width:1240px;}
+</style>
+<div class="sof">
+<div class="page-section">
+    <h1><img class="fi" src="https://lms.mindbowser.com/files/1438/download?download_frd=1&verifier=NewTPlMV6Tu41ne71ffSsFzRAnplkOhzJSWvdkgS" alt="" width="29" height="29"> 2. What is SMART on FHIR?</h1>
+    <p class="lead"><strong>S</strong>ubstitutable <strong>M</strong>edical <strong>A</strong>pplications,
+        <strong>R</strong>eusable <strong>T</strong>echnologies — coined by Harvard's Dr. Ken Mandl in 2010.
+    </p>
+
+    <h3>1. The USB Analogy: Type-C &amp; Display over Type-C</h3>
+    <p>The clearest way to understand the relationship between FHIR and SMART on FHIR is through the USB
+        Type-C standard.</p>
+
+    <div class="feature-grid g2">
+        <div class="feature-card tl">
+            <img class="fi" src="https://lms.mindbowser.com/files/1476/download?download_frd=1&verifier=CFIR141yh2fdv5d1OccoXynNCjMrFnJRV6ED78TN" alt="" width="26" height="26">
+            <h3>FHIR = USB Type-C</h3>
+            <p>USB Type-C defines the <strong>physical connector standard</strong> — the shape of the port,
+                the pin layout, and the basic power/data protocol. Every device that has a Type-C port can
+                at minimum charge and transfer data.</p>
+            <p>Similarly, <strong>FHIR defines the data connector standard</strong> — the shape of clinical
+                data (Patient, Observation), the REST API contract, and the query language. Any EHR with a
+                FHIR endpoint exposes data in a predictable way.</p>
+            <ul class="benefits-list mt8">
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1419/download?download_frd=1&verifier=hUzIpp1A4eHC9inTCb112P1ySLBAqzJyFBoafMo3" alt="" width="18" height="18"> Universal physical connector shape.
+                </li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1419/download?download_frd=1&verifier=hUzIpp1A4eHC9inTCb112P1ySLBAqzJyFBoafMo3" alt="" width="18" height="18"> Basic power + data protocol
+                    included.</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1475/download?download_frd=1&verifier=Vi5u3gZojNphroPv0VMtYhLcHIz3QjqKMEwcElcD" alt="" width="18" height="18"> Does NOT define what flows over the
+                    wire (video? audio? identity?).</li>
+            </ul>
+        </div>
+        <div class="feature-card tl">
+            <img class="fi" src="https://lms.mindbowser.com/files/1452/download?download_frd=1&verifier=wXrDrAk9gyiWlJa2oQUnZtORigv3FclrZOAny8uQ" alt="" width="26" height="26">
+            <h3>SMART on FHIR = Display over Type-C</h3>
+            <p><strong>DisplayPort Alt Mode over Type-C</strong> is an additional protocol that rides on top
+                of the same USB-C connector — but now the port can carry a full 4K video signal. The
+                connector didn't change. The cable didn't change. A capability layer was added on top.</p>
+            <p>Similarly, <strong>SMART on FHIR rides on top of FHIR</strong> — it adds the security and
+                identity capability layer (OAuth 2.0, OIDC, Scopes) on top of the same FHIR endpoints,
+                without changing the data model at all.</p>
+            <ul class="benefits-list mt8">
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1420/download?download_frd=1&verifier=MLYbidjrWqfyD5ynpgFt7v4gdh4Z2R50VXYVtab0" alt="" width="18" height="18"> Same FHIR port — no change to data
+                    model.</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1420/download?download_frd=1&verifier=MLYbidjrWqfyD5ynpgFt7v4gdh4Z2R50VXYVtab0" alt="" width="18" height="18"> Adds authentication + authorization
+                    on top.</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1420/download?download_frd=1&verifier=MLYbidjrWqfyD5ynpgFt7v4gdh4Z2R50VXYVtab0" alt="" width="18" height="18"> Unlocks rich, secure data flows
+                    (like Display unlocks 4K).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>2. The Web Analogy: HTML &amp; HTTPS</h3>
+    <p>For developers, the most familiar analogy — <strong>HTML is the data format, HTTPS is the secure
+            protocol that protects it.</strong></p>
+    <div class="feature-grid g2">
+        <div class="feature-card tl">
+            <img class="fi" src="https://lms.mindbowser.com/files/1427/download?download_frd=1&verifier=rW0SdBS2nxIkipinz4aAhrEb7cOGr4ZD0Fv5Ljzu" alt="" width="26" height="26">
+            <h3>FHIR = HTML</h3>
+            <p><strong>HTML is the data format</strong> of the web. It defines the structure and meaning of
+                content — headings, paragraphs, links, images. A browser can render HTML, a scraper can read
+                it, but HTML itself has zero security — anyone can copy or intercept it.</p>
+            <p>Similarly, <strong>FHIR is the data format of healthcare</strong>. It defines the structure
+                and meaning of clinical data — Patient resources, Observation JSON, FHIR search parameters.
+                Any app can call a FHIR endpoint, but FHIR itself has no authentication or authorization
+                built in.</p>
+            <ul class="benefits-list mt8">
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1419/download?download_frd=1&verifier=hUzIpp1A4eHC9inTCb112P1ySLBAqzJyFBoafMo3" alt="" width="18" height="18"> Defines structure &amp; meaning of
+                    data.</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1419/download?download_frd=1&verifier=hUzIpp1A4eHC9inTCb112P1ySLBAqzJyFBoafMo3" alt="" width="18" height="18"> Universally readable — just make a
+                    REST call.</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1475/download?download_frd=1&verifier=Vi5u3gZojNphroPv0VMtYhLcHIz3QjqKMEwcElcD" alt="" width="18" height="18"> No security, no identity, no access
+                    control.</li>
+            </ul>
+        </div>
+        <div class="feature-card tl">
+            <img class="fi" src="https://lms.mindbowser.com/files/1450/download?download_frd=1&verifier=O15O8qWtSMF8CG9zAYwiX052GHRLjpJ268oRPqlZ" alt="" width="26" height="26">
+            <h3>SMART on FHIR = HTTPS</h3>
+            <p><strong>HTTPS wraps HTTP + HTML in TLS encryption</strong>. The HTML content didn't change.
+                The URL structure didn't change. But now the entire communication is encrypted, the server
+                identity is verified, and the data stream is tamper-proof.</p>
+            <p>Similarly, <strong>SMART on FHIR wraps FHIR in OAuth 2.0 + OIDC</strong>. The FHIR resources
+                didn't change. The endpoints didn't change. But now every request requires authorization,
+                the user's identity is proven, and granular data access is enforced.</p>
+            <ul class="benefits-list mt8">
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1420/download?download_frd=1&verifier=MLYbidjrWqfyD5ynpgFt7v4gdh4Z2R50VXYVtab0" alt="" width="18" height="18"> Same FHIR data format — nothing
+                    changes.</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1420/download?download_frd=1&verifier=MLYbidjrWqfyD5ynpgFt7v4gdh4Z2R50VXYVtab0" alt="" width="18" height="18"> Adds identity + authorization on
+                    top.</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1420/download?download_frd=1&verifier=MLYbidjrWqfyD5ynpgFt7v4gdh4Z2R50VXYVtab0" alt="" width="18" height="18"> Without SMART, FHIR is like plain
+                    HTML — unprotected.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="ref-divider"></div>
+
+    <h3>3. The EHR Vendor Ecosystem</h3>
+    <p>Each major EHR vendor has their own branded portal and implementation, but they all follow the same
+        SMART on FHIR specification under the hood. This is the key insight.</p>
+
+    <div class="table-scroll"><table class="ref-table">
+        <thead>
+            <tr>
+                <th>EHR Vendor</th>
+                <th>Developer Portal / App Marketplace</th>
+                <th>Auth Server Name</th>
+                <th>Key Sandbox URL</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Epic Systems</strong></td>
+                <td>Epic App Orchard</td>
+                <td>Epic MyChart OAuth</td>
+                <td><code>open.epic.com</code></td>
+            </tr>
+            <tr>
+                <td><strong>Oracle Cerner</strong></td>
+                <td>Cerner Code Gallery</td>
+                <td>Cerner Ignite Auth</td>
+                <td><code>fhir-myrecord.cerner.com</code></td>
+            </tr>
+            <tr>
+                <td><strong>eClinicalWorks (ECW)</strong></td>
+                <td>ECW Developer Network</td>
+                <td>ECW FHIR Auth Server</td>
+                <td><code>fhir.ecwcloud.com</code></td>
+            </tr>
+            <tr>
+                <td><strong>Veradigm (Allscripts)</strong></td>
+                <td>Veradigm Developer Program</td>
+                <td>Veradigm OAuth</td>
+                <td><code>open.allscripts.com</code></td>
+            </tr>
+            <tr>
+                <td><strong>Meditech</strong></td>
+                <td>Meditech App Credentials Portal</td>
+                <td>Meditech OAuth 2.0</td>
+                <td><code>live.meditech.com</code></td>
+            </tr>
+        </tbody>
+    </table></div>
+
+    <div class="ref-divider"></div>
+
+    <h3>3. The Trinity of Standards — Combined</h3>
+    <p>A core strength of SMART is that it doesn't invent novel security. It assembles three proven, massive
+        internet standards into a cohesive profile. Each layer has a precisely defined role and hands off to
+        the next.</p>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3 class="c-secondary"><img class="fi" src="https://lms.mindbowser.com/files/1433/download?download_frd=1&verifier=BNiDpvzcUdqKjCJm6XWjnyyVCoqgr7MNIAWIWdXz" alt="" width="20" height="20"> FHIR (HL7 R4)</h3>
+            <p><em>The Language of Clinical Data</em></p>
+            <ul class="benefits-list">
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1432/download?download_frd=1&verifier=BKUPsEEyJK1ob0bFm5156aNgF0zPsLIy39OU2ZoA" alt="" width="18" height="18"> Defines JSON schemas (Patient, Obs).</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1455/download?download_frd=1&verifier=F8D98BBGmMCcbOxuFAiXtepWO1BeEHYJdbzFIzCq" alt="" width="18" height="18"> Provides RESTful search parameters.</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1448/download?download_frd=1&verifier=ELyiizwOtFxPbvQW2BNk3hLQ6gjUmhAp9Gc8wb0p" alt="" width="18" height="18"> Defines the server URLs your app calls.</li>
+            </ul>
+        </div>
+        <div class="feature-card">
+            <h3 class="c-primary"><img class="fi" src="https://lms.mindbowser.com/files/1441/download?download_frd=1&verifier=eqODgnZaw7VUMqm5jXe46TEyzm6jdckvjQnQ6NM7" alt="" width="20" height="20"> OAuth 2.0 (RFC 6749)</h3>
+            <p><em>The Authorization Layer</em></p>
+            <ul class="benefits-list">
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1468/download?download_frd=1&verifier=y6iKrz9VvLpHI2fEA0r5YBzM4utfakzkJ9J0nbIp" alt="" width="18" height="18"> Handles asking user for explicit consent.</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1450/download?download_frd=1&verifier=O15O8qWtSMF8CG9zAYwiX052GHRLjpJ268oRPqlZ" alt="" width="18" height="18"> Safely issues temporary Access Tokens.</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1462/download?download_frd=1&verifier=1OVYy2imkFGfPMhCCwKgVmMRj4qK95NkBkrfyVPf" alt="" width="18" height="18"> Manages granular scope-based permissions.</li>
+            </ul>
+        </div>
+        <div class="feature-card">
+            <h3 class="c-danger"><img class="fi" src="https://lms.mindbowser.com/files/1472/download?download_frd=1&verifier=xH7IPFETMvFXmb1ai3WEB4h1SgcSSJBr0TgPtyNb" alt="" width="20" height="20"> OpenID Connect (OIDC)
+            </h3>
+            <p><em>The Identity Layer</em></p>
+            <ul class="benefits-list">
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1470/download?download_frd=1&verifier=0qkaJDX6DmnTTdLtfRPheyxkZ2WLTJSiCyEamlCM" alt="" width="18" height="18"> Proves who the logged-in user is.</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1432/download?download_frd=1&verifier=BKUPsEEyJK1ob0bFm5156aNgF0zPsLIy39OU2ZoA" alt="" width="18" height="18"> Issues ID Tokens (always a JWT).</li>
+                <li><img class="fi" src="https://lms.mindbowser.com/files/1448/download?download_frd=1&verifier=ELyiizwOtFxPbvQW2BNk3hLQ6gjUmhAp9Gc8wb0p" alt="" width="18" height="18"> Provides the <code>fhirUser</code> claim pointing to their
+                    FHIR profile.</li>
+            </ul>
+        </div>
+    </div>
+
+    </div>
+</div>
