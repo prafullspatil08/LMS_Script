@@ -1,0 +1,15 @@
+# credentials — never commit
+.canvas_token
+deploy/config.json
+
+# deployment outputs
+deploy/report*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS
+.DS_Store

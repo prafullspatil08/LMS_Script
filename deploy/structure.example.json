@@ -1,0 +1,23 @@
+{
+  "source": { "type": "spa", "file": "content/course.html" },
+
+  "defaults": { "published": true },
+
+  "modules": [
+    {
+      "name": "Module 1: Getting Started",
+      "items": [
+        { "title": "Welcome",            "section_id": "welcome" },
+        { "title": "Course Overview",    "section_id": "overview", "indent": 0 },
+        { "title": "Setup Instructions", "html_file": "content/pages/setup.html", "indent": 1 }
+      ]
+    },
+    {
+      "name": "Module 2: Core Concepts",
+      "items": [
+        { "title": "Key Ideas",          "section_id": "key-ideas" },
+        { "title": "Existing Page Link", "page_url": "already-existing-page-slug" }
+      ]
+    }
+  ]
+}

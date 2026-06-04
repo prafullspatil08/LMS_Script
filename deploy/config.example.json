@@ -1,0 +1,23 @@
+{
+  "base_url": "https://YOUR-INSTANCE.instructure.com",
+  "course_id": "12345",
+
+  "token_env": "CANVAS_API_TOKEN",
+  "token_file": ".canvas_token",
+
+  "publish": true,
+  "request_delay_ms": 150,
+
+  "enforce_item_order": true,
+  "enforce_module_order": false,
+
+  "convert_svg": true,
+  "upload_assets": true,
+  "asset_folder": "page-assets",
+
+  "strip_tags": ["script", "link", "meta", "title", "base"],
+  "drop_elements": [
+    {"tag": "nav"},
+    {"tag": "div", "attr_pattern": "class=\"[^\"]*(sidebar|spa-nav|site-header|site-footer)"}
+  ]
+}
