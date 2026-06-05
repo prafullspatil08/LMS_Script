@@ -1,0 +1,171 @@
+<div class="hpm-page">
+<h2 class="hpm-h2">Claims Workflows &amp; Processing</h2>
+<p class="hpm-lead">From Patient Enrollment to Claims Settlement</p>
+
+<div class="hpm-card">
+<h3>Claims Workflow Overview</h3>
+<p>The claims process involves multiple steps from eligibility verification through payment and reconciliation.</p>
+<div class="hpm-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img" aria-label="Claims processing workflow diagram">
+  <title>Claims Processing Workflow — enrollment, provider visit, insurance verification, eligibility check, claims submission, adjudication, payment and ERA, EOB to patient</title>
+  <defs>
+    <marker id="arrowFlow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#0066cc"/>
+    </marker>
+  </defs>
+  <rect width="900" height="400" fill="#f8f9fa" rx="8"/>
+  <text x="450" y="35" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0066cc" text-anchor="middle">Claims Processing Workflow</text>
+  <circle cx="100" cy="100" r="35" fill="#0066cc" opacity="0.3"/>
+  <text x="100" y="105" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0066cc" text-anchor="middle">0</text>
+  <text x="100" y="145" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555">Enrollment</text>
+  <circle cx="200" cy="100" r="35" fill="#0066cc" opacity="0.3"/>
+  <text x="200" y="105" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0066cc" text-anchor="middle">1</text>
+  <text x="200" y="145" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555">Visit Provider</text>
+  <circle cx="300" cy="100" r="35" fill="#00a8e8" opacity="0.3"/>
+  <text x="300" y="105" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#00a8e8" text-anchor="middle">2-4</text>
+  <text x="300" y="145" font-family="Inter, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555">Verify Insurance</text>
+  <circle cx="400" cy="100" r="35" fill="#00a8e8" opacity="0.3"/>
+  <text x="400" y="105" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#00a8e8" text-anchor="middle">7</text>
+  <text x="400" y="145" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555">Check Eligibility</text>
+  <circle cx="500" cy="100" r="35" fill="#06a77d" opacity="0.3"/>
+  <text x="500" y="105" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#06a77d" text-anchor="middle">5</text>
+  <text x="500" y="145" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555">Claims Submitted</text>
+  <circle cx="600" cy="100" r="35" fill="#06a77d" opacity="0.3"/>
+  <text x="600" y="105" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#06a77d" text-anchor="middle">6</text>
+  <text x="600" y="145" font-family="Inter, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555">Adjudication</text>
+  <circle cx="700" cy="100" r="35" fill="#ff6b35" opacity="0.3"/>
+  <text x="700" y="105" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ff6b35" text-anchor="middle">8</text>
+  <text x="700" y="145" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555">Payment/ERA</text>
+  <circle cx="800" cy="100" r="35" fill="#ff6b35" opacity="0.3"/>
+  <text x="800" y="105" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ff6b35" text-anchor="middle">9</text>
+  <text x="800" y="145" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555">EOB to Patient</text>
+  <line x1="135" y1="100" x2="165" y2="100" stroke="#0066cc" stroke-width="2" marker-end="url(#arrowFlow)"/>
+  <line x1="235" y1="100" x2="265" y2="100" stroke="#0066cc" stroke-width="2" marker-end="url(#arrowFlow)"/>
+  <line x1="335" y1="100" x2="365" y2="100" stroke="#00a8e8" stroke-width="2" marker-end="url(#arrowFlow)"/>
+  <line x1="435" y1="100" x2="465" y2="100" stroke="#00a8e8" stroke-width="2" marker-end="url(#arrowFlow)"/>
+  <line x1="535" y1="100" x2="565" y2="100" stroke="#06a77d" stroke-width="2" marker-end="url(#arrowFlow)"/>
+  <line x1="635" y1="100" x2="665" y2="100" stroke="#06a77d" stroke-width="2" marker-end="url(#arrowFlow)"/>
+  <line x1="735" y1="100" x2="765" y2="100" stroke="#ff6b35" stroke-width="2" marker-end="url(#arrowFlow)"/>
+  <text x="50" y="200" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0066cc">Key Steps:</text>
+  <text x="50" y="225" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555">• Patient provides insurance information at provider office</text>
+  <text x="50" y="245" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555">• Provider verifies eligibility with payer (copay, deductible, benefits)</text>
+  <text x="50" y="265" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555">• Provider submits claim electronically or via paper</text>
+  <text x="50" y="285" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555">• Payer adjudicates claim (validates, processes, determines payment)</text>
+  <text x="50" y="305" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555">• Provider receives payment + Explanation of Payment (EOP)</text>
+  <text x="50" y="325" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555">• Patient receives Explanation of Benefits (EOB) showing coverage</text>
+  <text x="50" y="365" font-family="Inter, Arial, sans-serif" font-size="10" fill="#888" font-style="italic">Timeline: 24-48 hours for electronic claims, 5-10 days for paper</text>
+</svg>
+</div>
+<p class="hpm-kicker"><strong>Key Workflow Steps:</strong></p>
+</div>
+
+<ol class="hpm-steps">
+<li><span class="hpm-stepnum">0</span><strong>Enrollment</strong> — Patient registers for a health plan through payer's TPA (Third Party Administrator) or directly. Enrollment includes premium collection, ID card generation, PCP assignment, and demographic information capture for patient communications.</li>
+<li><span class="hpm-stepnum">1</span><strong>Visit Physician Office</strong> — Patient visits healthcare provider for medical services. The provider checks for insurance eligibility and captures patient information.</li>
+<li><span class="hpm-stepnum">2</span><strong>Insurance Card Provided</strong> — Patient presents health insurance card containing enrollment and plan details.</li>
+<li><span class="hpm-stepnum">3</span><strong>Provide Insurance Data</strong> — Provider office captures insurance information from the patient's insurance card.</li>
+<li><span class="hpm-stepnum">4</span><strong>Verify Insurance Data</strong> — Provider submits electronic request or phone call to payer to verify insurance data and check eligibility.</li>
+<li><span class="hpm-stepnum">7</span><strong>Check Eligibility</strong> — Payer confirms:
+<ul>
+<li>Plan validity</li>
+<li>Copay amount</li>
+<li>Deductible status</li>
+<li>Specific plan benefits</li>
+<li>Eligibility for the service</li>
+</ul>
+</li>
+<li><span class="hpm-stepnum">5</span><strong>Claims Submission</strong> — Once services are rendered, the provider submits claims to the insurance provider. Claims can be submitted electronically using HIPAA EDI formats (837i &amp; 837p) or via paper. Clearinghouses facilitate submission of claim data in standard formats.</li>
+<li><span class="hpm-stepnum">6</span><strong>Payment to Provider</strong> — Each paid claim generates an electronic transfer of funds to the provider. Claims may require adjustments based on appeals or disputes. Providers receive an Explanation of Payments (EOP) statement.</li>
+<li><span class="hpm-stepnum">8</span><strong>Explanation of Payments / ERA</strong> — Patient receives Explanation of Benefits (EOB) explaining claim status and payments. Provider receives Electronic Remittance Advice (ERA) with detailed payment information.</li>
+</ol>
+
+<div class="hpm-card">
+<h3>Claim Engine - Processing Details</h3>
+<p class="hpm-kicker"><strong>Claim Acquisition &amp; Validation</strong></p>
+<ul>
+<li>Claims submitted via clearinghouses using HIPAA EDI formats (837i &amp; 837p)</li>
+<li>Clearinghouse standardizes and validates claim data</li>
+<li>Claims received by payer's claim processing engine</li>
+</ul>
+<p class="hpm-kicker"><strong>Eligibility Validation</strong></p>
+<ul>
+<li>Enrollment validity check</li>
+<li>Coverage verification for services rendered</li>
+<li>Provider network validation (in-network vs out-of-network)</li>
+</ul>
+<p class="hpm-kicker"><strong>Claim Adjudication</strong></p>
+<ul>
+<li>Claims processed manually or automatically</li>
+<li>Claim determination: approved, partially approved, or denied</li>
+<li>Prior authorization requirements checked</li>
+</ul>
+<p class="hpm-kicker"><strong>Advanced Processing Checks</strong></p>
+<ul>
+<li>Medical policy validation (valid procedure/service)</li>
+<li>Provider contracting verification</li>
+<li>Benefit management for patient coverage</li>
+<li>Pricing and rate adjustment</li>
+</ul>
+<p class="hpm-kicker"><strong>Payment &amp; Adjustments</strong></p>
+<ul>
+<li>Each paid claim generates electronic fund transfer to provider</li>
+<li>Some claims require adjustments based on appeals/disputes</li>
+<li>Explanation of Payments (EOP) sent to providers</li>
+</ul>
+<p class="hpm-kicker"><strong>Member Communication</strong></p>
+<ul>
+<li>Explanation of Benefits (EOB) sent to member</li>
+<li>Reason Not Covered (RNC) for denials</li>
+<li>Claim status and payment details provided</li>
+</ul>
+<p class="hpm-kicker"><strong>Electronic Standards</strong></p>
+<ul>
+<li><strong>X12 837:</strong> Patient information and services/procedure codes to payer</li>
+<li><strong>X12 835:</strong> Payment and adjudication details from payer to provider</li>
+<li>Industry standard for secure data transmission</li>
+</ul>
+<div class="hpm-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300" viewBox="0 0 700 300" role="img" aria-label="Claim processing engine diagram">
+  <title>Claim Processing Engine — claim validation, policy checks, pricing and adjudication</title>
+  <rect width="700" height="300" fill="#f8f9fa" rx="8"/>
+  <text x="350" y="40" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0066cc" text-anchor="middle">Claim Processing Engine</text>
+  <rect x="40" y="70" width="620" height="200" fill="#0066cc" opacity="0.05" rx="8" stroke="#0066cc" stroke-width="2"/>
+  <text x="60" y="105" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0066cc">1. Claim Validation</text>
+  <text x="80" y="125" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555">✓ Enrollment status  ✓ Coverage verification  ✓ Provider network</text>
+  <text x="60" y="155" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#00a8e8">2. Policy Checks</text>
+  <text x="80" y="175" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555">✓ Medical policy  ✓ Provider contracting  ✓ Benefit limits</text>
+  <text x="60" y="205" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#06a77d">3. Pricing &amp; Adjudication</text>
+  <text x="80" y="225" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555">✓ Rate determination  ✓ Approval/Denial  ✓ Payment calculation</text>
+</svg>
+</div>
+<div class="hpm-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="350" viewBox="0 0 700 350" role="img" aria-label="Claims adjudication process diagram">
+  <title>Claims Adjudication Process — claims received and format-validated, eligibility checked, then adjudicated with approval or denial</title>
+  <defs>
+    <marker id="arrowEnd" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="700" height="350" fill="#f8f9fa" rx="8"/>
+  <text x="350" y="40" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="bold" fill="#00a8e8" text-anchor="middle">Claims Adjudication Process</text>
+  <rect x="40" y="70" width="280" height="120" fill="#0066cc" opacity="0.1" rx="6" stroke="#0066cc" stroke-width="2"/>
+  <text x="180" y="95" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0066cc" text-anchor="middle">Claims Received</text>
+  <text x="180" y="118" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Format validation</text>
+  <text x="180" y="135" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Data completeness</text>
+  <text x="180" y="152" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">check</text>
+  <line x1="320" y1="130" x2="380" y2="130" stroke="#999" stroke-width="2" marker-end="url(#arrowEnd)"/>
+  <rect x="380" y="70" width="280" height="120" fill="#00a8e8" opacity="0.1" rx="6" stroke="#00a8e8" stroke-width="2"/>
+  <text x="520" y="95" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#00a8e8" text-anchor="middle">Eligibility Check</text>
+  <text x="520" y="118" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Member validity</text>
+  <text x="520" y="135" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Coverage status</text>
+  <text x="520" y="152" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Network validation</text>
+  <line x1="350" y1="190" x2="350" y2="210" stroke="#999" stroke-width="2" marker-end="url(#arrowEnd)"/>
+  <rect x="40" y="210" width="620" height="110" fill="#06a77d" opacity="0.1" rx="6" stroke="#06a77d" stroke-width="2"/>
+  <text x="350" y="235" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#06a77d" text-anchor="middle">Claim Adjudication</text>
+  <text x="60" y="260" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">• Policy verification  • Rate determination  • Coverage limits check</text>
+  <text x="60" y="280" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">• Benefit management  • Prior authorization validation  • Fraud detection</text>
+  <text x="60" y="300" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">• Outcome: Approved (Full/Partial) or Denied with reason codes</text>
+</svg>
+</div>
+</div>
+</div>

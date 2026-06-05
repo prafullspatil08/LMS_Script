@@ -1,0 +1,180 @@
+<style>
+/* Canvas-safe stylesheet (light theme).
+   No background fills: structure is expressed with borders instead.
+   Rules: class-based only (this Canvas strips inline styles), no banned
+   properties (bold via strong tags, inline-block + calc layouts, no
+   responsive breakpoints — cells wrap via min-width instead). */
+.hpm-page { color:#1f2937; padding:0; font-family:'Inter','Segoe UI',Arial,sans-serif; line-height:1.6; }
+.hpm-page img { max-width:100%; height:auto; }
+.hpm-page a { color:#5d2a90; }
+.hpm-h2 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:26px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid rgba(113,51,174,0.45); }
+.hpm-h3 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:20px; margin:30px 0 14px; }
+.hpm-lead { font-size:16px; color:#475569; margin:0 0 22px; max-width:900px; }
+.hpm-page p { color:#334155; }
+.hpm-row { margin:0 0 10px; }
+.hpm-cell { display:inline-block; vertical-align:top; box-sizing:border-box; margin:0 12px 14px 0; }
+.hpm-w20 { width:calc(20% - 14px); min-width:150px; }
+.hpm-w25 { width:calc(25% - 14px); min-width:165px; }
+.hpm-w33 { width:calc(33.3% - 14px); min-width:230px; }
+.hpm-w50 { width:calc(50% - 14px); min-width:280px; }
+.hpm-stat { border:2px solid #7133AE; border-radius:12px; padding:18px 12px; text-align:center; }
+.hpm-stat-num { display:block; color:#2a8b87; font-family:'Outfit','Inter',Arial,sans-serif; font-size:28px; margin-bottom:6px; }
+.hpm-stat-label { display:block; font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; }
+.hpm-card { border:1px solid #7133AE; border-left:4px solid #38b8b3; border-radius:12px; padding:22px; margin:0 0 20px; }
+.hpm-card h3, .hpm-card h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:17px; margin:0 0 10px; }
+.hpm-card p { color:#334155; font-size:14px; margin:0 0 12px; line-height:1.65; }
+.hpm-card ul { padding-left:20px; margin:0 0 8px; color:#334155; font-size:14px; }
+.hpm-card li { margin-bottom:8px; line-height:1.6; }
+.hpm-icon { display:inline-block; width:52px; height:52px; line-height:52px; text-align:center; font-size:26px; border:2px solid #7133AE; border-radius:12px; margin-bottom:10px; }
+.hpm-badges { border-top:1px dashed rgba(15,23,42,0.25); margin-top:14px; padding-top:12px; }
+.hpm-badge { display:inline-block; font-size:11px; padding:4px 10px; border-radius:999px; color:#2a8b87; border:1px solid #38b8b3; margin:0 6px 6px 0; }
+.hpm-tile { border:2px solid rgba(113,51,174,0.55); border-radius:14px; padding:20px; text-align:center; }
+.hpm-tile-emoji { display:block; font-size:46px; line-height:1.2; margin:0 0 10px; }
+.hpm-tile h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; margin:0 0 6px; }
+.hpm-tile p { color:#475569; font-size:13px; margin:0; line-height:1.55; }
+.hpm-diagram { border:2px solid rgba(113,51,174,0.5); border-radius:16px; padding:18px; text-align:center; margin:0 0 24px; }
+.hpm-tablewrap { border:2px solid rgba(113,51,174,0.5); border-radius:12px; padding:2px; margin:0 0 24px; overflow-x:auto; }
+.hpm-table { width:100%; border-collapse:collapse; }
+.hpm-table th { padding:12px 16px; text-align:left; color:#5d2a90; font-size:12.5px; text-transform:uppercase; letter-spacing:0.5px; border-bottom:2px solid #7133AE; }
+.hpm-table td { padding:12px 16px; border-bottom:1px solid rgba(15,23,42,0.12); font-size:14px; color:#334155; vertical-align:top; line-height:1.6; }
+.hpm-flow { border:2px solid rgba(113,51,174,0.5); border-radius:14px; padding:20px; margin:0 0 24px; }
+.hpm-flow-title { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; text-align:center; margin:0 0 16px; }
+.hpm-chip { display:inline-block; vertical-align:top; box-sizing:border-box; width:calc(20% - 12px); min-width:150px; margin:0 10px 10px 0; color:#5d2a90; border:2px solid #7133AE; border-radius:10px; padding:12px; font-size:12.5px; line-height:1.45; min-height:66px; }
+.hpm-chip-alt { color:#2a8b87; border:2px solid #38b8b3; }
+.hpm-chip-line { color:#334155; border:2px dashed #7133AE; }
+.hpm-chip-num { display:inline-block; width:22px; height:22px; line-height:20px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:12px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:8px; }
+.hpm-chip-alt .hpm-chip-num { border:2px solid #38b8b3; color:#2a8b87; }
+.hpm-flow-arrow { text-align:center; color:#7133AE; font-size:20px; margin:0 0 10px; }
+.hpm-legend { text-align:center; font-size:12px; color:#475569; margin-top:4px; }
+.hpm-swatch { display:inline-block; width:13px; height:13px; box-sizing:border-box; border-radius:4px; vertical-align:middle; margin:0 6px 2px 16px; }
+.hpm-swatch-purple { border:3px solid #7133AE; }
+.hpm-swatch-teal { border:3px solid #38b8b3; }
+.hpm-swatch-line { border:2px dashed #7133AE; }
+.hpm-steps { list-style:none; padding:0; margin:0 0 24px; }
+.hpm-steps li { border:1px solid rgba(113,51,174,0.45); border-radius:10px; padding:13px 16px; margin:0 0 10px; font-size:14px; color:#334155; line-height:1.6; }
+.hpm-steps li ul { padding-left:22px; margin:8px 0 0; }
+.hpm-stepnum { display:inline-block; width:26px; height:26px; line-height:23px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:13px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:10px; }
+.hpm-callout { border:1px solid rgba(113,51,174,0.5); border-left:4px solid #7133AE; border-radius:10px; padding:16px 20px; margin:0 0 24px; font-size:14px; color:#334155; line-height:1.7; }
+.hpm-callout strong { color:#5d2a90; }
+.hpm-note { color:#64748b; font-size:12.5px; margin:6px 0 0; }
+.hpm-hero { border:2px solid #7133AE; border-radius:14px; padding:26px 28px; margin:0 0 24px; }
+.hpm-hero h3 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:22px; margin:0 0 10px; }
+.hpm-hero p { color:#334155; font-size:15px; margin:0; line-height:1.7; }
+.hpm-checks { list-style:none; padding:0; margin:0; }
+.hpm-checks li { border:1px solid rgba(56,184,179,0.55); border-left:3px solid #38b8b3; border-radius:6px; padding:10px 16px; margin:0 0 8px; font-size:14px; color:#334155; line-height:1.5; }
+.hpm-check { color:#2a8b87; margin-right:8px; }
+.hpm-dl { margin:0; padding:0; }
+.hpm-dl dt { color:#2a8b87; font-family:'Outfit','Inter',Arial,sans-serif; font-size:15px; margin:16px 0 6px; }
+.hpm-dl dd { margin:0 0 12px; padding-left:16px; border-left:2px solid rgba(113,51,174,0.45); font-size:14px; color:#334155; line-height:1.7; }
+.hpm-kicker { color:#2a8b87; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; margin:16px 0 8px; font-family:'Outfit','Inter',Arial,sans-serif; }
+.hpm-info { border:1px solid #38b8b3; border-radius:10px; padding:16px 20px; margin:12px 0; font-size:14px; color:#334155; line-height:1.7; }
+.hpm-info strong { color:#2a8b87; }
+.hpm-info ul { padding-left:22px; margin:8px 0 0; }
+.hpm-video { border:2px solid rgba(113,51,174,0.5); border-radius:12px; padding:12px; margin:16px 0; text-align:center; }
+.hpm-video iframe { max-width:100%; border:0; }
+</style>
+<div class="hpm-page">
+<h2 class="hpm-h2">Challenges Facing Healthcare Payers</h2>
+<p class="hpm-lead">Key Obstacles and Mitigation Strategies</p>
+
+<div class="hpm-card">
+<h3>Major Challenges for Payers</h3>
+<p>Mitigating the risk that payers face with the ever-changing face of US healthcare laws is one of the biggest challenges faced by payers and insurers.</p>
+<p class="hpm-kicker"><strong>Regulatory Compliance</strong></p>
+<ul>
+<li><strong>HIPAA Mandates:</strong> Strict privacy and security requirements for patient information</li>
+<li><strong>Reporting and Auditing:</strong> Complex Medicare and regulatory reporting requirements</li>
+<li><strong>Compliance Costs:</strong> Significant investment in compliance infrastructure</li>
+</ul>
+<p class="hpm-kicker"><strong>Fraud Prevention and Detection</strong></p>
+<ul>
+<li><strong>Duplicate Billing:</strong> Same service billed multiple times</li>
+<li><strong>Redundant Services:</strong> Rendering and billing unnecessary services</li>
+<li><strong>Service Upcoding:</strong> Billing more expensive services than actually needed</li>
+<li><strong>Overbilling:</strong> Charging for more services than provided</li>
+<li><strong>Incorrect Documentation:</strong> Not reporting correct Date &amp; Location of Service</li>
+</ul>
+<p class="hpm-kicker"><strong>Market Pressures</strong></p>
+<ul>
+<li>Responding to market needs with new products/services</li>
+<li>Competitive pricing pressures</li>
+<li>Consumer expectations for coverage and benefits</li>
+</ul>
+<p class="hpm-kicker"><strong>Operational Costs</strong></p>
+<ul>
+<li>High administrative overhead costs</li>
+<li>Claims processing and adjudication expenses</li>
+<li>Customer service infrastructure</li>
+<li>Technology systems and infrastructure</li>
+</ul>
+<div class="hpm-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Critical challenges facing payers diagram">
+  <title>Critical Challenges Facing Payers — regulatory compliance, fraud prevention, market pressures, operational costs, and the types of fraud payers combat</title>
+  <rect width="800" height="420" fill="#f8f9fa" rx="8"/>
+  <text x="400" y="35" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="bold" fill="#ff6b35" text-anchor="middle">Critical Challenges Facing Payers</text>
+  <rect x="50" y="60" width="340" height="80" fill="#0066cc" opacity="0.15" rx="4" stroke="#0066cc" stroke-width="2"/>
+  <text x="220" y="85" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0066cc" text-anchor="middle">Regulatory Compliance</text>
+  <text x="220" y="105" font-family="Inter, Arial, sans-serif" font-size="9" fill="#555" text-anchor="middle">HIPAA mandates</text>
+  <text x="220" y="120" font-family="Inter, Arial, sans-serif" font-size="9" fill="#555" text-anchor="middle">Medicare/Medicaid reporting</text>
+  <rect x="410" y="60" width="340" height="80" fill="#ff6b35" opacity="0.15" rx="4" stroke="#ff6b35" stroke-width="2"/>
+  <text x="580" y="85" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ff6b35" text-anchor="middle">Fraud Prevention</text>
+  <text x="580" y="105" font-family="Inter, Arial, sans-serif" font-size="9" fill="#555" text-anchor="middle">Duplicate billing, upcoding</text>
+  <text x="580" y="120" font-family="Inter, Arial, sans-serif" font-size="9" fill="#555" text-anchor="middle">False claims, overbilling</text>
+  <rect x="50" y="160" width="340" height="80" fill="#00a8e8" opacity="0.15" rx="4" stroke="#00a8e8" stroke-width="2"/>
+  <text x="220" y="185" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#00a8e8" text-anchor="middle">Market Pressures</text>
+  <text x="220" y="205" font-family="Inter, Arial, sans-serif" font-size="9" fill="#555" text-anchor="middle">Competitive pricing</text>
+  <text x="220" y="220" font-family="Inter, Arial, sans-serif" font-size="9" fill="#555" text-anchor="middle">New products/services</text>
+  <rect x="410" y="160" width="340" height="80" fill="#06a77d" opacity="0.15" rx="4" stroke="#06a77d" stroke-width="2"/>
+  <text x="580" y="185" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#06a77d" text-anchor="middle">Operational Costs</text>
+  <text x="580" y="205" font-family="Inter, Arial, sans-serif" font-size="9" fill="#555" text-anchor="middle">High overhead &amp; admin</text>
+  <text x="580" y="220" font-family="Inter, Arial, sans-serif" font-size="9" fill="#555" text-anchor="middle">Technology infrastructure</text>
+  <rect x="50" y="260" width="700" height="130" fill="#ff6b35" opacity="0.1" rx="4" stroke="#ff6b35" stroke-width="2"/>
+  <text x="400" y="285" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ff6b35" text-anchor="middle">Types of Fraud That Payers Combat:</text>
+  <text x="70" y="310" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">• Duplicate Billing: Billing the same service multiple times</text>
+  <text x="70" y="328" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">• Redundant Services: Billing for unnecessary or duplicate tests/procedures</text>
+  <text x="70" y="346" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">• Upcoding: Billing for more expensive services than actually provided</text>
+  <text x="70" y="364" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">• Billing Errors: Incorrect date/location of service, improper coding</text>
+  <text x="400" y="310" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">• Phantom Billing: Billing for services not rendered</text>
+  <text x="400" y="328" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">• Kickbacks: Illegal arrangements between providers and suppliers</text>
+  <text x="400" y="346" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">• Self-referrals: Providers referring to entities they have financial interests in</text>
+</svg>
+</div>
+</div>
+
+<div class="hpm-card">
+<h3>Mitigation Strategies</h3>
+<p class="hpm-kicker"><strong>Technology Solutions</strong></p>
+<ul>
+<li>Automated fraud detection systems</li>
+<li>Advanced analytics for claims analysis</li>
+<li>Machine learning algorithms for pattern detection</li>
+<li>Claims automation to reduce manual processing</li>
+</ul>
+<p class="hpm-kicker"><strong>Process Improvements</strong></p>
+<ul>
+<li>Streamlined claims processing workflows</li>
+<li>Real-time eligibility verification</li>
+<li>Coordinated care management programs</li>
+<li>Provider network optimization</li>
+</ul>
+<p class="hpm-kicker"><strong>Regulatory Compliance</strong></p>
+<ul>
+<li>Dedicated compliance departments</li>
+<li>Regular audits and monitoring</li>
+<li>Training programs for staff</li>
+<li>Legal consultation and review</li>
+</ul>
+<p class="hpm-kicker"><strong>Market Differentiation</strong></p>
+<ul>
+<li>Innovative plan designs</li>
+<li>Value-based care programs</li>
+<li>Enhanced member services</li>
+<li>Digital health integration</li>
+</ul>
+</div>
+
+<div class="hpm-callout">
+<strong>Future Outlook</strong><br>
+The healthcare payer landscape continues to evolve rapidly. Success will depend on payers' ability to navigate regulatory changes, invest in technology, manage costs effectively, and ultimately deliver better care at lower costs to their members.
+</div>
+</div>

@@ -1,0 +1,170 @@
+<style>
+/* Canvas-safe stylesheet (light theme).
+   No background fills: structure is expressed with borders instead.
+   Rules: class-based only (this Canvas strips inline styles), no banned
+   properties (bold via strong tags, inline-block + calc layouts, no
+   responsive breakpoints — cells wrap via min-width instead). */
+.hpm-page { color:#1f2937; padding:0; font-family:'Inter','Segoe UI',Arial,sans-serif; line-height:1.6; }
+.hpm-page img { max-width:100%; height:auto; }
+.hpm-page a { color:#5d2a90; }
+.hpm-h2 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:26px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid rgba(113,51,174,0.45); }
+.hpm-h3 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:20px; margin:30px 0 14px; }
+.hpm-lead { font-size:16px; color:#475569; margin:0 0 22px; max-width:900px; }
+.hpm-page p { color:#334155; }
+.hpm-row { margin:0 0 10px; }
+.hpm-cell { display:inline-block; vertical-align:top; box-sizing:border-box; margin:0 12px 14px 0; }
+.hpm-w20 { width:calc(20% - 14px); min-width:150px; }
+.hpm-w25 { width:calc(25% - 14px); min-width:165px; }
+.hpm-w33 { width:calc(33.3% - 14px); min-width:230px; }
+.hpm-w50 { width:calc(50% - 14px); min-width:280px; }
+.hpm-stat { border:2px solid #7133AE; border-radius:12px; padding:18px 12px; text-align:center; }
+.hpm-stat-num { display:block; color:#2a8b87; font-family:'Outfit','Inter',Arial,sans-serif; font-size:28px; margin-bottom:6px; }
+.hpm-stat-label { display:block; font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; }
+.hpm-card { border:1px solid #7133AE; border-left:4px solid #38b8b3; border-radius:12px; padding:22px; margin:0 0 20px; }
+.hpm-card h3, .hpm-card h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:17px; margin:0 0 10px; }
+.hpm-card p { color:#334155; font-size:14px; margin:0 0 12px; line-height:1.65; }
+.hpm-card ul { padding-left:20px; margin:0 0 8px; color:#334155; font-size:14px; }
+.hpm-card li { margin-bottom:8px; line-height:1.6; }
+.hpm-icon { display:inline-block; width:52px; height:52px; line-height:52px; text-align:center; font-size:26px; border:2px solid #7133AE; border-radius:12px; margin-bottom:10px; }
+.hpm-badges { border-top:1px dashed rgba(15,23,42,0.25); margin-top:14px; padding-top:12px; }
+.hpm-badge { display:inline-block; font-size:11px; padding:4px 10px; border-radius:999px; color:#2a8b87; border:1px solid #38b8b3; margin:0 6px 6px 0; }
+.hpm-tile { border:2px solid rgba(113,51,174,0.55); border-radius:14px; padding:20px; text-align:center; }
+.hpm-tile-emoji { display:block; font-size:46px; line-height:1.2; margin:0 0 10px; }
+.hpm-tile h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; margin:0 0 6px; }
+.hpm-tile p { color:#475569; font-size:13px; margin:0; line-height:1.55; }
+.hpm-diagram { border:2px solid rgba(113,51,174,0.5); border-radius:16px; padding:18px; text-align:center; margin:0 0 24px; }
+.hpm-tablewrap { border:2px solid rgba(113,51,174,0.5); border-radius:12px; padding:2px; margin:0 0 24px; overflow-x:auto; }
+.hpm-table { width:100%; border-collapse:collapse; }
+.hpm-table th { padding:12px 16px; text-align:left; color:#5d2a90; font-size:12.5px; text-transform:uppercase; letter-spacing:0.5px; border-bottom:2px solid #7133AE; }
+.hpm-table td { padding:12px 16px; border-bottom:1px solid rgba(15,23,42,0.12); font-size:14px; color:#334155; vertical-align:top; line-height:1.6; }
+.hpm-flow { border:2px solid rgba(113,51,174,0.5); border-radius:14px; padding:20px; margin:0 0 24px; }
+.hpm-flow-title { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; text-align:center; margin:0 0 16px; }
+.hpm-chip { display:inline-block; vertical-align:top; box-sizing:border-box; width:calc(20% - 12px); min-width:150px; margin:0 10px 10px 0; color:#5d2a90; border:2px solid #7133AE; border-radius:10px; padding:12px; font-size:12.5px; line-height:1.45; min-height:66px; }
+.hpm-chip-alt { color:#2a8b87; border:2px solid #38b8b3; }
+.hpm-chip-line { color:#334155; border:2px dashed #7133AE; }
+.hpm-chip-num { display:inline-block; width:22px; height:22px; line-height:20px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:12px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:8px; }
+.hpm-chip-alt .hpm-chip-num { border:2px solid #38b8b3; color:#2a8b87; }
+.hpm-flow-arrow { text-align:center; color:#7133AE; font-size:20px; margin:0 0 10px; }
+.hpm-legend { text-align:center; font-size:12px; color:#475569; margin-top:4px; }
+.hpm-swatch { display:inline-block; width:13px; height:13px; box-sizing:border-box; border-radius:4px; vertical-align:middle; margin:0 6px 2px 16px; }
+.hpm-swatch-purple { border:3px solid #7133AE; }
+.hpm-swatch-teal { border:3px solid #38b8b3; }
+.hpm-swatch-line { border:2px dashed #7133AE; }
+.hpm-steps { list-style:none; padding:0; margin:0 0 24px; }
+.hpm-steps li { border:1px solid rgba(113,51,174,0.45); border-radius:10px; padding:13px 16px; margin:0 0 10px; font-size:14px; color:#334155; line-height:1.6; }
+.hpm-steps li ul { padding-left:22px; margin:8px 0 0; }
+.hpm-stepnum { display:inline-block; width:26px; height:26px; line-height:23px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:13px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:10px; }
+.hpm-callout { border:1px solid rgba(113,51,174,0.5); border-left:4px solid #7133AE; border-radius:10px; padding:16px 20px; margin:0 0 24px; font-size:14px; color:#334155; line-height:1.7; }
+.hpm-callout strong { color:#5d2a90; }
+.hpm-note { color:#64748b; font-size:12.5px; margin:6px 0 0; }
+.hpm-hero { border:2px solid #7133AE; border-radius:14px; padding:26px 28px; margin:0 0 24px; }
+.hpm-hero h3 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:22px; margin:0 0 10px; }
+.hpm-hero p { color:#334155; font-size:15px; margin:0; line-height:1.7; }
+.hpm-checks { list-style:none; padding:0; margin:0; }
+.hpm-checks li { border:1px solid rgba(56,184,179,0.55); border-left:3px solid #38b8b3; border-radius:6px; padding:10px 16px; margin:0 0 8px; font-size:14px; color:#334155; line-height:1.5; }
+.hpm-check { color:#2a8b87; margin-right:8px; }
+.hpm-dl { margin:0; padding:0; }
+.hpm-dl dt { color:#2a8b87; font-family:'Outfit','Inter',Arial,sans-serif; font-size:15px; margin:16px 0 6px; }
+.hpm-dl dd { margin:0 0 12px; padding-left:16px; border-left:2px solid rgba(113,51,174,0.45); font-size:14px; color:#334155; line-height:1.7; }
+.hpm-kicker { color:#2a8b87; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; margin:16px 0 8px; font-family:'Outfit','Inter',Arial,sans-serif; }
+.hpm-info { border:1px solid #38b8b3; border-radius:10px; padding:16px 20px; margin:12px 0; font-size:14px; color:#334155; line-height:1.7; }
+.hpm-info strong { color:#2a8b87; }
+.hpm-info ul { padding-left:22px; margin:8px 0 0; }
+.hpm-video { border:2px solid rgba(113,51,174,0.5); border-radius:12px; padding:12px; margin:16px 0; text-align:center; }
+.hpm-video iframe { max-width:100%; border:0; }
+</style>
+<div class="hpm-page">
+<h2 class="hpm-h2">Public Healthcare Programs</h2>
+<p class="hpm-lead">Medicare and Medicaid Coverage</p>
+
+<div class="hpm-card">
+<h3>Medicare Overview</h3>
+<p>Medicare is the federal health insurance program for senior citizens, individuals with permanent disability, and those with chronic kidney diseases.</p>
+<p class="hpm-kicker"><strong>Coverage Scope:</strong></p>
+<ul>
+<li>Nearly all Americans aged 65 or older</li>
+<li>Permanent disability patients</li>
+<li>Chronic kidney disease patients</li>
+<li>Approximately 68 million people covered under Medicare</li>
+</ul>
+<div class="hpm-info">
+<strong>Key Fact:</strong> Medicare is administered by the Centers for Medicare &amp; Medicaid Services (CMS) and is funded primarily through payroll taxes and beneficiary premiums.
+</div>
+</div>
+
+<div class="hpm-card">
+<h3>Medicaid Overview</h3>
+<p>Medicaid is a joint state-federal health care program for low-income people and those with chronic illnesses or disabilities.</p>
+<p class="hpm-kicker"><strong>Coverage Scope:</strong></p>
+<ul>
+<li>Low-income individuals and families</li>
+<li>Chronically sick or disabled people</li>
+<li>Approximately 77 million people rely on Medicaid</li>
+<li>7 million covered under CHIP (Children's Health Insurance Program)</li>
+</ul>
+<div class="hpm-info">
+<strong>Key Fact:</strong> Medicaid is jointly funded by federal and state governments, allowing states to set their own coverage and payment policies within federal guidelines.
+</div>
+</div>
+
+<div class="hpm-card">
+<h3>Medicare Parts Explained</h3>
+<p class="hpm-kicker"><strong>Medicare Part A - Hospital Insurance</strong></p>
+<ul>
+<li>Covers inpatient hospital services</li>
+<li>Covers skilled nursing facility care</li>
+<li>Covers hospice services</li>
+<li>Free or comes with minimum premium</li>
+</ul>
+<p class="hpm-kicker"><strong>Medicare Part B - Medical Insurance</strong></p>
+<ul>
+<li>Covers doctor visits</li>
+<li>Covers preventive screening services</li>
+<li>Covers medical equipment and supplies</li>
+<li>Requires monthly premium payment</li>
+</ul>
+<p class="hpm-kicker"><strong>Medicare Part C - Medicare Advantage</strong></p>
+<ul>
+<li>Private plan alternative to Original Medicare</li>
+<li>Includes Parts A and B coverage</li>
+<li>Usually includes Part D (prescription drugs)</li>
+<li>Often includes additional benefits (dental, vision, hearing)</li>
+<li>Approved by Medicare but provided by private insurers</li>
+</ul>
+<p class="hpm-kicker"><strong>Medicare Part D - Prescription Drug Coverage</strong></p>
+<ul>
+<li>Provides prescription drug benefit</li>
+<li>Available through private plans only (not directly from Medicare)</li>
+<li>Can be through standalone PDP or included in Medicare Advantage</li>
+<li>Requires premium payment and cost-sharing</li>
+</ul>
+<div class="hpm-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300" role="img" aria-label="Medicare parts overview diagram">
+  <title>Medicare Parts Overview — Part A hospital, Part B medical, Part C advantage, Part D prescription drugs</title>
+  <rect width="800" height="300" fill="#f8f9fa" rx="8"/>
+  <text x="400" y="35" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0066cc" text-anchor="middle">Medicare Parts Overview</text>
+  <rect x="40" y="65" width="170" height="80" fill="#0066cc" opacity="0.2" rx="4" stroke="#0066cc" stroke-width="2"/>
+  <text x="125" y="90" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0066cc" text-anchor="middle">Part A</text>
+  <text x="125" y="110" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Hospital</text>
+  <text x="125" y="125" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Free/Minimal</text>
+  <rect x="230" y="65" width="170" height="80" fill="#00a8e8" opacity="0.2" rx="4" stroke="#00a8e8" stroke-width="2"/>
+  <text x="315" y="90" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#00a8e8" text-anchor="middle">Part B</text>
+  <text x="315" y="110" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Medical</text>
+  <text x="315" y="125" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Premium Reqd</text>
+  <rect x="420" y="65" width="170" height="80" fill="#06a77d" opacity="0.2" rx="4" stroke="#06a77d" stroke-width="2"/>
+  <text x="505" y="90" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#06a77d" text-anchor="middle">Part C</text>
+  <text x="505" y="110" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Advantage</text>
+  <text x="505" y="125" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">A+B+D+More</text>
+  <rect x="610" y="65" width="150" height="80" fill="#f7b32b" opacity="0.2" rx="4" stroke="#f7b32b" stroke-width="2"/>
+  <text x="685" y="90" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#555" text-anchor="middle">Part D</text>
+  <text x="685" y="110" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Prescription</text>
+  <text x="685" y="125" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Drugs</text>
+  <rect x="40" y="160" width="720" height="120" fill="#0066cc" opacity="0.05" rx="4"/>
+  <text x="60" y="185" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">Part A: Hospital, skilled nursing, hospice  |  Part B: Doctors, preventive screening</text>
+  <text x="60" y="210" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">Part C: Private alternative plans with A+B+D benefits plus extras (dental, vision)</text>
+  <text x="60" y="235" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555">Part D: Prescription drug coverage through private plans</text>
+  <text x="60" y="260" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="bold" fill="#555">Most people enroll in Part C for comprehensive coverage with additional benefits</text>
+</svg>
+</div>
+</div>
+</div>

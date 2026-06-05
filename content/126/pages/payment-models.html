@@ -1,0 +1,376 @@
+<style>
+/* Canvas-safe stylesheet (light theme).
+   No background fills: structure is expressed with borders instead.
+   Rules: class-based only (this Canvas strips inline styles), no banned
+   properties (bold via strong tags, inline-block + calc layouts, no
+   responsive breakpoints — cells wrap via min-width instead). */
+.hpm-page { color:#1f2937; padding:0; font-family:'Inter','Segoe UI',Arial,sans-serif; line-height:1.6; }
+.hpm-page img { max-width:100%; height:auto; }
+.hpm-page a { color:#5d2a90; }
+.hpm-h2 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:26px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid rgba(113,51,174,0.45); }
+.hpm-h3 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:20px; margin:30px 0 14px; }
+.hpm-lead { font-size:16px; color:#475569; margin:0 0 22px; max-width:900px; }
+.hpm-page p { color:#334155; }
+.hpm-row { margin:0 0 10px; }
+.hpm-cell { display:inline-block; vertical-align:top; box-sizing:border-box; margin:0 12px 14px 0; }
+.hpm-w20 { width:calc(20% - 14px); min-width:150px; }
+.hpm-w25 { width:calc(25% - 14px); min-width:165px; }
+.hpm-w33 { width:calc(33.3% - 14px); min-width:230px; }
+.hpm-w50 { width:calc(50% - 14px); min-width:280px; }
+.hpm-stat { border:2px solid #7133AE; border-radius:12px; padding:18px 12px; text-align:center; }
+.hpm-stat-num { display:block; color:#2a8b87; font-family:'Outfit','Inter',Arial,sans-serif; font-size:28px; margin-bottom:6px; }
+.hpm-stat-label { display:block; font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; }
+.hpm-card { border:1px solid #7133AE; border-left:4px solid #38b8b3; border-radius:12px; padding:22px; margin:0 0 20px; }
+.hpm-card h3, .hpm-card h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:17px; margin:0 0 10px; }
+.hpm-card p { color:#334155; font-size:14px; margin:0 0 12px; line-height:1.65; }
+.hpm-card ul { padding-left:20px; margin:0 0 8px; color:#334155; font-size:14px; }
+.hpm-card li { margin-bottom:8px; line-height:1.6; }
+.hpm-icon { display:inline-block; width:52px; height:52px; line-height:52px; text-align:center; font-size:26px; border:2px solid #7133AE; border-radius:12px; margin-bottom:10px; }
+.hpm-badges { border-top:1px dashed rgba(15,23,42,0.25); margin-top:14px; padding-top:12px; }
+.hpm-badge { display:inline-block; font-size:11px; padding:4px 10px; border-radius:999px; color:#2a8b87; border:1px solid #38b8b3; margin:0 6px 6px 0; }
+.hpm-tile { border:2px solid rgba(113,51,174,0.55); border-radius:14px; padding:20px; text-align:center; }
+.hpm-tile-emoji { display:block; font-size:46px; line-height:1.2; margin:0 0 10px; }
+.hpm-tile h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; margin:0 0 6px; }
+.hpm-tile p { color:#475569; font-size:13px; margin:0; line-height:1.55; }
+.hpm-diagram { border:2px solid rgba(113,51,174,0.5); border-radius:16px; padding:18px; text-align:center; margin:0 0 24px; }
+.hpm-tablewrap { border:2px solid rgba(113,51,174,0.5); border-radius:12px; padding:2px; margin:0 0 24px; overflow-x:auto; }
+.hpm-table { width:100%; border-collapse:collapse; }
+.hpm-table th { padding:12px 16px; text-align:left; color:#5d2a90; font-size:12.5px; text-transform:uppercase; letter-spacing:0.5px; border-bottom:2px solid #7133AE; }
+.hpm-table td { padding:12px 16px; border-bottom:1px solid rgba(15,23,42,0.12); font-size:14px; color:#334155; vertical-align:top; line-height:1.6; }
+.hpm-flow { border:2px solid rgba(113,51,174,0.5); border-radius:14px; padding:20px; margin:0 0 24px; }
+.hpm-flow-title { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; text-align:center; margin:0 0 16px; }
+.hpm-chip { display:inline-block; vertical-align:top; box-sizing:border-box; width:calc(20% - 12px); min-width:150px; margin:0 10px 10px 0; color:#5d2a90; border:2px solid #7133AE; border-radius:10px; padding:12px; font-size:12.5px; line-height:1.45; min-height:66px; }
+.hpm-chip-alt { color:#2a8b87; border:2px solid #38b8b3; }
+.hpm-chip-line { color:#334155; border:2px dashed #7133AE; }
+.hpm-chip-num { display:inline-block; width:22px; height:22px; line-height:20px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:12px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:8px; }
+.hpm-chip-alt .hpm-chip-num { border:2px solid #38b8b3; color:#2a8b87; }
+.hpm-flow-arrow { text-align:center; color:#7133AE; font-size:20px; margin:0 0 10px; }
+.hpm-legend { text-align:center; font-size:12px; color:#475569; margin-top:4px; }
+.hpm-swatch { display:inline-block; width:13px; height:13px; box-sizing:border-box; border-radius:4px; vertical-align:middle; margin:0 6px 2px 16px; }
+.hpm-swatch-purple { border:3px solid #7133AE; }
+.hpm-swatch-teal { border:3px solid #38b8b3; }
+.hpm-swatch-line { border:2px dashed #7133AE; }
+.hpm-steps { list-style:none; padding:0; margin:0 0 24px; }
+.hpm-steps li { border:1px solid rgba(113,51,174,0.45); border-radius:10px; padding:13px 16px; margin:0 0 10px; font-size:14px; color:#334155; line-height:1.6; }
+.hpm-steps li ul { padding-left:22px; margin:8px 0 0; }
+.hpm-stepnum { display:inline-block; width:26px; height:26px; line-height:23px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:13px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:10px; }
+.hpm-callout { border:1px solid rgba(113,51,174,0.5); border-left:4px solid #7133AE; border-radius:10px; padding:16px 20px; margin:0 0 24px; font-size:14px; color:#334155; line-height:1.7; }
+.hpm-callout strong { color:#5d2a90; }
+.hpm-note { color:#64748b; font-size:12.5px; margin:6px 0 0; }
+.hpm-hero { border:2px solid #7133AE; border-radius:14px; padding:26px 28px; margin:0 0 24px; }
+.hpm-hero h3 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:22px; margin:0 0 10px; }
+.hpm-hero p { color:#334155; font-size:15px; margin:0; line-height:1.7; }
+.hpm-checks { list-style:none; padding:0; margin:0; }
+.hpm-checks li { border:1px solid rgba(56,184,179,0.55); border-left:3px solid #38b8b3; border-radius:6px; padding:10px 16px; margin:0 0 8px; font-size:14px; color:#334155; line-height:1.5; }
+.hpm-check { color:#2a8b87; margin-right:8px; }
+.hpm-dl { margin:0; padding:0; }
+.hpm-dl dt { color:#2a8b87; font-family:'Outfit','Inter',Arial,sans-serif; font-size:15px; margin:16px 0 6px; }
+.hpm-dl dd { margin:0 0 12px; padding-left:16px; border-left:2px solid rgba(113,51,174,0.45); font-size:14px; color:#334155; line-height:1.7; }
+.hpm-kicker { color:#2a8b87; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; margin:16px 0 8px; font-family:'Outfit','Inter',Arial,sans-serif; }
+.hpm-info { border:1px solid #38b8b3; border-radius:10px; padding:16px 20px; margin:12px 0; font-size:14px; color:#334155; line-height:1.7; }
+.hpm-info strong { color:#2a8b87; }
+.hpm-info ul { padding-left:22px; margin:8px 0 0; }
+.hpm-video { border:2px solid rgba(113,51,174,0.5); border-radius:12px; padding:12px; margin:16px 0; text-align:center; }
+.hpm-video iframe { max-width:100%; border:0; }
+</style>
+<div class="hpm-page">
+<h2 class="hpm-h2">Payment Models in Healthcare</h2>
+<p class="hpm-lead">Understanding How Providers Are Compensated</p>
+
+<div class="hpm-card">
+<h3>Fee-For-Service (FFS)</h3>
+<p>Fee-for-service is the traditional reimbursement model where providers receive payment for specific, individual services or procedures provided to a patient.</p>
+<p class="hpm-kicker"><strong>Key Characteristics:</strong></p>
+<ul>
+<li>Payment based on volume of services delivered</li>
+<li>Encourages delivery of care and maximizing patient visits</li>
+<li>Supports accountability for patient care</li>
+<li>Limited scope of service at any point in time</li>
+</ul>
+<p class="hpm-kicker"><strong>Drawbacks:</strong></p>
+<ul>
+<li>Little or no incentive to deliver efficient care</li>
+<li>Encourages unnecessary care delivery</li>
+<li>Can lead to duplicate tests and procedures</li>
+<li>Increases overall cost of medical care</li>
+</ul>
+<p class="hpm-kicker"><strong>Best Suited For:</strong></p>
+<ul>
+<li>Emergency and trauma care</li>
+<li>Elective procedures not covered by insurance</li>
+<li>Complex diagnostic services difficult to categorize</li>
+</ul>
+<div class="hpm-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="350" viewBox="0 0 700 350" role="img" aria-label="Fee-for-service model diagram">
+  <title>Fee-For-Service Model — each service generates a separate payment to the provider; more services means more revenue</title>
+  <defs>
+    <marker id="arrowhead1" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <polygon points="0 0, 10 5, 0 10" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="700" height="350" fill="#f8f9fa" rx="8"/>
+  <text x="350" y="35" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="bold" fill="#0066cc" text-anchor="middle">Fee-For-Service Model</text>
+  <circle cx="100" cy="120" r="30" fill="#0066cc" opacity="0.2" stroke="#0066cc" stroke-width="2"/>
+  <text x="100" y="125" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0066cc" text-anchor="middle">Patient</text>
+  <rect x="200" y="80" width="120" height="50" fill="#00a8e8" opacity="0.2" rx="4" stroke="#00a8e8" stroke-width="2"/>
+  <text x="260" y="110" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#00a8e8" text-anchor="middle">Service 1</text>
+  <rect x="200" y="160" width="120" height="50" fill="#00a8e8" opacity="0.2" rx="4" stroke="#00a8e8" stroke-width="2"/>
+  <text x="260" y="190" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#00a8e8" text-anchor="middle">Service 2</text>
+  <rect x="200" y="240" width="120" height="50" fill="#00a8e8" opacity="0.2" rx="4" stroke="#00a8e8" stroke-width="2"/>
+  <text x="260" y="270" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#00a8e8" text-anchor="middle">Service 3</text>
+  <circle cx="400" cy="120" r="30" fill="#06a77d" opacity="0.2" stroke="#06a77d" stroke-width="2"/>
+  <text x="400" y="127" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="bold" fill="#06a77d" text-anchor="middle">$</text>
+  <circle cx="400" cy="200" r="30" fill="#06a77d" opacity="0.2" stroke="#06a77d" stroke-width="2"/>
+  <text x="400" y="207" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="bold" fill="#06a77d" text-anchor="middle">$</text>
+  <circle cx="400" cy="280" r="30" fill="#06a77d" opacity="0.2" stroke="#06a77d" stroke-width="2"/>
+  <text x="400" y="287" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="bold" fill="#06a77d" text-anchor="middle">$</text>
+  <line x1="130" y1="105" x2="200" y2="105" stroke="#999" stroke-width="2" marker-end="url(#arrowhead1)"/>
+  <line x1="130" y1="135" x2="200" y2="185" stroke="#999" stroke-width="2" marker-end="url(#arrowhead1)"/>
+  <line x1="130" y1="145" x2="200" y2="265" stroke="#999" stroke-width="2" marker-end="url(#arrowhead1)"/>
+  <line x1="320" y1="105" x2="370" y2="105" stroke="#999" stroke-width="2" marker-end="url(#arrowhead1)"/>
+  <line x1="320" y1="185" x2="370" y2="200" stroke="#999" stroke-width="2" marker-end="url(#arrowhead1)"/>
+  <line x1="320" y1="265" x2="370" y2="280" stroke="#999" stroke-width="2" marker-end="url(#arrowhead1)"/>
+  <rect x="480" y="90" width="140" height="240" fill="#ff6b35" opacity="0.1" rx="4" stroke="#ff6b35" stroke-width="2"/>
+  <text x="550" y="225" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ff6b35" text-anchor="middle">Provider</text>
+  <text x="550" y="300" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555" text-anchor="middle">Payment per service</text>
+  <text x="40" y="335" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555">More services = More revenue (Incentive for volume)</text>
+</svg>
+</div>
+</div>
+
+<div class="hpm-card">
+<h3>Capitation Model</h3>
+<p>Under capitation, physicians are paid a fixed amount per enrollee (not per service) on a monthly basis, regardless of the actual number of services provided.</p>
+<p class="hpm-kicker"><strong>Key Characteristics:</strong></p>
+<ul>
+<li>Fixed payment per patient per month</li>
+<li>Incentivizes efficient care delivery</li>
+<li>Encourages preventive care</li>
+<li>Provider bears financial risk for heavy utilization</li>
+</ul>
+<p class="hpm-kicker"><strong>Advantages:</strong></p>
+<ul>
+<li>Encourages prevention and wellness</li>
+<li>Reduces unnecessary procedures</li>
+<li>More predictable costs for payers</li>
+<li>Incentivizes quality over quantity</li>
+</ul>
+</div>
+
+<div class="hpm-card">
+<h3>Pay for Coordination</h3>
+<p>Involves payment for specified care coordination services, usually to certain types of providers, particularly in the medical home model.</p>
+<p class="hpm-kicker"><strong>Key Benefits:</strong></p>
+<ul>
+<li>Improves and enhances physician-patient relationships</li>
+<li>Better communication between patients and providers</li>
+<li>Increases patient and family involvement in care decisions</li>
+<li>Improves flexibility in care delivery</li>
+<li>Reduces unnecessary care delivery</li>
+<li>Eliminates duplicative tests and procedures</li>
+<li>Reduces emergency room visits for non-urgent conditions</li>
+</ul>
+<p class="hpm-kicker"><strong>Best Suited For:</strong></p>
+<ul>
+<li>Care coordination for patients with chronic conditions</li>
+<li>Care coordination for at-risk healthy patients</li>
+<li>Complex case management</li>
+</ul>
+<div class="hpm-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="350" viewBox="0 0 700 350" role="img" aria-label="Care coordination model diagram">
+  <title>Care Coordination Model — the patient at the center connected to primary provider, specialist care, pharmacy services, and mental health</title>
+  <rect width="700" height="350" fill="#f8f9fa" rx="8"/>
+  <text x="350" y="35" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="bold" fill="#06a77d" text-anchor="middle">Care Coordination Model</text>
+  <circle cx="350" cy="150" r="40" fill="#06a77d" opacity="0.2" stroke="#06a77d" stroke-width="2"/>
+  <text x="350" y="155" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#06a77d" text-anchor="middle">Patient</text>
+  <circle cx="150" cy="80" r="35" fill="#0066cc" opacity="0.2" stroke="#0066cc" stroke-width="2"/>
+  <text x="150" y="85" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0066cc" text-anchor="middle">Primary</text>
+  <text x="150" y="100" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0066cc" text-anchor="middle">Provider</text>
+  <circle cx="550" cy="80" r="35" fill="#00a8e8" opacity="0.2" stroke="#00a8e8" stroke-width="2"/>
+  <text x="550" y="85" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#00a8e8" text-anchor="middle">Specialist</text>
+  <text x="550" y="100" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#00a8e8" text-anchor="middle">Care</text>
+  <circle cx="150" cy="260" r="35" fill="#f7b32b" opacity="0.2" stroke="#f7b32b" stroke-width="2"/>
+  <text x="150" y="265" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555" text-anchor="middle">Pharmacy</text>
+  <text x="150" y="280" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555" text-anchor="middle">Services</text>
+  <circle cx="550" cy="260" r="35" fill="#d62828" opacity="0.2" stroke="#d62828" stroke-width="2"/>
+  <text x="550" y="265" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#d62828" text-anchor="middle">Mental</text>
+  <text x="550" y="280" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#d62828" text-anchor="middle">Health</text>
+  <line x1="185" y1="115" x2="325" y2="130" stroke="#999" stroke-width="2"/>
+  <line x1="515" y1="115" x2="375" y2="130" stroke="#999" stroke-width="2"/>
+  <line x1="185" y1="225" x2="325" y2="170" stroke="#999" stroke-width="2"/>
+  <line x1="515" y1="225" x2="375" y2="170" stroke="#999" stroke-width="2"/>
+  <rect x="40" y="310" width="620" height="25" fill="#06a77d" opacity="0.1" rx="4"/>
+  <text x="350" y="328" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555" text-anchor="middle">Coordinated care improves outcomes, reduces duplicate services</text>
+</svg>
+</div>
+</div>
+
+<div class="hpm-card">
+<h3>Episode or Bundle Payment</h3>
+<p>Episode or bundled payments are single payments for a group of services related to a treatment or condition that may involve multiple providers in multiple settings.</p>
+<p class="hpm-kicker"><strong>Key Advantages:</strong></p>
+<ul>
+<li>Potential to improve coordination among multiple caregivers</li>
+<li>Supports flexibility in care delivery methods and locations</li>
+<li>Incentivizes efficient episode management</li>
+<li>Simplicity from billing perspective (one bill vs many)</li>
+<li>Clear accountability for defined episodes of care</li>
+</ul>
+<p class="hpm-kicker"><strong>Services Best Suited for Bundled Payments:</strong></p>
+<ul>
+<li>Obstetric/Maternity care</li>
+<li>Organ transplants</li>
+<li>Coronary bypass surgery</li>
+<li>Joint replacement surgery</li>
+<li>Other general surgeries</li>
+</ul>
+<p class="hpm-kicker"><strong>Implementation Benefits:</strong></p>
+<ul>
+<li>Single payment to all providers involved in the episode</li>
+<li>Coordinated care provides better quality outcomes</li>
+<li>Gain sharing bonuses improve quality and efficiency</li>
+<li>Simplified billing and lower overall cost of care</li>
+</ul>
+<div class="hpm-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="350" viewBox="0 0 700 350" role="img" aria-label="Episode bundled payment model diagram">
+  <title>Episode/Bundled Payment Model — one payment covers pre-surgery evaluation, surgery and hospital, and post-op rehabilitation</title>
+  <rect width="700" height="350" fill="#f8f9fa" rx="8"/>
+  <text x="350" y="35" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="bold" fill="#ff6b35" text-anchor="middle">Episode/Bundled Payment Model</text>
+  <rect x="100" y="80" width="500" height="100" fill="#ff6b35" opacity="0.15" rx="8" stroke="#ff6b35" stroke-width="3"/>
+  <text x="350" y="115" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ff6b35" text-anchor="middle">Single Episode Payment</text>
+  <text x="350" y="145" font-family="Inter, Arial, sans-serif" font-size="14" fill="#ff6b35" text-anchor="middle">Example: Joint Replacement Surgery</text>
+  <text x="100" y="215" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0066cc">Included Services:</text>
+  <rect x="100" y="230" width="150" height="40" fill="#0066cc" opacity="0.2" rx="4" stroke="#0066cc" stroke-width="1"/>
+  <text x="175" y="245" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0066cc" text-anchor="middle">Pre-Surgery</text>
+  <text x="175" y="260" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Evaluation</text>
+  <rect x="275" y="230" width="150" height="40" fill="#00a8e8" opacity="0.2" rx="4" stroke="#00a8e8" stroke-width="1"/>
+  <text x="350" y="245" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#00a8e8" text-anchor="middle">Surgery &amp;</text>
+  <text x="350" y="260" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Hospital</text>
+  <rect x="450" y="230" width="150" height="40" fill="#06a77d" opacity="0.2" rx="4" stroke="#06a77d" stroke-width="1"/>
+  <text x="525" y="245" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#06a77d" text-anchor="middle">Post-Op</text>
+  <text x="525" y="260" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Rehabilitation</text>
+  <rect x="100" y="290" width="500" height="40" fill="#06a77d" opacity="0.1" rx="4"/>
+  <text x="110" y="313" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555">✓ One bill for entire episode  ✓ Coordinated care  ✓ Provider incentive for efficiency</text>
+</svg>
+</div>
+</div>
+
+<div class="hpm-card">
+<h3>Pay for Performance (P4P)</h3>
+<p>P4P is defined as a payment or financial incentive associated with achieving defined and measurable goals related to care processes, outcomes, patient experience, and resource use.</p>
+<p class="hpm-kicker"><strong>Benefits:</strong></p>
+<ul>
+<li>Improves quality of care delivered (especially for measured areas)</li>
+<li>Enhances efficiency of care</li>
+<li>Encourages collaboration among providers</li>
+<li>Promotes accountability</li>
+<li>Emphasizes outcomes of care improvement</li>
+</ul>
+<p class="hpm-kicker"><strong>Services Best Suited for P4P:</strong></p>
+<ul>
+<li>Management of chronic conditions (diabetes, asthma, heart failure)</li>
+<li>Certain surgeries with established metrics</li>
+</ul>
+<p class="hpm-kicker"><strong>Example: CMS Hospital Value Based Purchasing (HVBP)</strong></p>
+<ul>
+<li>Rewards hospitals for high-quality care with incentives</li>
+<li>CMS withholds small portion of regular DRG fees</li>
+<li>Redistributes funds to high-performing hospitals</li>
+</ul>
+<div class="hpm-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="350" viewBox="0 0 700 350" role="img" aria-label="Pay for performance model diagram">
+  <title>Pay for Performance Model — base payment plus performance bonuses for quality, efficiency, and patient satisfaction</title>
+  <defs>
+    <marker id="arrowhead2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <polygon points="0 0, 10 5, 0 10" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="700" height="350" fill="#f8f9fa" rx="8"/>
+  <text x="350" y="35" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="bold" fill="#0066cc" text-anchor="middle">Pay for Performance (P4P) Model</text>
+  <rect x="50" y="70" width="300" height="60" fill="#0066cc" opacity="0.2" rx="4" stroke="#0066cc" stroke-width="2"/>
+  <text x="200" y="95" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0066cc" text-anchor="middle">Base Payment</text>
+  <text x="200" y="118" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555" text-anchor="middle">for services provided</text>
+  <rect x="350" y="70" width="300" height="60" fill="#06a77d" opacity="0.2" rx="4" stroke="#06a77d" stroke-width="2"/>
+  <text x="500" y="95" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#06a77d" text-anchor="middle">+ Performance Bonuses</text>
+  <text x="500" y="118" font-family="Inter, Arial, sans-serif" font-size="11" fill="#555" text-anchor="middle">Quality &amp; Efficiency Metrics</text>
+  <text x="50" y="165" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0066cc">Measured Metrics:</text>
+  <rect x="50" y="180" width="150" height="50" fill="#0066cc" opacity="0.15" rx="4"/>
+  <text x="125" y="200" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0066cc" text-anchor="middle">Care Quality</text>
+  <text x="125" y="218" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Outcomes &amp; Safety</text>
+  <rect x="220" y="180" width="150" height="50" fill="#00a8e8" opacity="0.15" rx="4"/>
+  <text x="295" y="200" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#00a8e8" text-anchor="middle">Efficiency</text>
+  <text x="295" y="218" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Cost Management</text>
+  <rect x="390" y="180" width="150" height="50" fill="#f7b32b" opacity="0.15" rx="4"/>
+  <text x="465" y="200" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555" text-anchor="middle">Patient Satisfaction</text>
+  <text x="465" y="218" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Experience &amp; Access</text>
+  <rect x="560" y="180" width="90" height="50" fill="#06a77d" opacity="0.15" rx="4"/>
+  <text x="605" y="205" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#06a77d" text-anchor="middle">+ Incentives</text>
+  <line x1="350" y1="230" x2="350" y2="260" stroke="#999" stroke-width="2" marker-end="url(#arrowhead2)"/>
+  <rect x="100" y="270" width="500" height="50" fill="#06a77d" opacity="0.2" rx="4" stroke="#06a77d" stroke-width="2"/>
+  <text x="350" y="295" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#06a77d" text-anchor="middle">Better Quality Care + Lower Costs + Higher Provider Income</text>
+</svg>
+</div>
+</div>
+
+<div class="hpm-card">
+<h3>Value-Based Payments</h3>
+<p>A modern approach where provider contracts with payors move beyond simple FFS to include comprehensive quality and accountability metrics.</p>
+<p class="hpm-kicker"><strong>Contract Components:</strong></p>
+<ul>
+<li>Patient-centeredness criteria</li>
+<li>Quality metrics and performance targets</li>
+<li>Information technology capacity requirements</li>
+<li>Delegated and aligned care management functions</li>
+<li>Expanded financial incentives and bonuses</li>
+</ul>
+<p class="hpm-kicker"><strong>Implementation Approach:</strong></p>
+<ul>
+<li>Typically start with pre-existing FFS arrangements</li>
+<li>Add care management funding</li>
+<li>Include shared savings distributions</li>
+<li>Build to additional risk-taking over time</li>
+</ul>
+<p class="hpm-kicker"><strong>Examples: Accountable Care Organizations (ACOs)</strong></p>
+<p>Moving toward risk-based arrangements allows providers to incrementally build the financial and clinical infrastructure necessary to support accountable care.</p>
+<div class="hpm-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="400" viewBox="0 0 700 400" role="img" aria-label="Value-based payments evolution diagram">
+  <title>Value-Based Payments Evolution — from fee-for-service to ACO and shared savings, building toward provider risk-taking</title>
+  <defs>
+    <marker id="arrowhead3" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <polygon points="0 0, 10 5, 0 10" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="700" height="400" fill="#f8f9fa" rx="8"/>
+  <text x="350" y="35" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="bold" fill="#00a8e8" text-anchor="middle">Value-Based Payments Evolution</text>
+  <rect x="50" y="70" width="200" height="80" fill="#0066cc" opacity="0.2" rx="4" stroke="#0066cc" stroke-width="2"/>
+  <text x="150" y="95" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0066cc" text-anchor="middle">Past Model</text>
+  <text x="150" y="120" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Fee-For-Service</text>
+  <text x="150" y="138" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Occasional Bonuses</text>
+  <line x1="250" y1="110" x2="330" y2="110" stroke="#999" stroke-width="2" marker-end="url(#arrowhead3)"/>
+  <rect x="350" y="70" width="300" height="80" fill="#00a8e8" opacity="0.2" rx="4" stroke="#00a8e8" stroke-width="2"/>
+  <text x="500" y="90" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#00a8e8" text-anchor="middle">Current: ACO &amp; Shared Savings</text>
+  <text x="500" y="110" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">✓ Quality metrics</text>
+  <text x="500" y="128" font-family="Inter, Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">✓ Care management + incentives</text>
+  <text x="50" y="180" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0066cc">Contract Components:</text>
+  <rect x="50" y="195" width="130" height="45" fill="#0066cc" opacity="0.15" rx="3"/>
+  <text x="115" y="215" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0066cc" text-anchor="middle">Patient-</text>
+  <text x="115" y="232" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0066cc" text-anchor="middle">Centered</text>
+  <rect x="195" y="195" width="130" height="45" fill="#00a8e8" opacity="0.15" rx="3"/>
+  <text x="260" y="215" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#00a8e8" text-anchor="middle">Quality</text>
+  <text x="260" y="232" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#00a8e8" text-anchor="middle">Metrics</text>
+  <rect x="340" y="195" width="130" height="45" fill="#06a77d" opacity="0.15" rx="3"/>
+  <text x="405" y="215" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#06a77d" text-anchor="middle">IT</text>
+  <text x="405" y="232" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#06a77d" text-anchor="middle">Capacity</text>
+  <rect x="485" y="195" width="165" height="45" fill="#f7b32b" opacity="0.15" rx="3"/>
+  <text x="567" y="215" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555" text-anchor="middle">Care Management</text>
+  <text x="567" y="232" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555" text-anchor="middle">+ Incentives</text>
+  <text x="50" y="270" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#00a8e8">Future Direction:</text>
+  <rect x="50" y="285" width="600" height="100" fill="#00a8e8" opacity="0.1" rx="4" stroke="#00a8e8" stroke-width="2"/>
+  <text x="60" y="308" font-family="Inter, Arial, sans-serif" font-size="12" fill="#555">→ Increased risk-taking by providers</text>
+  <text x="60" y="328" font-family="Inter, Arial, sans-serif" font-size="12" fill="#555">→ Providers bear more financial responsibility</text>
+  <text x="60" y="348" font-family="Inter, Arial, sans-serif" font-size="12" fill="#555">→ Building financial &amp; clinical infrastructure for accountable care</text>
+  <text x="60" y="368" font-family="Inter, Arial, sans-serif" font-size="12" fill="#555">→ Enhanced transparency in outcomes and cost-effectiveness</text>
+</svg>
+</div>
+</div>
+</div>

@@ -1,0 +1,24 @@
+{
+  "defaults": { "published": true },
+
+  "modules": [
+    {
+      "name": "Content",
+      "items": [
+        { "title": "Home",                  "html_file": "content/126/pages/home.html" },
+        { "title": "Nomenclature",          "html_file": "content/126/pages/nomenclature.html" },
+        { "title": "Insurance 101",         "html_file": "content/126/pages/insurance-101.html" },
+        { "title": "Payment Models",        "html_file": "content/126/pages/payment-models.html" },
+        { "title": "Financing Overview",    "html_file": "content/126/pages/financing-overview.html" },
+        { "title": "Health Plans",          "html_file": "content/126/pages/health-plans.html" },
+        { "title": "Workflows & Claims",    "html_file": "content/126/pages/workflows-claims.html" },
+        { "title": "Enrollments",           "html_file": "content/126/pages/enrollments.html" },
+        { "title": "Medicare & Medicaid",   "html_file": "content/126/pages/medicare-medicaid.html" },
+        { "title": "Managed Care",          "html_file": "content/126/pages/managed-care.html" },
+        { "title": "Consumer Health Plans", "html_file": "content/126/pages/consumer-health-plans.html" },
+        { "title": "Challenges",            "html_file": "content/126/pages/challenges.html" },
+        { "title": "Video Resources",       "html_file": "content/126/pages/video-resources.html" }
+      ]
+    }
+  ]
+}

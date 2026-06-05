@@ -62,7 +62,8 @@ def run_guards(html, source="content"):
                            "Run deploy with --convert-svg to upload them as image files." % n_svg))
 
     # --- inline style attributes get stripped on this instance ---
-    n_inline = len(re.findall(r"""\bstyle\s*=\s*["']""", html, re.I))
+    # (negative lookbehind: don't match svg presentation attrs like font-style=)
+    n_inline = len(re.findall(r"""(?<![\w-])style\s*=\s*["']""", html, re.I))
     if n_inline:
         findings.append(_f(SEV_WARN, "inline-style-stripped",
                            "%d inline style=\"...\" attribute(s) — stripped by this Canvas "
