@@ -1,0 +1,152 @@
+<style>
+/* Healthcare Provider Markets — Canvas-safe stylesheet (light theme).
+   No background fills: structure is expressed with borders instead.
+   Rules: class-based only (this Canvas strips inline styles), no banned
+   properties (bold via strong tags, inline-block + calc layouts, no
+   responsive breakpoints — cells wrap via min-width instead). */
+.hpm-page { color:#1f2937; padding:0; font-family:'Inter','Segoe UI',Arial,sans-serif; line-height:1.6; }
+.hpm-page img { max-width:100%; height:auto; }
+.hpm-page a { color:#5d2a90; }
+.hpm-h2 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:26px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid rgba(113,51,174,0.45); }
+.hpm-h3 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:20px; margin:30px 0 14px; }
+.hpm-lead { font-size:16px; color:#475569; margin:0 0 22px; max-width:900px; }
+.hpm-page p { color:#334155; }
+.hpm-row { margin:0 0 10px; }
+.hpm-cell { display:inline-block; vertical-align:top; box-sizing:border-box; margin:0 12px 14px 0; }
+.hpm-w20 { width:calc(20% - 14px); min-width:150px; }
+.hpm-w25 { width:calc(25% - 14px); min-width:165px; }
+.hpm-w33 { width:calc(33.3% - 14px); min-width:230px; }
+.hpm-w50 { width:calc(50% - 14px); min-width:280px; }
+.hpm-stat { border:2px solid #7133AE; border-radius:12px; padding:18px 12px; text-align:center; }
+.hpm-stat-num { display:block; color:#2a8b87; font-family:'Outfit','Inter',Arial,sans-serif; font-size:28px; margin-bottom:6px; }
+.hpm-stat-label { display:block; font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; }
+.hpm-card { border:1px solid #7133AE; border-left:4px solid #38b8b3; border-radius:12px; padding:22px; }
+.hpm-card h3, .hpm-card h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:17px; margin:0 0 10px; }
+.hpm-card p { color:#334155; font-size:14px; margin:0 0 12px; line-height:1.65; }
+.hpm-card ul { padding-left:20px; margin:0; color:#334155; font-size:14px; }
+.hpm-card li { margin-bottom:8px; line-height:1.6; }
+.hpm-icon { display:inline-block; width:52px; height:52px; line-height:52px; text-align:center; font-size:26px; border:2px solid #7133AE; border-radius:12px; margin-bottom:10px; }
+.hpm-badges { border-top:1px dashed rgba(15,23,42,0.25); margin-top:14px; padding-top:12px; }
+.hpm-badge { display:inline-block; font-size:11px; padding:4px 10px; border-radius:999px; color:#2a8b87; border:1px solid #38b8b3; margin:0 6px 6px 0; }
+.hpm-tile { border:2px solid rgba(113,51,174,0.55); border-radius:14px; padding:20px; text-align:center; }
+.hpm-tile-emoji { display:block; font-size:46px; line-height:1.2; margin:0 0 10px; }
+.hpm-tile h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; margin:0 0 6px; }
+.hpm-tile p { color:#475569; font-size:13px; margin:0; line-height:1.55; }
+.hpm-diagram { border:2px solid rgba(113,51,174,0.5); border-radius:16px; padding:18px; text-align:center; margin:0 0 24px; }
+.hpm-tablewrap { border:2px solid rgba(113,51,174,0.5); border-radius:12px; padding:2px; margin:0 0 24px; overflow-x:auto; }
+.hpm-table { width:100%; border-collapse:collapse; }
+.hpm-table th { padding:12px 16px; text-align:left; color:#5d2a90; font-size:12.5px; text-transform:uppercase; letter-spacing:0.5px; border-bottom:2px solid #7133AE; }
+.hpm-table td { padding:12px 16px; border-bottom:1px solid rgba(15,23,42,0.12); font-size:14px; color:#334155; vertical-align:top; line-height:1.6; }
+.hpm-flow { border:2px solid rgba(113,51,174,0.5); border-radius:14px; padding:20px; margin:0 0 24px; }
+.hpm-flow-title { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; text-align:center; margin:0 0 16px; }
+.hpm-chip { display:inline-block; vertical-align:top; box-sizing:border-box; width:calc(20% - 12px); min-width:150px; margin:0 10px 10px 0; color:#5d2a90; border:2px solid #7133AE; border-radius:10px; padding:12px; font-size:12.5px; line-height:1.45; min-height:66px; }
+.hpm-chip-alt { color:#2a8b87; border:2px solid #38b8b3; }
+.hpm-chip-line { color:#334155; border:2px dashed #7133AE; }
+.hpm-chip-num { display:inline-block; width:22px; height:22px; line-height:20px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:12px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:8px; }
+.hpm-chip-alt .hpm-chip-num { border:2px solid #38b8b3; color:#2a8b87; }
+.hpm-flow-arrow { text-align:center; color:#7133AE; font-size:20px; margin:0 0 10px; }
+.hpm-legend { text-align:center; font-size:12px; color:#475569; margin-top:4px; }
+.hpm-swatch { display:inline-block; width:13px; height:13px; box-sizing:border-box; border-radius:4px; vertical-align:middle; margin:0 6px 2px 16px; }
+.hpm-swatch-purple { border:3px solid #7133AE; }
+.hpm-swatch-teal { border:3px solid #38b8b3; }
+.hpm-swatch-line { border:2px dashed #7133AE; }
+.hpm-steps { list-style:none; padding:0; margin:0 0 24px; }
+.hpm-steps li { border:1px solid rgba(113,51,174,0.45); border-radius:10px; padding:13px 16px; margin:0 0 10px; font-size:14px; color:#334155; line-height:1.6; }
+.hpm-stepnum { display:inline-block; width:26px; height:26px; line-height:23px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:13px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:10px; }
+.hpm-callout { border:1px solid rgba(113,51,174,0.5); border-left:4px solid #7133AE; border-radius:10px; padding:16px 20px; margin:0 0 24px; font-size:14px; color:#334155; line-height:1.7; }
+.hpm-callout strong { color:#5d2a90; }
+.hpm-note { color:#64748b; font-size:12.5px; margin:6px 0 0; }
+</style>
+<div class="hpm-page">
+<h2 class="hpm-h2">🏥 Healthcare Provider System Overview</h2>
+<p class="hpm-lead">The US provider landscape is a hybrid public-private network that delivers care to <strong>330+ million</strong> people through hospitals, physician practices, ambulatory facilities, and long-term care. Together, these entities sit at the center of the largest, most complex healthcare market in the world.</p>
+
+<div class="hpm-row"><div class="hpm-cell hpm-w25 hpm-stat"><strong class="hpm-stat-num">$4.9T</strong><span class="hpm-stat-label">Annual Spend (~17.6% GDP)</span></div><div class="hpm-cell hpm-w25 hpm-stat"><strong class="hpm-stat-num">6,120</strong><span class="hpm-stat-label">Hospitals</span></div><div class="hpm-cell hpm-w25 hpm-stat"><strong class="hpm-stat-num">1.1M</strong><span class="hpm-stat-label">Active Physicians</span></div><div class="hpm-cell hpm-w25 hpm-stat"><strong class="hpm-stat-num">5.2M</strong><span class="hpm-stat-label">Registered Nurses</span></div></div>
+
+<h3 class="hpm-h3">🕸️ Provider Market Stakeholder Model</h3>
+<p>The patient sits at the center of the ecosystem. Every other stakeholder — payers, providers, life sciences, and suppliers — connects through the patient relationship.</p>
+<div class="hpm-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" role="img" aria-label="Provider market stakeholder model">
+  <title>Provider Market Stakeholder Model — payers, providers, pharmaceuticals, medical suppliers, and regulators connect through the patient at the center of care</title>
+  <defs>
+    <marker id="hpmArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7133AE"/>
+    </marker>
+    <linearGradient id="hpmGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7133AE"/>
+      <stop offset="1" stop-color="#5d2a90"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#7133AE" stroke-width="2.5" stroke-dasharray="7 7" fill="none">
+    <line x1="380" y1="124" x2="380" y2="224" marker-end="url(#hpmArr)"/>
+    <line x1="200" y1="282" x2="288" y2="282" marker-end="url(#hpmArr)"/>
+    <line x1="560" y1="282" x2="472" y2="282" marker-end="url(#hpmArr)"/>
+    <line x1="258" y1="434" x2="342" y2="340" marker-end="url(#hpmArr)"/>
+    <line x1="502" y1="434" x2="418" y2="340" marker-end="url(#hpmArr)"/>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <rect x="295" y="24" width="170" height="96" rx="14" fill="#ffffff" stroke="#7133AE" stroke-width="2.5"/>
+    <text x="380" y="58" font-size="26">💲</text>
+    <text x="380" y="82" font-size="17" font-weight="700" fill="#0f172a">Payers</text>
+    <text x="380" y="102" font-size="10.5" fill="#475569">Commercial · CMS · Self-insured</text>
+
+    <rect x="26" y="234" width="170" height="96" rx="14" fill="#ffffff" stroke="#7133AE" stroke-width="2.5"/>
+    <text x="111" y="268" font-size="26">🏥</text>
+    <text x="111" y="292" font-size="17" font-weight="700" fill="#0f172a">Providers</text>
+    <text x="111" y="312" font-size="10.5" fill="#475569">Hospitals · Physicians · APPs</text>
+
+    <rect x="564" y="234" width="170" height="96" rx="14" fill="#ffffff" stroke="#7133AE" stroke-width="2.5"/>
+    <text x="649" y="268" font-size="26">💊</text>
+    <text x="649" y="292" font-size="16" font-weight="700" fill="#0f172a">Pharmaceuticals</text>
+    <text x="649" y="312" font-size="10.5" fill="#475569">Drugs · Biologics · PBMs</text>
+
+    <rect x="150" y="440" width="180" height="96" rx="14" fill="#ffffff" stroke="#7133AE" stroke-width="2.5"/>
+    <text x="240" y="474" font-size="26">🧰</text>
+    <text x="240" y="498" font-size="16" font-weight="700" fill="#0f172a">Medical Suppliers</text>
+    <text x="240" y="518" font-size="10.5" fill="#475569">Devices · DME · Lab</text>
+
+    <rect x="430" y="440" width="180" height="96" rx="14" fill="#ffffff" stroke="#7133AE" stroke-width="2.5"/>
+    <text x="520" y="474" font-size="26">⚖️</text>
+    <text x="520" y="498" font-size="16" font-weight="700" fill="#0f172a">Regulators</text>
+    <text x="520" y="518" font-size="10.5" fill="#475569">FDA · CMS · State DOH</text>
+
+    <rect x="295" y="232" width="170" height="100" rx="14" fill="url(#hpmGrad)" stroke="#5d2a90" stroke-width="2.5"/>
+    <text x="380" y="268" font-size="26">🧍</text>
+    <text x="380" y="294" font-size="18" font-weight="700" fill="#ffffff">Patient</text>
+    <text x="380" y="314" font-size="10.5" fill="#e9defa">Center of Care</text>
+  </g>
+</svg>
+</div>
+
+<div class="hpm-row"><div class="hpm-cell hpm-w33 hpm-card">
+<h3>🏛️ Healthcare System Architecture</h3>
+<p>A hybrid public-private model combining government programs (Medicare, Medicaid, VA, TRICARE), employer-sponsored and individual private insurance, and out-of-pocket payment. The result is broad coverage with significant gaps.</p>
+<ul>
+<li>~32% of spend on hospital care</li>
+<li>~21% on physician &amp; clinical services</li>
+<li>~9% on prescription drugs</li>
+<li>Geographic &amp; demographic disparities persist</li>
+</ul>
+</div><div class="hpm-cell hpm-w33 hpm-card">
+<h3>🤝 Major Stakeholders</h3>
+<p>The ecosystem connects patients, providers, payers, life sciences companies, regulators, and intermediaries — each with distinct incentives.</p>
+<ul>
+<li><strong>Patients</strong> — end users of services</li>
+<li><strong>Providers</strong> — MDs, DOs, NPs, PAs, RNs, allied</li>
+<li><strong>Facilities</strong> — hospitals, ASCs, SNFs</li>
+<li><strong>Payers</strong> — CMS, commercial, employers</li>
+<li><strong>Regulators</strong> — CMS, FDA, state DOH, TJC</li>
+<li><strong>Intermediaries</strong> — EHRs, HIEs, RCM, PBMs</li>
+</ul>
+</div><div class="hpm-cell hpm-w33 hpm-card">
+<h3>⭐ Quality &amp; Outcomes</h3>
+<p>Modern provider performance is judged on safety, clinical effectiveness, experience, and efficiency. These metrics drive reimbursement, accreditation, and consumer choice.</p>
+<ul>
+<li><strong>HCAHPS</strong> impacts Medicare payments</li>
+<li>30-day readmissions penalize hospitals</li>
+<li>Star Ratings shape plan &amp; provider choice</li>
+<li>Value-based care ties payment to outcomes</li>
+<li>Public reporting on Medicare Care Compare</li>
+</ul>
+</div></div>
+</div>

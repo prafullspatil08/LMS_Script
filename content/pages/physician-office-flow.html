@@ -1,0 +1,114 @@
+<style>
+/* Healthcare Provider Markets — Canvas-safe stylesheet (light theme).
+   No background fills: structure is expressed with borders instead.
+   Rules: class-based only (this Canvas strips inline styles), no banned
+   properties (bold via strong tags, inline-block + calc layouts, no
+   responsive breakpoints — cells wrap via min-width instead). */
+.hpm-page { color:#1f2937; padding:0; font-family:'Inter','Segoe UI',Arial,sans-serif; line-height:1.6; }
+.hpm-page img { max-width:100%; height:auto; }
+.hpm-page a { color:#5d2a90; }
+.hpm-h2 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:26px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid rgba(113,51,174,0.45); }
+.hpm-h3 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:20px; margin:30px 0 14px; }
+.hpm-lead { font-size:16px; color:#475569; margin:0 0 22px; max-width:900px; }
+.hpm-page p { color:#334155; }
+.hpm-row { margin:0 0 10px; }
+.hpm-cell { display:inline-block; vertical-align:top; box-sizing:border-box; margin:0 12px 14px 0; }
+.hpm-w20 { width:calc(20% - 14px); min-width:150px; }
+.hpm-w25 { width:calc(25% - 14px); min-width:165px; }
+.hpm-w33 { width:calc(33.3% - 14px); min-width:230px; }
+.hpm-w50 { width:calc(50% - 14px); min-width:280px; }
+.hpm-stat { border:2px solid #7133AE; border-radius:12px; padding:18px 12px; text-align:center; }
+.hpm-stat-num { display:block; color:#2a8b87; font-family:'Outfit','Inter',Arial,sans-serif; font-size:28px; margin-bottom:6px; }
+.hpm-stat-label { display:block; font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; }
+.hpm-card { border:1px solid #7133AE; border-left:4px solid #38b8b3; border-radius:12px; padding:22px; }
+.hpm-card h3, .hpm-card h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:17px; margin:0 0 10px; }
+.hpm-card p { color:#334155; font-size:14px; margin:0 0 12px; line-height:1.65; }
+.hpm-card ul { padding-left:20px; margin:0; color:#334155; font-size:14px; }
+.hpm-card li { margin-bottom:8px; line-height:1.6; }
+.hpm-icon { display:inline-block; width:52px; height:52px; line-height:52px; text-align:center; font-size:26px; border:2px solid #7133AE; border-radius:12px; margin-bottom:10px; }
+.hpm-badges { border-top:1px dashed rgba(15,23,42,0.25); margin-top:14px; padding-top:12px; }
+.hpm-badge { display:inline-block; font-size:11px; padding:4px 10px; border-radius:999px; color:#2a8b87; border:1px solid #38b8b3; margin:0 6px 6px 0; }
+.hpm-tile { border:2px solid rgba(113,51,174,0.55); border-radius:14px; padding:20px; text-align:center; }
+.hpm-tile-emoji { display:block; font-size:46px; line-height:1.2; margin:0 0 10px; }
+.hpm-tile h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; margin:0 0 6px; }
+.hpm-tile p { color:#475569; font-size:13px; margin:0; line-height:1.55; }
+.hpm-diagram { border:2px solid rgba(113,51,174,0.5); border-radius:16px; padding:18px; text-align:center; margin:0 0 24px; }
+.hpm-tablewrap { border:2px solid rgba(113,51,174,0.5); border-radius:12px; padding:2px; margin:0 0 24px; overflow-x:auto; }
+.hpm-table { width:100%; border-collapse:collapse; }
+.hpm-table th { padding:12px 16px; text-align:left; color:#5d2a90; font-size:12.5px; text-transform:uppercase; letter-spacing:0.5px; border-bottom:2px solid #7133AE; }
+.hpm-table td { padding:12px 16px; border-bottom:1px solid rgba(15,23,42,0.12); font-size:14px; color:#334155; vertical-align:top; line-height:1.6; }
+.hpm-flow { border:2px solid rgba(113,51,174,0.5); border-radius:14px; padding:20px; margin:0 0 24px; }
+.hpm-flow-title { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; text-align:center; margin:0 0 16px; }
+.hpm-chip { display:inline-block; vertical-align:top; box-sizing:border-box; width:calc(20% - 12px); min-width:150px; margin:0 10px 10px 0; color:#5d2a90; border:2px solid #7133AE; border-radius:10px; padding:12px; font-size:12.5px; line-height:1.45; min-height:66px; }
+.hpm-chip-alt { color:#2a8b87; border:2px solid #38b8b3; }
+.hpm-chip-line { color:#334155; border:2px dashed #7133AE; }
+.hpm-chip-num { display:inline-block; width:22px; height:22px; line-height:20px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:12px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:8px; }
+.hpm-chip-alt .hpm-chip-num { border:2px solid #38b8b3; color:#2a8b87; }
+.hpm-flow-arrow { text-align:center; color:#7133AE; font-size:20px; margin:0 0 10px; }
+.hpm-legend { text-align:center; font-size:12px; color:#475569; margin-top:4px; }
+.hpm-swatch { display:inline-block; width:13px; height:13px; box-sizing:border-box; border-radius:4px; vertical-align:middle; margin:0 6px 2px 16px; }
+.hpm-swatch-purple { border:3px solid #7133AE; }
+.hpm-swatch-teal { border:3px solid #38b8b3; }
+.hpm-swatch-line { border:2px dashed #7133AE; }
+.hpm-steps { list-style:none; padding:0; margin:0 0 24px; }
+.hpm-steps li { border:1px solid rgba(113,51,174,0.45); border-radius:10px; padding:13px 16px; margin:0 0 10px; font-size:14px; color:#334155; line-height:1.6; }
+.hpm-stepnum { display:inline-block; width:26px; height:26px; line-height:23px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:13px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:10px; }
+.hpm-callout { border:1px solid rgba(113,51,174,0.5); border-left:4px solid #7133AE; border-radius:10px; padding:16px 20px; margin:0 0 24px; font-size:14px; color:#334155; line-height:1.7; }
+.hpm-callout strong { color:#5d2a90; }
+.hpm-note { color:#64748b; font-size:12.5px; margin:6px 0 0; }
+</style>
+<div class="hpm-page">
+<h2 class="hpm-h2">📋 Physician Office Workflow</h2>
+<p class="hpm-lead">A typical office visit is a 10-step orchestrated workflow from scheduling to claim submission. Every step has a clinical, regulatory, and revenue implication.</p>
+
+<div class="hpm-flow">
+<p class="hpm-flow-title"><strong>Physician Office Workflow — Ambulatory Care</strong></p>
+<div><div class="hpm-chip"><span class="hpm-chip-num">1</span>Patient arrives / Scheduling</div><div class="hpm-chip"><span class="hpm-chip-num">2</span>Registration · Front Office</div><div class="hpm-chip"><span class="hpm-chip-num">3</span>Patient meets a Nurse</div><div class="hpm-chip"><span class="hpm-chip-num">4</span>Examination Room · Vitals</div><div class="hpm-chip"><span class="hpm-chip-num">5</span>Consultation with Physician</div></div>
+<p class="hpm-flow-arrow">▼</p>
+<div><div class="hpm-chip hpm-chip-alt"><span class="hpm-chip-num">6</span>Prescription &amp; Pharmacy</div><div class="hpm-chip hpm-chip-alt"><span class="hpm-chip-num">7</span>External Labs &amp; Radiology</div><div class="hpm-chip hpm-chip-alt"><span class="hpm-chip-num">8</span>Back Office · Coding &amp; Billing</div><div class="hpm-chip hpm-chip-alt"><span class="hpm-chip-num">9</span>Claims Submission to Payer</div><div class="hpm-chip hpm-chip-alt"><span class="hpm-chip-num">10</span>Patient Billing &amp; Follow-up</div></div>
+<p class="hpm-legend"><span class="hpm-swatch hpm-swatch-purple"></span>Clinical Area<span class="hpm-swatch hpm-swatch-teal"></span>Back Office &amp; Payer</p>
+</div>
+
+<ol class="hpm-steps">
+<li><span class="hpm-stepnum">1</span><strong>Scheduling</strong> — Patient books via phone, portal, or chat; appointment slotted by visit type &amp; duration.</li>
+<li><span class="hpm-stepnum">2</span><strong>Insurance Verification</strong> — Coverage, copay, deductible, and pre-auth confirmed before visit.</li>
+<li><span class="hpm-stepnum">3</span><strong>Check-in &amp; Registration</strong> — Demographics, insurance cards, consents; kiosks and pre-visit forms increasingly digital.</li>
+<li><span class="hpm-stepnum">4</span><strong>Rooming &amp; Vital Signs</strong> — MA/nurse documents vitals, chief complaint, medication reconciliation.</li>
+<li><span class="hpm-stepnum">5</span><strong>Provider Evaluation</strong> — HPI, ROS, physical exam, assessment &amp; plan documented in EHR.</li>
+<li><span class="hpm-stepnum">6</span><strong>Diagnostic Orders</strong> — Labs, imaging, and procedures ordered with CPOE safety checks.</li>
+<li><span class="hpm-stepnum">7</span><strong>Treatment Planning</strong> — e-Prescriptions, patient education, referrals routed electronically.</li>
+<li><span class="hpm-stepnum">8</span><strong>Checkout</strong> — Follow-up scheduled, copay collected, after-visit summary printed.</li>
+<li><span class="hpm-stepnum">9</span><strong>Coding &amp; Billing</strong> — Coder assigns CPT/ICD-10/HCC; claim submitted via clearinghouse.</li>
+<li><span class="hpm-stepnum">10</span><strong>Results &amp; Follow-up</strong> — Result review, abnormal escalation, patient communicated via portal/phone.</li>
+</ol>
+
+<h3 class="hpm-h3">💵 Billing, Coding &amp; Claims Essentials</h3>
+<div class="hpm-row"><div class="hpm-cell hpm-w33 hpm-card">
+<h3>🏷️ Code Sets</h3>
+<ul>
+<li><strong>CPT</strong> — procedures &amp; services (AMA)</li>
+<li><strong>ICD-10-CM</strong> — diagnoses (~70K codes)</li>
+<li><strong>HCPCS Level II</strong> — supplies, drugs, DME</li>
+<li><strong>HCC</strong> — risk adjustment for VBC contracts</li>
+<li><strong>DRG</strong> — inpatient grouping for payment</li>
+</ul>
+</div><div class="hpm-cell hpm-w33 hpm-card">
+<h3>📤 Claim Lifecycle</h3>
+<ul>
+<li>Charge capture in EHR/PM</li>
+<li>837P / 837I claim formats (X12)</li>
+<li>Clearinghouse scrubbing &amp; submission</li>
+<li>Payer adjudication (15–45 days)</li>
+<li>ERA/EOB posting; patient responsibility billed</li>
+</ul>
+</div><div class="hpm-cell hpm-w33 hpm-card">
+<h3>⚠️ Denial Management</h3>
+<ul>
+<li>Industry denial rate: 5–15% of claims</li>
+<li>Top reasons: eligibility, auth, coding, medical necessity</li>
+<li>Appeals: first-level → external review</li>
+<li>Revenue cycle 60–90 days end-to-end</li>
+<li>AI now scrubbing &amp; predicting denials</li>
+</ul>
+</div></div>
+</div>

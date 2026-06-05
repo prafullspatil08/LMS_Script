@@ -1,0 +1,137 @@
+<style>
+/* Healthcare Provider Markets — Canvas-safe stylesheet (light theme).
+   No background fills: structure is expressed with borders instead.
+   Rules: class-based only (this Canvas strips inline styles), no banned
+   properties (bold via strong tags, inline-block + calc layouts, no
+   responsive breakpoints — cells wrap via min-width instead). */
+.hpm-page { color:#1f2937; padding:0; font-family:'Inter','Segoe UI',Arial,sans-serif; line-height:1.6; }
+.hpm-page img { max-width:100%; height:auto; }
+.hpm-page a { color:#5d2a90; }
+.hpm-h2 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:26px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid rgba(113,51,174,0.45); }
+.hpm-h3 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:20px; margin:30px 0 14px; }
+.hpm-lead { font-size:16px; color:#475569; margin:0 0 22px; max-width:900px; }
+.hpm-page p { color:#334155; }
+.hpm-row { margin:0 0 10px; }
+.hpm-cell { display:inline-block; vertical-align:top; box-sizing:border-box; margin:0 12px 14px 0; }
+.hpm-w20 { width:calc(20% - 14px); min-width:150px; }
+.hpm-w25 { width:calc(25% - 14px); min-width:165px; }
+.hpm-w33 { width:calc(33.3% - 14px); min-width:230px; }
+.hpm-w50 { width:calc(50% - 14px); min-width:280px; }
+.hpm-stat { border:2px solid #7133AE; border-radius:12px; padding:18px 12px; text-align:center; }
+.hpm-stat-num { display:block; color:#2a8b87; font-family:'Outfit','Inter',Arial,sans-serif; font-size:28px; margin-bottom:6px; }
+.hpm-stat-label { display:block; font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; }
+.hpm-card { border:1px solid #7133AE; border-left:4px solid #38b8b3; border-radius:12px; padding:22px; }
+.hpm-card h3, .hpm-card h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:17px; margin:0 0 10px; }
+.hpm-card p { color:#334155; font-size:14px; margin:0 0 12px; line-height:1.65; }
+.hpm-card ul { padding-left:20px; margin:0; color:#334155; font-size:14px; }
+.hpm-card li { margin-bottom:8px; line-height:1.6; }
+.hpm-icon { display:inline-block; width:52px; height:52px; line-height:52px; text-align:center; font-size:26px; border:2px solid #7133AE; border-radius:12px; margin-bottom:10px; }
+.hpm-badges { border-top:1px dashed rgba(15,23,42,0.25); margin-top:14px; padding-top:12px; }
+.hpm-badge { display:inline-block; font-size:11px; padding:4px 10px; border-radius:999px; color:#2a8b87; border:1px solid #38b8b3; margin:0 6px 6px 0; }
+.hpm-tile { border:2px solid rgba(113,51,174,0.55); border-radius:14px; padding:20px; text-align:center; }
+.hpm-tile-emoji { display:block; font-size:46px; line-height:1.2; margin:0 0 10px; }
+.hpm-tile h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; margin:0 0 6px; }
+.hpm-tile p { color:#475569; font-size:13px; margin:0; line-height:1.55; }
+.hpm-diagram { border:2px solid rgba(113,51,174,0.5); border-radius:16px; padding:18px; text-align:center; margin:0 0 24px; }
+.hpm-tablewrap { border:2px solid rgba(113,51,174,0.5); border-radius:12px; padding:2px; margin:0 0 24px; overflow-x:auto; }
+.hpm-table { width:100%; border-collapse:collapse; }
+.hpm-table th { padding:12px 16px; text-align:left; color:#5d2a90; font-size:12.5px; text-transform:uppercase; letter-spacing:0.5px; border-bottom:2px solid #7133AE; }
+.hpm-table td { padding:12px 16px; border-bottom:1px solid rgba(15,23,42,0.12); font-size:14px; color:#334155; vertical-align:top; line-height:1.6; }
+.hpm-flow { border:2px solid rgba(113,51,174,0.5); border-radius:14px; padding:20px; margin:0 0 24px; }
+.hpm-flow-title { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; text-align:center; margin:0 0 16px; }
+.hpm-chip { display:inline-block; vertical-align:top; box-sizing:border-box; width:calc(20% - 12px); min-width:150px; margin:0 10px 10px 0; color:#5d2a90; border:2px solid #7133AE; border-radius:10px; padding:12px; font-size:12.5px; line-height:1.45; min-height:66px; }
+.hpm-chip-alt { color:#2a8b87; border:2px solid #38b8b3; }
+.hpm-chip-line { color:#334155; border:2px dashed #7133AE; }
+.hpm-chip-num { display:inline-block; width:22px; height:22px; line-height:20px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:12px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:8px; }
+.hpm-chip-alt .hpm-chip-num { border:2px solid #38b8b3; color:#2a8b87; }
+.hpm-flow-arrow { text-align:center; color:#7133AE; font-size:20px; margin:0 0 10px; }
+.hpm-legend { text-align:center; font-size:12px; color:#475569; margin-top:4px; }
+.hpm-swatch { display:inline-block; width:13px; height:13px; box-sizing:border-box; border-radius:4px; vertical-align:middle; margin:0 6px 2px 16px; }
+.hpm-swatch-purple { border:3px solid #7133AE; }
+.hpm-swatch-teal { border:3px solid #38b8b3; }
+.hpm-swatch-line { border:2px dashed #7133AE; }
+.hpm-steps { list-style:none; padding:0; margin:0 0 24px; }
+.hpm-steps li { border:1px solid rgba(113,51,174,0.45); border-radius:10px; padding:13px 16px; margin:0 0 10px; font-size:14px; color:#334155; line-height:1.6; }
+.hpm-stepnum { display:inline-block; width:26px; height:26px; line-height:23px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:13px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:10px; }
+.hpm-callout { border:1px solid rgba(113,51,174,0.5); border-left:4px solid #7133AE; border-radius:10px; padding:16px 20px; margin:0 0 24px; font-size:14px; color:#334155; line-height:1.7; }
+.hpm-callout strong { color:#5d2a90; }
+.hpm-note { color:#64748b; font-size:12.5px; margin:6px 0 0; }
+</style>
+<div class="hpm-page">
+<h2 class="hpm-h2">🚪 Patient Classification &amp; Care Settings</h2>
+<p class="hpm-lead">Care setting and patient status drive coverage, documentation, reimbursement, and workflow. Knowing the differences between outpatient, observation, and inpatient is foundational to compliant operations.</p>
+
+<h3 class="hpm-h3">📖 Key Nomenclature</h3>
+<div class="hpm-tablewrap"><table class="hpm-table">
+<thead><tr><th>Term</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td><strong>Providers</strong></td><td>Professionals engaged in the delivery of health services — Physicians, Dentists, Nurses, Podiatrists, Optometrists, Clinical Psychologists. Hospitals and long-term care facilities are also providers.</td></tr>
+<tr><td><strong>Physician</strong></td><td>Medical practitioner / doctor of medicine. "Doctor" is not commonly used as a stand-alone term in US clinical settings.</td></tr>
+<tr><td><strong>Primary Care Physician (PCP)</strong></td><td>Monitors patient health, treats most common problems, and refers to specialists when needed. Manages all aspects of care for a health plan member. Also called family physician.</td></tr>
+<tr><td><strong>Vital Signs</strong></td><td>Body temperature, pulse, blood pressure, respiratory rate, SpO₂ — taken to assess the most basic body functions.</td></tr>
+<tr><td><strong>Outpatient</strong></td><td>Individual who is not hospitalized overnight but visits a hospital, clinic, or facility for diagnosis and treatment.</td></tr>
+<tr><td><strong>Inpatient</strong></td><td>Individual whose condition requires hospitalization and overnight stay.</td></tr>
+<tr><td><strong>Patient Demographics</strong></td><td>Identity attributes captured at registration — Name, Gender, Address, DOB, insurance, MRN.</td></tr>
+<tr><td><strong>Hospice Care</strong></td><td>Supportive care for terminally ill patients in the final phase of illness — focused on comfort and quality of life rather than cure.</td></tr>
+<tr><td><strong>Home Health Care</strong></td><td>Services delivered at home to aged, disabled, sick, or convalescent individuals not needing institutional care.</td></tr>
+<tr><td><strong>Critical Access Hospital</strong></td><td>Small, geographically remote hospital (≤25 beds) providing outpatient and inpatient services to rural communities under a special CMS designation.</td></tr>
+<tr><td><strong>Ancillary Services</strong></td><td>Professional support services such as laboratory tests and radiology exams — classified as diagnostic, therapeutic, or custodial.</td></tr>
+<tr><td><strong>Formulary Drug</strong></td><td>The list of drugs covered under a health insurer's prescription drug plan, with tiers driving copays.</td></tr>
+<tr><td><strong>E-Prescription</strong></td><td>Electronic transmission of prescriptions from EHR to pharmacy with automatic checks for allergies, drug interactions, and formulary compliance.</td></tr>
+</tbody>
+</table></div>
+
+<div class="hpm-row"><div class="hpm-cell hpm-w50 hpm-card">
+<h3>🚶 Outpatient / Ambulatory</h3>
+<p>Care delivered without overnight stay. Accounts for <strong>75–80%</strong> of all encounters and continues to absorb procedures historically done inpatient.</p>
+<ul>
+<li>Office visits: $100–$500</li>
+<li>Visit length: 20–45 minutes</li>
+<li>Includes infusions, scopes, minor surgery</li>
+<li>Lower infection risk, better satisfaction</li>
+<li>Migration drives ASC and HOPD growth</li>
+</ul>
+</div><div class="hpm-cell hpm-w50 hpm-card">
+<h3>🛏️ Inpatient Hospitalization</h3>
+<p>Formal admission for 24+ hours requiring physician order. High cost, intensive workflow, and tight discharge planning.</p>
+<ul>
+<li>Average LOS: 4.5 days</li>
+<li>Cost: $2,800–$3,500+ per day</li>
+<li>Pre-auth required for planned admits</li>
+<li>30-day readmits penalized under HRRP</li>
+<li>Hospitalist + nursing-led care</li>
+</ul>
+</div><div class="hpm-cell hpm-w50 hpm-card">
+<h3>👁️ Observation Status</h3>
+<p>A billing/care category between ED and inpatient — used for 24–48 hour monitoring when admission criteria are unclear. Pays under Medicare Part B (not A).</p>
+<ul>
+<li>Two-midnight rule guides admit vs obs</li>
+<li>Affects SNF post-acute eligibility</li>
+<li>Common for chest pain, syncope</li>
+<li>Dedicated observation units growing</li>
+</ul>
+</div><div class="hpm-cell hpm-w50 hpm-card">
+<h3>🗂️ Demographics &amp; MRN</h3>
+<p>Standardized patient identity captured at every encounter. Critical for safety, billing, HIPAA, and interoperability.</p>
+<ul>
+<li>Name, DOB, gender, address, insurance</li>
+<li>MRN (per facility), NPI (per provider)</li>
+<li>HIPAA-regulated PHI</li>
+<li>HIEs enable cross-system sharing</li>
+<li>Portal access standard under ONC rules</li>
+</ul>
+</div></div>
+
+<h3 class="hpm-h3">🌡️ Vital Signs &amp; Clinical Baselines</h3>
+<div class="hpm-tablewrap"><table class="hpm-table">
+<thead><tr><th>Vital Sign</th><th>Normal Range (Adult)</th><th>Abnormal / Action Threshold</th></tr></thead>
+<tbody>
+<tr><td>Blood Pressure</td><td>&lt;120/80 mmHg</td><td>≥140/90 hypertension; &lt;90/60 hypotension</td></tr>
+<tr><td>Heart Rate</td><td>60–100 bpm</td><td>&lt;60 bradycardia; &gt;100 tachycardia</td></tr>
+<tr><td>Temperature</td><td>97.0–99.0°F (36.1–37.2°C)</td><td>≥100.4°F fever; &lt;95°F hypothermia</td></tr>
+<tr><td>Respiratory Rate</td><td>12–20 breaths/min</td><td>&gt;20 distress; &lt;12 depression</td></tr>
+<tr><td>SpO₂</td><td>≥95% room air</td><td>&lt;92% concerning; &lt;88% critical (COPD differs)</td></tr>
+<tr><td>Pain (0–10 scale)</td><td>0–3 mild</td><td>≥7 severe — escalate management</td></tr>
+</tbody>
+</table></div>
+</div>

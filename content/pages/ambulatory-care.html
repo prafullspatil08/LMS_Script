@@ -1,0 +1,139 @@
+<style>
+/* Healthcare Provider Markets — Canvas-safe stylesheet (light theme).
+   No background fills: structure is expressed with borders instead.
+   Rules: class-based only (this Canvas strips inline styles), no banned
+   properties (bold via strong tags, inline-block + calc layouts, no
+   responsive breakpoints — cells wrap via min-width instead). */
+.hpm-page { color:#1f2937; padding:0; font-family:'Inter','Segoe UI',Arial,sans-serif; line-height:1.6; }
+.hpm-page img { max-width:100%; height:auto; }
+.hpm-page a { color:#5d2a90; }
+.hpm-h2 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:26px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid rgba(113,51,174,0.45); }
+.hpm-h3 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:20px; margin:30px 0 14px; }
+.hpm-lead { font-size:16px; color:#475569; margin:0 0 22px; max-width:900px; }
+.hpm-page p { color:#334155; }
+.hpm-row { margin:0 0 10px; }
+.hpm-cell { display:inline-block; vertical-align:top; box-sizing:border-box; margin:0 12px 14px 0; }
+.hpm-w20 { width:calc(20% - 14px); min-width:150px; }
+.hpm-w25 { width:calc(25% - 14px); min-width:165px; }
+.hpm-w33 { width:calc(33.3% - 14px); min-width:230px; }
+.hpm-w50 { width:calc(50% - 14px); min-width:280px; }
+.hpm-stat { border:2px solid #7133AE; border-radius:12px; padding:18px 12px; text-align:center; }
+.hpm-stat-num { display:block; color:#2a8b87; font-family:'Outfit','Inter',Arial,sans-serif; font-size:28px; margin-bottom:6px; }
+.hpm-stat-label { display:block; font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; }
+.hpm-card { border:1px solid #7133AE; border-left:4px solid #38b8b3; border-radius:12px; padding:22px; }
+.hpm-card h3, .hpm-card h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:17px; margin:0 0 10px; }
+.hpm-card p { color:#334155; font-size:14px; margin:0 0 12px; line-height:1.65; }
+.hpm-card ul { padding-left:20px; margin:0; color:#334155; font-size:14px; }
+.hpm-card li { margin-bottom:8px; line-height:1.6; }
+.hpm-icon { display:inline-block; width:52px; height:52px; line-height:52px; text-align:center; font-size:26px; border:2px solid #7133AE; border-radius:12px; margin-bottom:10px; }
+.hpm-badges { border-top:1px dashed rgba(15,23,42,0.25); margin-top:14px; padding-top:12px; }
+.hpm-badge { display:inline-block; font-size:11px; padding:4px 10px; border-radius:999px; color:#2a8b87; border:1px solid #38b8b3; margin:0 6px 6px 0; }
+.hpm-tile { border:2px solid rgba(113,51,174,0.55); border-radius:14px; padding:20px; text-align:center; }
+.hpm-tile-emoji { display:block; font-size:46px; line-height:1.2; margin:0 0 10px; }
+.hpm-tile h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; margin:0 0 6px; }
+.hpm-tile p { color:#475569; font-size:13px; margin:0; line-height:1.55; }
+.hpm-diagram { border:2px solid rgba(113,51,174,0.5); border-radius:16px; padding:18px; text-align:center; margin:0 0 24px; }
+.hpm-tablewrap { border:2px solid rgba(113,51,174,0.5); border-radius:12px; padding:2px; margin:0 0 24px; overflow-x:auto; }
+.hpm-table { width:100%; border-collapse:collapse; }
+.hpm-table th { padding:12px 16px; text-align:left; color:#5d2a90; font-size:12.5px; text-transform:uppercase; letter-spacing:0.5px; border-bottom:2px solid #7133AE; }
+.hpm-table td { padding:12px 16px; border-bottom:1px solid rgba(15,23,42,0.12); font-size:14px; color:#334155; vertical-align:top; line-height:1.6; }
+.hpm-flow { border:2px solid rgba(113,51,174,0.5); border-radius:14px; padding:20px; margin:0 0 24px; }
+.hpm-flow-title { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; text-align:center; margin:0 0 16px; }
+.hpm-chip { display:inline-block; vertical-align:top; box-sizing:border-box; width:calc(20% - 12px); min-width:150px; margin:0 10px 10px 0; color:#5d2a90; border:2px solid #7133AE; border-radius:10px; padding:12px; font-size:12.5px; line-height:1.45; min-height:66px; }
+.hpm-chip-alt { color:#2a8b87; border:2px solid #38b8b3; }
+.hpm-chip-line { color:#334155; border:2px dashed #7133AE; }
+.hpm-chip-num { display:inline-block; width:22px; height:22px; line-height:20px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:12px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:8px; }
+.hpm-chip-alt .hpm-chip-num { border:2px solid #38b8b3; color:#2a8b87; }
+.hpm-flow-arrow { text-align:center; color:#7133AE; font-size:20px; margin:0 0 10px; }
+.hpm-legend { text-align:center; font-size:12px; color:#475569; margin-top:4px; }
+.hpm-swatch { display:inline-block; width:13px; height:13px; box-sizing:border-box; border-radius:4px; vertical-align:middle; margin:0 6px 2px 16px; }
+.hpm-swatch-purple { border:3px solid #7133AE; }
+.hpm-swatch-teal { border:3px solid #38b8b3; }
+.hpm-swatch-line { border:2px dashed #7133AE; }
+.hpm-steps { list-style:none; padding:0; margin:0 0 24px; }
+.hpm-steps li { border:1px solid rgba(113,51,174,0.45); border-radius:10px; padding:13px 16px; margin:0 0 10px; font-size:14px; color:#334155; line-height:1.6; }
+.hpm-stepnum { display:inline-block; width:26px; height:26px; line-height:23px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:13px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:10px; }
+.hpm-callout { border:1px solid rgba(113,51,174,0.5); border-left:4px solid #7133AE; border-radius:10px; padding:16px 20px; margin:0 0 24px; font-size:14px; color:#334155; line-height:1.7; }
+.hpm-callout strong { color:#5d2a90; }
+.hpm-note { color:#64748b; font-size:12.5px; margin:6px 0 0; }
+</style>
+<div class="hpm-page">
+<h2 class="hpm-h2">🚶 Ambulatory &amp; Outpatient Care Models</h2>
+<p class="hpm-lead">Ambulatory care is the foundation of provider markets — where most patient encounters happen. The setting mix is shifting from hospital outpatient departments toward independent ASCs, retail clinics, and virtual care.</p>
+
+<div class="hpm-row"><div class="hpm-cell hpm-w33 hpm-tile">
+<span class="hpm-tile-emoji">🏥</span>
+<h4>Primary Care Clinics</h4>
+<p>General health, prevention, and chronic disease management — diabetes, hypertension, well visits.</p>
+</div><div class="hpm-cell hpm-w33 hpm-tile">
+<span class="hpm-tile-emoji">🏪</span>
+<h4>Retail Clinics</h4>
+<p>In-store NP/PA-staffed clinics for minor illnesses, immunizations, and screenings — walk-in, low cost.</p>
+</div><div class="hpm-cell hpm-w33 hpm-tile">
+<span class="hpm-tile-emoji">🚑</span>
+<h4>Urgent &amp; Specialty Care</h4>
+<p>Extended-hours urgent care and specialist clinics (cardiology, neuro, derm, ortho) beyond PCP scope.</p>
+</div></div>
+
+<div class="hpm-row"><div class="hpm-cell hpm-w50 hpm-card">
+<h3>🏠 Primary Care Clinics</h3>
+<p>Solo practices, group practices, FQHCs, and large clinic networks. The medical home that anchors longitudinal patient relationships.</p>
+<ul>
+<li>Panel size: 2,000–2,500 patients per PCP</li>
+<li>Same-day wait: 24–60 days in many markets</li>
+<li>EHR adoption: ~96%</li>
+<li>Value-based care now &gt;40% of revenue</li>
+<li>FQHCs serve 31M+ low-income patients</li>
+</ul>
+</div><div class="hpm-cell hpm-w50 hpm-card">
+<h3>🛒 Retail &amp; Walk-in Clinics</h3>
+<p>Convenient care embedded in pharmacies and stores (CVS MinuteClinic, Walgreens, Walmart Health). NP/PA-staffed, no-appointment model.</p>
+<ul>
+<li>~2,800+ retail clinics nationwide</li>
+<li>Visits: 15–20 minutes; $60–$150</li>
+<li>Wait: 10–30 minutes typical</li>
+<li>Strong on acute minor, prevention, screenings</li>
+<li>Mixed: CVS/Walmart closures reshaping 2024+</li>
+</ul>
+</div><div class="hpm-cell hpm-w50 hpm-card">
+<h3>🚑 Urgent Care Centers</h3>
+<p>Extended-hours acute care for non-emergencies — fractures, lacerations, infections, minor procedures. Bridges PCP and ED.</p>
+<ul>
+<li>11,150+ centers in US; growing 7%/yr</li>
+<li>Hours: 8a–10p daily, weekends</li>
+<li>Visit: 30–60 min; cost $150–$300</li>
+<li>X-ray, sutures, splinting on-site</li>
+<li>Cannot manage stroke, MI, severe trauma</li>
+</ul>
+</div><div class="hpm-cell hpm-w50 hpm-card">
+<h3>🩺 Specialty Clinics</h3>
+<p>Cardiology, oncology, ortho, neuro, rheum, GI, women's health, behavioral health. Referral-driven and procedure-heavy.</p>
+<ul>
+<li>Visits: 30–60 minutes</li>
+<li>Specialist visit: $200–$500+</li>
+<li>Diagnostic workups + interventions</li>
+<li>Multidisciplinary tumor boards / clinics</li>
+<li>Telehealth specialty visits up 38× vs 2019</li>
+</ul>
+</div><div class="hpm-cell hpm-w50 hpm-card">
+<h3>🔪 Ambulatory Surgery Centers (ASCs)</h3>
+<p>Single-day surgical facilities — cataracts, scopes, orthopedics, pain. ~40–50% cheaper than HOPD with comparable outcomes.</p>
+<ul>
+<li>~6,200 Medicare-certified ASCs</li>
+<li>Top procedures: cataract, colonoscopy, knee scope</li>
+<li>Most are physician-owned or JV with health system</li>
+<li>Total joints now migrating to ASCs</li>
+<li>Recovery 1–3 hrs; same-day home</li>
+</ul>
+</div><div class="hpm-cell hpm-w50 hpm-card">
+<h3>💻 Telehealth &amp; Virtual Care</h3>
+<p>Synchronous video, async messaging, and RPM — now a permanent layer of ambulatory care, especially in behavioral health and chronic management.</p>
+<ul>
+<li>~25% of behavioral health is virtual</li>
+<li>RPM growing 25%+ YoY</li>
+<li>Medicare extended PHE flexibilities through 2025</li>
+<li>Hybrid care models becoming the norm</li>
+<li>Drives provider scalability &amp; access</li>
+</ul>
+</div></div>
+</div>

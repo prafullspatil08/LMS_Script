@@ -1,0 +1,152 @@
+<style>
+/* Healthcare Provider Markets — Canvas-safe stylesheet (light theme).
+   No background fills: structure is expressed with borders instead.
+   Rules: class-based only (this Canvas strips inline styles), no banned
+   properties (bold via strong tags, inline-block + calc layouts, no
+   responsive breakpoints — cells wrap via min-width instead). */
+.hpm-page { color:#1f2937; padding:0; font-family:'Inter','Segoe UI',Arial,sans-serif; line-height:1.6; }
+.hpm-page img { max-width:100%; height:auto; }
+.hpm-page a { color:#5d2a90; }
+.hpm-h2 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:26px; margin:0 0 18px; padding-bottom:14px; border-bottom:2px solid rgba(113,51,174,0.45); }
+.hpm-h3 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:20px; margin:30px 0 14px; }
+.hpm-lead { font-size:16px; color:#475569; margin:0 0 22px; max-width:900px; }
+.hpm-page p { color:#334155; }
+.hpm-row { margin:0 0 10px; }
+.hpm-cell { display:inline-block; vertical-align:top; box-sizing:border-box; margin:0 12px 14px 0; }
+.hpm-w20 { width:calc(20% - 14px); min-width:150px; }
+.hpm-w25 { width:calc(25% - 14px); min-width:165px; }
+.hpm-w33 { width:calc(33.3% - 14px); min-width:230px; }
+.hpm-w50 { width:calc(50% - 14px); min-width:280px; }
+.hpm-stat { border:2px solid #7133AE; border-radius:12px; padding:18px 12px; text-align:center; }
+.hpm-stat-num { display:block; color:#2a8b87; font-family:'Outfit','Inter',Arial,sans-serif; font-size:28px; margin-bottom:6px; }
+.hpm-stat-label { display:block; font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; }
+.hpm-card { border:1px solid #7133AE; border-left:4px solid #38b8b3; border-radius:12px; padding:22px; }
+.hpm-card h3, .hpm-card h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:17px; margin:0 0 10px; }
+.hpm-card p { color:#334155; font-size:14px; margin:0 0 12px; line-height:1.65; }
+.hpm-card ul { padding-left:20px; margin:0; color:#334155; font-size:14px; }
+.hpm-card li { margin-bottom:8px; line-height:1.6; }
+.hpm-icon { display:inline-block; width:52px; height:52px; line-height:52px; text-align:center; font-size:26px; border:2px solid #7133AE; border-radius:12px; margin-bottom:10px; }
+.hpm-badges { border-top:1px dashed rgba(15,23,42,0.25); margin-top:14px; padding-top:12px; }
+.hpm-badge { display:inline-block; font-size:11px; padding:4px 10px; border-radius:999px; color:#2a8b87; border:1px solid #38b8b3; margin:0 6px 6px 0; }
+.hpm-tile { border:2px solid rgba(113,51,174,0.55); border-radius:14px; padding:20px; text-align:center; }
+.hpm-tile-emoji { display:block; font-size:46px; line-height:1.2; margin:0 0 10px; }
+.hpm-tile h4 { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; margin:0 0 6px; }
+.hpm-tile p { color:#475569; font-size:13px; margin:0; line-height:1.55; }
+.hpm-diagram { border:2px solid rgba(113,51,174,0.5); border-radius:16px; padding:18px; text-align:center; margin:0 0 24px; }
+.hpm-tablewrap { border:2px solid rgba(113,51,174,0.5); border-radius:12px; padding:2px; margin:0 0 24px; overflow-x:auto; }
+.hpm-table { width:100%; border-collapse:collapse; }
+.hpm-table th { padding:12px 16px; text-align:left; color:#5d2a90; font-size:12.5px; text-transform:uppercase; letter-spacing:0.5px; border-bottom:2px solid #7133AE; }
+.hpm-table td { padding:12px 16px; border-bottom:1px solid rgba(15,23,42,0.12); font-size:14px; color:#334155; vertical-align:top; line-height:1.6; }
+.hpm-flow { border:2px solid rgba(113,51,174,0.5); border-radius:14px; padding:20px; margin:0 0 24px; }
+.hpm-flow-title { color:#0f172a; font-family:'Outfit','Inter',Arial,sans-serif; font-size:16px; text-align:center; margin:0 0 16px; }
+.hpm-chip { display:inline-block; vertical-align:top; box-sizing:border-box; width:calc(20% - 12px); min-width:150px; margin:0 10px 10px 0; color:#5d2a90; border:2px solid #7133AE; border-radius:10px; padding:12px; font-size:12.5px; line-height:1.45; min-height:66px; }
+.hpm-chip-alt { color:#2a8b87; border:2px solid #38b8b3; }
+.hpm-chip-line { color:#334155; border:2px dashed #7133AE; }
+.hpm-chip-num { display:inline-block; width:22px; height:22px; line-height:20px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:12px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:8px; }
+.hpm-chip-alt .hpm-chip-num { border:2px solid #38b8b3; color:#2a8b87; }
+.hpm-flow-arrow { text-align:center; color:#7133AE; font-size:20px; margin:0 0 10px; }
+.hpm-legend { text-align:center; font-size:12px; color:#475569; margin-top:4px; }
+.hpm-swatch { display:inline-block; width:13px; height:13px; box-sizing:border-box; border-radius:4px; vertical-align:middle; margin:0 6px 2px 16px; }
+.hpm-swatch-purple { border:3px solid #7133AE; }
+.hpm-swatch-teal { border:3px solid #38b8b3; }
+.hpm-swatch-line { border:2px dashed #7133AE; }
+.hpm-steps { list-style:none; padding:0; margin:0 0 24px; }
+.hpm-steps li { border:1px solid rgba(113,51,174,0.45); border-radius:10px; padding:13px 16px; margin:0 0 10px; font-size:14px; color:#334155; line-height:1.6; }
+.hpm-stepnum { display:inline-block; width:26px; height:26px; line-height:23px; box-sizing:border-box; border:2px solid #7133AE; border-radius:50%; color:#5d2a90; text-align:center; font-size:13px; font-family:'Outfit','Inter',Arial,sans-serif; margin-right:10px; }
+.hpm-callout { border:1px solid rgba(113,51,174,0.5); border-left:4px solid #7133AE; border-radius:10px; padding:16px 20px; margin:0 0 24px; font-size:14px; color:#334155; line-height:1.7; }
+.hpm-callout strong { color:#5d2a90; }
+.hpm-note { color:#64748b; font-size:12.5px; margin:6px 0 0; }
+</style>
+<div class="hpm-page">
+<h2 class="hpm-h2">⚙️ Specialty Hospital Services</h2>
+<p class="hpm-lead">Hospitals run dozens of clinical service lines, each with distinct staffing models, technology, and reimbursement. The most resource-intensive — ICU, OR, NICU, and L&amp;D — drive a large share of cost and outcomes.</p>
+
+<h3 class="hpm-h3">🧬 Ancillary Services Categories</h3>
+<div class="hpm-row"><div class="hpm-cell hpm-w33 hpm-card">
+<h3>🔬 Diagnostic</h3>
+<p>Provided in-office or supporting physician services at a hospital, ASC, or freestanding diagnostic facility.</p>
+<ul>
+<li>Audiology</li>
+<li>Radiology (X-ray, CT, MRI, ultrasound)</li>
+<li>Pulmonary function testing</li>
+<li>Clinical laboratory</li>
+<li>EKG / cardiac diagnostics</li>
+</ul>
+</div><div class="hpm-cell hpm-w33 hpm-card">
+<h3>💪 Therapeutic</h3>
+<p>Restorative and corrective services in free-standing medical facilities or hospital-based clinics.</p>
+<ul>
+<li>Physical therapy</li>
+<li>Occupational therapy</li>
+<li>Speech therapy</li>
+<li>Radiation therapy</li>
+<li>Nutrition &amp; weight management</li>
+</ul>
+</div><div class="hpm-cell hpm-w33 hpm-card">
+<h3>🛌 Custodial</h3>
+<p>Ongoing assistance with activities of daily living — bridging into post-acute and long-term settings.</p>
+<ul>
+<li>Hospice care</li>
+<li>Home health</li>
+<li>Nursing home / SNF care</li>
+<li>Assisted living support</li>
+<li>Personal care aides</li>
+</ul>
+</div></div>
+
+<div class="hpm-row"><div class="hpm-cell hpm-w33 hpm-card">
+<h3>🫀 Intensive Care Units (ICU)</h3>
+<p>1:1 to 1:2 nurse ratios, continuous monitoring, ventilators, ECMO, CRRT. The most expensive bed in the hospital.</p>
+<ul>
+<li>Daily cost: $3,000–$10,000+</li>
+<li>Sub-types: MICU, SICU, CTICU, NICU, PICU, Neuro</li>
+<li>Intensivist-led &amp; tele-ICU coverage</li>
+<li>Sepsis mortality: 20–40%</li>
+</ul>
+</div><div class="hpm-cell hpm-w33 hpm-card">
+<h3>🔪 Operating Rooms &amp; Perioperative</h3>
+<p>Highly orchestrated environments — surgeons, anesthesia, scrubs, circulators. Major margin contributor for hospitals.</p>
+<ul>
+<li>Surgical specialties: General, CT, Neuro, Ortho, Vascular, Plastics</li>
+<li>Anesthesia: general, regional, MAC, local</li>
+<li>PACU: post-op recovery 30 min–2 hr</li>
+<li>SSI prevention bundles standardized</li>
+</ul>
+</div><div class="hpm-cell hpm-w33 hpm-card">
+<h3>👶 NICU</h3>
+<p>Levels I–IV based on capability. Level IV care manages &lt;28-week neonates with surgical needs. Outcomes have improved dramatically — 22-week gestations now occasionally survive.</p>
+<ul>
+<li>Common dx: prematurity, sepsis, jaundice</li>
+<li>Equipment: vents, CPAP, phototherapy</li>
+<li>Family-centered &amp; kangaroo care standard</li>
+<li>LOS: weeks to months</li>
+</ul>
+</div><div class="hpm-cell hpm-w33 hpm-card">
+<h3>🤱 Obstetrics &amp; Maternity</h3>
+<p>~3.6M US births/year. Vaginal vs C-section: ~32% cesarean rate. US maternal mortality remains highest among developed nations — a quality crisis driving major policy attention.</p>
+<ul>
+<li>Prenatal → L&amp;D → postpartum continuum</li>
+<li>Risks: preeclampsia, GDM, hemorrhage</li>
+<li>Newborn screening: PKU, hearing, CCHD</li>
+<li>Doula &amp; midwifery models expanding</li>
+</ul>
+</div><div class="hpm-cell hpm-w33 hpm-card">
+<h3>🩻 Imaging &amp; Radiology</h3>
+<p>X-ray, US, CT, MRI, nuclear, PET, interventional. Radiologists increasingly read off-site (teleradiology) with AI triage support.</p>
+<ul>
+<li>X-ray $50–$200; CT $500–$1,500; MRI $1,000–$3,000</li>
+<li>Stat &lt;1 hr to routine 24 hr TAT</li>
+<li>IR procedures: biopsies, drains, embolization</li>
+<li>AI triage for stroke, PE, ICH</li>
+</ul>
+</div><div class="hpm-cell hpm-w33 hpm-card">
+<h3>🧪 Clinical Laboratory</h3>
+<p>Chemistry, hematology, microbiology, blood bank, molecular. Automation lines process thousands of samples/hour.</p>
+<ul>
+<li>Point-of-care: glucose, troponin, INR, COVID</li>
+<li>Stat vs routine TAT critical to throughput</li>
+<li>Molecular dx growing — PCR, NGS, ctDNA</li>
+<li>CLIA &amp; CAP regulate quality</li>
+</ul>
+</div></div>
+</div>

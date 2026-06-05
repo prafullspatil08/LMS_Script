@@ -1,0 +1,21 @@
+{
+  "defaults": { "published": true },
+
+  "modules": [
+    {
+      "name": "Content",
+      "items": [
+        { "title": "System Overview",             "html_file": "content/pages/system-overview.html" },
+        { "title": "Healthcare Professionals",    "html_file": "content/pages/healthcare-professionals.html" },
+        { "title": "Patient & Care Settings",     "html_file": "content/pages/patient-care-settings.html" },
+        { "title": "Ambulatory Care",             "html_file": "content/pages/ambulatory-care.html" },
+        { "title": "Physician Office Flow",       "html_file": "content/pages/physician-office-flow.html" },
+        { "title": "Acute Care & Hospitals",      "html_file": "content/pages/acute-care-hospitals.html" },
+        { "title": "Specialty Hospital Services", "html_file": "content/pages/specialty-hospital-services.html" },
+        { "title": "Long-Term Care",              "html_file": "content/pages/long-term-care.html" },
+        { "title": "Chronic Disease Mgmt",        "html_file": "content/pages/chronic-disease-mgmt.html" },
+        { "title": "Workflows & Processes",       "html_file": "content/pages/workflows-processes.html" }
+      ]
+    }
+  ]
+}
