@@ -5,25 +5,25 @@
 > Metadata (course names, quiz IDs, publish state) is taken from the deploy report files written during this session.
 
 **Conventions**
-- **Module:** Per the standing instruction "only push quiz" (no module attachment), every quiz was created at the **course level**. Module Name = `None (course-level)`, Module ID = `Not Available`.
+- **Module:** Quizzes are attached to modules at the bottom position where specified.
 - **Quiz Status:** All quizzes were **Uploaded** (created in Canvas and verified — questions in order, correct answers set). Each question was uploaded with its quiz, so every question is marked **Uploaded**.
 - **Publish state** is noted per quiz (Published / Unpublished–for–review).
 - Each table includes an **Explanation** column to satisfy full-content capture.
 
 ---
 
-## Course: FHIR Master Course
+## Course: HL7 & FHIR Basics
 
-### Course ID: 123
+### Course ID: 130
 
-#### Module: None (course-level) — Module ID: Not Available
+#### Module: What's inside — Module ID: 812
 
 ##### Quiz: Quiz 1
 
-- **Course Name:** FHIR Master Course | **Course ID:** 123
-- **Module Name:** None (course-level) | **Module ID:** Not Available
-- **Quiz Name:** Quiz 1 | **Quiz ID:** 286
-- **Quiz Status:** Uploaded — Unpublished (left for review)
+- **Course Name:** HL7 & FHIR Basics | **Course ID:** 130
+- **Module Name:** What's inside | **Module ID:** 812
+- **Quiz Name:** Quiz 1 | **Quiz ID:** 293
+- **Quiz Status:** Uploaded — Published
 - **Total Questions Generated:** 14
 - **Topic / Description:** Medium-difficulty assessment on HL7 FHIR basics — the need for data exchange standards, interoperability levels, the evolution from HL7 V2/V3 to FHIR, FHIR resources and anatomy, data types, encodings, releases, and the REST API model.
 
@@ -59,12 +59,18 @@ self-contained (no module/page/section references).
 
 ---
 
+## Course: FHIR Fundamentals
+
+### Course ID: 117
+
+#### Module: Real-World Stories — Module ID: 746
+
 ##### Quiz: Quiz 2
 
-- **Course Name:** FHIR Master Course | **Course ID:** 123
-- **Module Name:** None (course-level) | **Module ID:** Not Available
-- **Quiz Name:** Quiz 2 | **Quiz ID:** 287
-- **Quiz Status:** Uploaded — Unpublished (left for review)
+- **Course Name:** FHIR Fundamentals | **Course ID:** 117
+- **Module Name:** Real-World Stories | **Module ID:** 746
+- **Quiz Name:** Quiz 2 | **Quiz ID:** 294
+- **Quiz Status:** Uploaded — Published
 - **Total Questions Generated:** 14
 - **Topic / Description:** Medium-difficulty assessment on FHIR data types and terminology — primitive/complex/special types, identifiers, CodeableConcepts, code systems, value sets, references, cardinality, profiles, and core resources.
 
@@ -94,12 +100,18 @@ self-contained (no module/page/section references).
 
 ---
 
+## Course: FHIR R4 Learning Platform
+
+### Course ID: 121
+
+#### Module: What's inside — Module ID: 781
+
 ##### Quiz: Quiz 3
 
-- **Course Name:** FHIR Master Course | **Course ID:** 123
-- **Module Name:** None (course-level) | **Module ID:** Not Available
-- **Quiz Name:** Quiz 3 | **Quiz ID:** 288
-- **Quiz Status:** Uploaded — Unpublished (left for review)
+- **Course Name:** FHIR R4 Learning Platform | **Course ID:** 121
+- **Module Name:** What's inside | **Module ID:** 781
+- **Quiz Name:** Quiz 3 | **Quiz ID:** 295
+- **Quiz Status:** Uploaded — Published
 - **Total Questions Generated:** 14
 - **Topic / Description:** Medium-difficulty assessment on FHIR R4 clinical resources and how they connect — Appointment, Encounter, ServiceRequest, Observation, Condition, AllergyIntolerance, Medication, Procedure, DiagnosticReport, Immunization, status lifecycles, and references.
 
@@ -129,12 +141,18 @@ self-contained (no module/page/section references).
 
 ---
 
+## Course: FHIR Search
+
+### Course ID: 119
+
+#### Module: What's inside — Module ID: 802
+
 ##### Quiz: Quiz 4
 
-- **Course Name:** FHIR Master Course | **Course ID:** 123
-- **Module Name:** None (course-level) | **Module ID:** Not Available
-- **Quiz Name:** Quiz 4 | **Quiz ID:** 289
-- **Quiz Status:** Uploaded — Unpublished (left for review)
+- **Course Name:** FHIR Search | **Course ID:** 119
+- **Module Name:** What's inside | **Module ID:** 802
+- **Quiz Name:** Quiz 4 | **Quiz ID:** 296
+- **Quiz Status:** Uploaded — Published
 - **Total Questions Generated:** 14
 - **Topic / Description:** Medium-difficulty assessment on FHIR Search and Bundles — search responses, parameter types, modifiers, prefixes, escaping, pagination, sorting, chaining, including linked resources, the _filter parameter, and error handling.
 
@@ -164,12 +182,18 @@ self-contained (no module/page/section references).
 
 ---
 
+## Course: SMART on FHIR
+
+### Course ID: 124
+
+#### Module: Development — Module ID: 806
+
 ##### Quiz: Quiz 5
 
-- **Course Name:** FHIR Master Course | **Course ID:** 123
-- **Module Name:** None (course-level) | **Module ID:** Not Available
-- **Quiz Name:** Quiz 5 | **Quiz ID:** 290
-- **Quiz Status:** Uploaded — Unpublished (left for review)
+- **Course Name:** SMART on FHIR | **Course ID:** 124
+- **Module Name:** Development | **Module ID:** 806
+- **Quiz Name:** Quiz 5 | **Quiz ID:** 297
+- **Quiz Status:** Uploaded — Published
 - **Total Questions Generated:** 14
 - **Topic / Description:** Medium-difficulty assessment on SMART on FHIR — the security layer over FHIR, OAuth 2.0 and OpenID Connect, JWTs, discovery, client types, launch patterns (standalone, embed, backend), scopes, and FHIR batch vs transaction.
 
@@ -391,18 +415,149 @@ followed by: "publish quiz 3"
 
 ---
 
+## Course: HIPAA Compliance Training
+
+### Course ID: 118
+
+#### Module: What's inside — Module ID: 714
+
+##### Quiz: Quiz 1 (Copied from Course 127)
+
+- **Course Name:** HIPAA Compliance Training | **Course ID:** 118
+- **Module Name:** What's inside | **Module ID:** 714
+- **Quiz Name:** Quiz 1 | **Quiz ID:** 298
+- **Quiz Status:** Copied & Published
+- **Total Questions:** 14
+- **Source:** Copied from Course 127 Quiz ID 284 (2026-06-24)
+- **Topic / Description:** Medium-difficulty assessment on HIPAA compliance — PHI, covered entities and business associates, the core HIPAA rules and safeguards, the Minimum Necessary rule, breach notification, penalty tiers, HITECH, and the ONC Cures Act.
+
+> **Note:** Questions are identical to Course 127 Quiz 1 (id 284). See that section for full question content.
+
+---
+
+## Course: HIPAA Implementation Playbook
+
+### Course ID: 129
+
+#### Module: What's inside — Module ID: 811
+
+##### Quiz: Quiz 2 (Copied from Course 127)
+
+- **Course Name:** HIPAA Implementation Playbook | **Course ID:** 129
+- **Module Name:** What's inside | **Module ID:** 811
+- **Quiz Name:** Quiz 2 | **Quiz ID:** 299
+- **Quiz Status:** Copied & Published
+- **Total Questions:** 14
+- **Source:** Copied from Course 127 Quiz ID 285 (2026-06-24)
+- **Topic / Description:** Medium-difficulty assessment on practical HIPAA implementation for software teams — encryption, access control and data minimization, audit trails, Business Associate Agreements (including AI services), disaster recovery, secure development, incident response, and breach trends.
+
+> **Note:** Questions are identical to Course 127 Quiz 2 (id 285). See that section for full question content.
+
+---
+
+## Course: US Healthcare Market Overview
+
+### Course ID: 120
+
+#### Module: What's inside — Module ID: 768
+
+##### Quiz: Quiz 1 (Copied from Course 128)
+
+- **Course Name:** US Healthcare Market Overview | **Course ID:** 120
+- **Module Name:** What's inside | **Module ID:** 768
+- **Quiz Name:** Quiz 1 | **Quiz ID:** 300
+- **Quiz Status:** Copied & Published
+- **Total Questions:** 14
+- **Source:** Copied from Course 128 Quiz ID 281 (2026-06-24)
+- **Topic / Description:** Medium-difficulty assessment covering the US healthcare ecosystem, costs, payers, programs, and regulatory bodies.
+
+> **Note:** Questions are identical to Course 128 "US Healthcare Market Overview" quiz (id 281). See that section for full question content.
+
+---
+
+## Course: Healthcare Provider Markets
+
+### Course ID: 125
+
+#### Module: What's inside — Module ID: 807
+
+##### Quiz: Quiz 2 (Copied from Course 128)
+
+- **Course Name:** Healthcare Provider Markets | **Course ID:** 125
+- **Module Name:** What's inside | **Module ID:** 807
+- **Quiz Name:** Quiz 2 | **Quiz ID:** 301
+- **Quiz Status:** Copied & Published
+- **Total Questions:** 14
+- **Source:** Copied from Course 128 Quiz ID 282 (2026-06-24)
+- **Topic / Description:** Medium-difficulty assessment on US Healthcare Provider Markets — provider segments, care settings, hospital and ED operations, billing/coding, long-term & post-acute care, chronic disease management, and clinical/revenue workflows.
+
+> **Note:** Questions are identical to Course 128 Quiz 2 (id 282). See that section for full question content.
+
+---
+
+## Course: Healthcare Payer Market & Workflows
+
+### Course ID: 126
+
+#### Module: What's inside — Module ID: 809
+
+##### Quiz: Quiz 3 (Copied from Course 128)
+
+- **Course Name:** Healthcare Payer Market & Workflows | **Course ID:** 126
+- **Module Name:** What's inside | **Module ID:** 809
+- **Quiz Name:** Quiz 3 | **Quiz ID:** 302
+- **Quiz Status:** Copied & Published
+- **Total Questions:** 14
+- **Source:** Copied from Course 128 Quiz ID 283 (2026-06-24)
+- **Topic / Description:** Medium-difficulty assessment on the US healthcare payer market and workflows — payer nomenclature, cost-sharing, payment models, health plan types, Medicare/Medicaid, consumer-driven accounts, and claims/EDI processing.
+
+> **Note:** Questions are identical to Course 128 Quiz 3 (id 283). See that section for full question content.
+
+---
+
 # Final Summary
 
-| Course ID | Course Name | Module Count | Quiz Count | Total Questions |
-| --------- | ----------- | ------------ | ---------- | --------------- |
-| 123 | FHIR Master Course | 0 (none attached) | 5 | 70 |
-| 127 | HIPAA Master Course | 0 (none attached) | 2 | 28 |
-| 128 | US Healthcare Non-technical | 0 (none attached) | 3 | 42 |
-| **Total** | — | **0** | **10** | **140** |
+| Course ID | Course Name | Module | Quiz Count | Total Questions |
+| --------- | ----------- | ------ | ---------- | --------------- |
+| 130 | HL7 & FHIR Basics | What's inside (812) | 1 | 14 |
+| 117 | FHIR Fundamentals | Real-World Stories (746) | 1 | 14 |
+| 121 | FHIR R4 Learning Platform | What's inside (781) | 1 | 14 |
+| 119 | FHIR Search | What's inside (802) | 1 | 14 |
+| 124 | SMART on FHIR | Development (806) | 1 | 14 |
+| 118 | HIPAA Compliance Training | What's inside (714) | 1 | 14 |
+| 129 | HIPAA Implementation Playbook | What's inside (811) | 1 | 14 |
+| 120 | US Healthcare Market Overview | What's inside (768) | 1 | 14 |
+| 125 | Healthcare Provider Markets | What's inside (807) | 1 | 14 |
+| 126 | Healthcare Payer Market & Workflows | What's inside (809) | 1 | 14 |
+| 127 | HIPAA Master Course (source) | None (course-level) | 2 | 28 |
+| 128 | US Healthcare Non-technical (source) | None (course-level) | 3 | 42 |
+| **Total** | — | — | **15** | **210** |
 
 **Audit notes**
-- **Module Count = 0** for every course: no quiz was attached to a Canvas module (standing user instruction "only push quiz"). Each quiz was created at the course level. Module IDs are therefore `Not Available`.
-- **All 140 questions are marked Uploaded** — each was created in Canvas as part of its quiz and verified (count, order, correct answers). None were "Generated Only."
-- **Publish state:** `US Healthcare Market Overview` (id 281) = Published; `Quiz 3` on course 128 (id 283) = Published per the "publish quiz 3" instruction; all other quizzes = Unpublished (left for review).
-- **Quiz IDs:** 123 → 286 (Q1), 287 (Q2), 288 (Q3), 289 (Q4), 290 (Q5); 127 → 284 (Q1), 285 (Q2); 128 → 281 (US Healthcare Market Overview), 282 (Q2), 283 (Q3).
-- **Source of content:** Question content reproduced exactly from the generated quiz JSON files under `content/<course>/quizzes/`; course names, quiz IDs, and publish state taken from `deploy/report-<course>-quiz*.json`. No questions were created or modified for this audit.
+- **Quiz redistribution (2026-06-24):** The 5 FHIR-related quizzes originally deployed to Course 123 were redistributed to individual courses (130, 117, 121, 119, 124) with each quiz now attached to the bottom of its course's designated module and published.
+- **HIPAA quiz copy (2026-06-24):** HIPAA quizzes from Course 127 were copied to dedicated courses:
+  - Quiz 1 (id 284) → Course 118 "HIPAA Compliance Training" as Quiz 1 (id 298), attached to module "What's inside" (714)
+  - Quiz 2 (id 285) → Course 129 "HIPAA Implementation Playbook" as Quiz 2 (id 299), attached to module "What's inside" (811)
+- **US Healthcare quiz copy (2026-06-24):** US Healthcare quizzes from Course 128 were copied to dedicated courses and attached to modules:
+  - Quiz 1 (id 281) → Course 120 "US Healthcare Market Overview" as Quiz 1 (id 300), attached to module "What's inside" (768) @13
+  - Quiz 2 (id 282) → Course 125 "Healthcare Provider Markets" as Quiz 2 (id 301), attached to module "What's inside" (807) @11
+  - Quiz 3 (id 283) → Course 126 "Healthcare Payer Market & Workflows" as Quiz 3 (id 302), attached to module "What's inside" (809) @14
+- **Module attachment:** All copied quizzes (FHIR, HIPAA, US Healthcare) are attached to modules in their respective courses. Only source quizzes in Courses 127 and 128 remain at course level.
+- **All 210 questions are marked Uploaded** — each was created in Canvas as part of its quiz and verified (count, order, correct answers). Copied quizzes were verified against source.
+- **Publish state:**
+  - **Published:** All quizzes in courses 130, 117, 121, 119, 124, 118, 129, 120, 125, 126; Course 128 Quiz 1 (id 281) and Quiz 3 (id 283)
+  - **Unpublished:** Course 127 Quiz 1 (id 284), Quiz 2 (id 285); Course 128 Quiz 2 (id 282)
+- **Quiz IDs:**
+  - Course 130 → 293 (Quiz 1)
+  - Course 117 → 294 (Quiz 2)
+  - Course 121 → 295 (Quiz 3)
+  - Course 119 → 296 (Quiz 4)
+  - Course 124 → 297 (Quiz 5)
+  - Course 118 → 298 (Quiz 1, copied from 127)
+  - Course 129 → 299 (Quiz 2, copied from 127)
+  - Course 120 → 300 (Quiz 1, copied from 128)
+  - Course 125 → 301 (Quiz 2, copied from 128)
+  - Course 126 → 302 (Quiz 3, copied from 128)
+  - Course 127 → 284 (Quiz 1), 285 (Quiz 2) — source quizzes retained
+  - Course 128 → 281 (Quiz 1), 282 (Quiz 2), 283 (Quiz 3) — source quizzes retained
+- **Source of content:** Question content reproduced exactly from the generated quiz JSON files under `content/<course>/quizzes/`; copied quizzes replicated via Canvas API from source quizzes; course names, quiz IDs, and publish state taken from deployment logs.
