@@ -515,10 +515,55 @@ followed by: "publish quiz 3"
 
 ---
 
+## Course: Master Course
+
+### Course ID: 123
+
+#### Module: None (course-level) — Module ID: Not Available
+
+##### Quiz: Quiz Master 4
+
+- **Course Name:** Master Course | **Course ID:** 123
+- **Module Name:** None (course-level) | **Module ID:** Not Available
+- **Quiz Name:** Quiz Master 4 | **Quiz ID:** 311
+- **Quiz Status:** Uploaded — Unpublished
+- **Total Questions Generated:** 5
+- **Topic / Description:** Assessment on FHIR Search operations — search result types, URL encoding, search contexts, request processing order, and search parameters.
+
+| # | Question | A | B | C | D | Correct Answer | Explanation |
+| - | -------- | - | - | - | - | -------------- | ----------- |
+| 1 | What resource type does a FHIR Search operation return? | Patient | Bundle | Observation | ResourceList | B | FHIR Search operations always return results as a Bundle resource containing the matching resources. |
+| 2 | Why should URLs be encoded in FHIR search requests? | To reduce server memory usage | To ensure special characters are transmitted correctly | To encrypt the request | To improve authentication | B | URL encoding ensures that special characters (like spaces, ampersands, etc.) are transmitted correctly and interpreted properly by the server. |
+| 3 | Which of the following is NOT one of the three FHIR search contexts? | System-level | Type-level | Compartment | Session-level | D | The three FHIR search contexts are System-level, Type-level, and Compartment. Session-level is not a valid FHIR search context. |
+| 4 | According to FHIR Search, what is applied first when processing a search request? | Sorting | Paging | Filters | Included resources | C | When processing a search request, filters are applied first to narrow down the results, then sorting, paging, and finally included resources are added. |
+| 5 | Which statement best describes a FHIR Search Parameter? | It is used only for authentication. | It defines how users log in to the server. | It specifies filters or options that control search results. | It replaces FHIR resources. | C | A FHIR Search Parameter defines filters or options that control how search results are filtered, sorted, or returned. |
+
+---
+
+##### Quiz: Quiz Master 5
+
+- **Course Name:** Master Course | **Course ID:** 123
+- **Module Name:** None (course-level) | **Module ID:** Not Available
+- **Quiz Name:** Quiz Master 5 | **Quiz ID:** 312
+- **Quiz Status:** Uploaded — Unpublished
+- **Total Questions Generated:** 5
+- **Topic / Description:** Assessment on SMART on FHIR — introduction, standards, authentication/authorization layers, and ID token claims.
+
+| # | Question | A | B | C | D | Correct Answer | Explanation |
+| - | -------- | - | - | - | - | -------------- | ----------- |
+| 1 | Why was SMART on FHIR introduced? | To replace FHIR resources | To provide a security and authorization layer for FHIR APIs | To eliminate REST APIs | To replace OAuth 2.0 | B | SMART on FHIR was introduced to provide a standardized security and authorization layer on top of FHIR APIs, enabling secure app launches and data access. |
+| 2 | Which standard defines the structure of healthcare resources like Patient and Observation? | OAuth 2.0 | OpenID Connect | FHIR | JWT | C | FHIR (Fast Healthcare Interoperability Resources) defines the structure of healthcare resources like Patient, Observation, and other clinical data types. |
+| 3 | Which combination correctly represents the three major standards used in SMART on FHIR? | FHIR + SOAP + XML | FHIR + OAuth 2.0 + OpenID Connect | JWT + GraphQL + OAuth | REST + XML + OAuth | B | SMART on FHIR combines three standards: FHIR for clinical data, OAuth 2.0 for authorization, and OpenID Connect for authentication/identity. |
+| 4 | Which statement best describes the difference between FHIR and SMART on FHIR? | SMART replaces the FHIR data model. | SMART changes all FHIR endpoints. | SMART adds authentication, authorization, and launch context while keeping the FHIR data model unchanged. | SMART only supports mobile applications. | C | SMART on FHIR adds security layers (authentication, authorization) and launch context on top of FHIR without changing the underlying FHIR data model or endpoints. |
+| 5 | Which claim in a SMART ID Token provides the URL of the logged-in user's FHIR resource? | iss | aud | sub | fhirUser | D | The fhirUser claim in a SMART ID Token contains the absolute FHIR URL pointing to the logged-in user's resource (e.g., Practitioner or Patient). |
+
+---
+
 # Final Summary
 
 | Course ID | Course Name | Module | Quiz Count | Total Questions |
 | --------- | ----------- | ------ | ---------- | --------------- |
+| 123 | Master Course | None (course-level) | 2 | 10 |
 | 130 | HL7 & FHIR Basics | What's inside (812) | 1 | 14 |
 | 117 | FHIR Fundamentals | Real-World Stories (746) | 1 | 14 |
 | 121 | FHIR R4 Learning Platform | What's inside (781) | 1 | 14 |
@@ -531,7 +576,7 @@ followed by: "publish quiz 3"
 | 126 | Healthcare Payer Market & Workflows | What's inside (809) | 1 | 14 |
 | 127 | HIPAA Master Course (source) | None (course-level) | 2 | 28 |
 | 128 | US Healthcare Non-technical (source) | None (course-level) | 3 | 42 |
-| **Total** | — | — | **15** | **210** |
+| **Total** | — | — | **17** | **220** |
 
 **Audit notes**
 - **Quiz redistribution (2026-06-24):** The 5 FHIR-related quizzes originally deployed to Course 123 were redistributed to individual courses (130, 117, 121, 119, 124) with each quiz now attached to the bottom of its course's designated module and published.
@@ -543,11 +588,15 @@ followed by: "publish quiz 3"
   - Quiz 2 (id 282) → Course 125 "Healthcare Provider Markets" as Quiz 2 (id 301), attached to module "What's inside" (807) @11
   - Quiz 3 (id 283) → Course 126 "Healthcare Payer Market & Workflows" as Quiz 3 (id 302), attached to module "What's inside" (809) @14
 - **Module attachment:** All copied quizzes (FHIR, HIPAA, US Healthcare) are attached to modules in their respective courses. Only source quizzes in Courses 127 and 128 remain at course level.
-- **All 210 questions are marked Uploaded** — each was created in Canvas as part of its quiz and verified (count, order, correct answers). Copied quizzes were verified against source.
+- **Master Course quizzes (2026-06-25):** Two new quizzes deployed to Course 123:
+  - Quiz Master 4 (id 311) — 5 questions on FHIR Search operations
+  - Quiz Master 5 (id 312) — 5 questions on SMART on FHIR
+- **All 220 questions are marked Uploaded** — each was created in Canvas as part of its quiz and verified (count, order, correct answers). Copied quizzes were verified against source.
 - **Publish state:**
   - **Published:** All quizzes in courses 130, 117, 121, 119, 124, 118, 129, 120, 125, 126; Course 128 Quiz 1 (id 281) and Quiz 3 (id 283)
-  - **Unpublished:** Course 127 Quiz 1 (id 284), Quiz 2 (id 285); Course 128 Quiz 2 (id 282)
+  - **Unpublished:** Course 123 Quiz Master 4 (id 311), Quiz Master 5 (id 312); Course 127 Quiz 1 (id 284), Quiz 2 (id 285); Course 128 Quiz 2 (id 282)
 - **Quiz IDs:**
+  - Course 123 → 311 (Quiz Master 4), 312 (Quiz Master 5)
   - Course 130 → 293 (Quiz 1)
   - Course 117 → 294 (Quiz 2)
   - Course 121 → 295 (Quiz 3)
